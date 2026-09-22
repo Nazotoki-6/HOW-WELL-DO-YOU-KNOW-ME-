@@ -1,4 +1,4 @@
-const CACHE_NAME = "value-game-cache-v11-2-20260913";
+const CACHE_NAME = "value-game-cache-v11-5-20260922";
 
 const CORE_ASSETS = [
   "./",

@@ -1,11 +1,39 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f5f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="わかってる？"><title>だれが一番みんなのことわかってる？</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="style.css"></head><body><main class="app">
-<section id="setup" class="screen"><h1>だれが一番<br>みんなのことわかってる？</h1><p class="lead">回答から相手の「秘密の数字」を推理する価値観ゲーム</p><div class="card"><h2>参加メンバー</h2><div id="players" class="players"></div><p class="note">3人以上を選んでください。全員が1回ずつ回答者になります。</p></div><div class="card rules"><h2>遊び方</h2><p>① 回答者だけが1〜100の秘密の数字を見る</p><p>② お題を見て、その数字の感覚に合う回答をする</p><p>③ 残りの全員が秘密の数字を予想する</p><p>④ 正解と誤差は最後まで秘密</p><p>⑤ 全員が回答者を終えたら一斉発表！</p></div><button id="startBtn" class="primary">ゲーム開始</button><p id="msg" class="msg"></p></section>
-<section id="game" class="screen hidden"><div class="top"><span id="roundLabel"></span><button id="quitBtn" class="textbtn">終了</button></div>
-<section id="answererPass" class="stage hidden"><span class="step">回答者</span><p>この人に端末を渡してください</p><div id="answererName" class="big-name"></div><p class="privacy">本人だけが画面を見てください</p><button id="showSecretBtn" class="primary">秘密の数字を見る</button></section>
-<section id="secretStage" class="stage hidden"><span class="step">秘密</span><p id="secretOwner"></p><div id="secretNumber" class="secret"></div><p class="privacy">数字を覚えたら隠してください</p><button id="hideSecretBtn" class="primary">数字を隠す</button></section>
-<section id="topicStage" class="stage hidden"><span class="step">お題</span><div class="scale"><b>1</b><span id="minLabel"></span><i>⇄</i><span id="maxLabel"></span><b>100</b></div><div id="topic" class="topic"></div><div class="card answer-card"><strong id="answererPrompt"></strong><p>秘密の数字の感覚に合う回答を、みんなに伝えてください。</p></div><button id="startGuessBtn" class="primary">回答したら予想へ</button></section>
-<section id="guessPass" class="stage hidden"><span class="step">予想</span><p>次に予想する人</p><div id="guesserName" class="big-name"></div><p class="privacy">この人に端末を渡してください</p><button id="openGuessBtn" class="primary">自分の予想を入力</button></section>
-<section id="guessStage" class="stage hidden"><span class="step">数字を予想</span><p><strong id="guessTarget"></strong>の秘密の数字はいくつ？</p><div class="topic small" id="guessTopic"></div><input id="guessInput" class="guess-input" type="number" min="1" max="100" inputmode="numeric" placeholder="1〜100"><button id="saveGuessBtn" class="primary">この数字で決定</button><p class="privacy">入力した予想は次の人には表示されません</p></section>
-<section id="roundSaved" class="stage hidden"><span class="step">保存完了</span><div class="check">✓</div><h2 id="savedTitle"></h2><p>正解と誤差はまだ発表しません。</p><button id="nextAnswererBtn" class="primary">次の回答者へ</button></section>
-<section id="results" class="stage hidden"><span class="step">結果発表</span><h2>一斉答え合わせ！</h2><div id="resultRounds"></div><div class="card final"><h2>総合ランキング</h2><div id="finalRanking"></div></div><button id="restartBtn" class="primary">もう一度遊ぶ</button></section>
-</section></main><script src="topics-data.js"></script><script src="script.js"></script><script>if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KNOW ME?">
+<title>HOW WELL DO YOU KNOW ME?</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main class="app">
+<section id="setup" class="screen hero-screen">
+  <div class="eyebrow">ADULT VALUE GUESSING GAME</div>
+  <h1>HOW WELL<br>DO YOU KNOW ME?</h1>
+  <p class="jp-title">だれが一番みんなのことわかってる？</p>
+  <p class="lead">答えから相手の「秘密の数字」を読み解く、大人の価値観推理ゲーム。</p>
+  <div class="card"><div class="section-title">PLAYERS</div><h2>参加メンバー</h2><div id="players" class="players"></div><p class="note">3人以上を選択。全員が1回ずつ回答者になります。</p></div>
+  <div class="card"><div class="section-title">TOPIC MODE</div><h2>お題の選び方</h2><div class="mode-grid"><label class="mode-option"><input type="radio" name="topicMode" value="random" checked><span><b>RANDOM</b><small>150問からランダム</small></span></label><label class="mode-option"><input type="radio" name="topicMode" value="select"><span><b>SELECT</b><small>一覧から好きなお題を選ぶ</small></span></label></div><p class="note">SELECTでは検索もできます。同じゲーム中に使ったお題は「使用済み」になります。</p></div>
+  <div class="card rules"><div class="section-title">HOW TO PLAY</div><h2>遊び方</h2><p><b>01</b> 回答者だけが1〜100の秘密の数字を見る</p><p><b>02</b> お題に対して、その数字の感覚に合う回答をする</p><p><b>03</b> ほかの全員が数字を個別に予想する</p><p><b>04</b> 正解も誤差も最後まで秘密</p><p><b>05</b> 全員終了後、一人ずつ答え合わせ</p></div>
+  <button id="startBtn" class="primary">GAME START</button><p id="msg" class="msg"></p>
+</section>
+<section id="game" class="screen hidden">
+  <div class="top"><span id="roundLabel"></span><span id="progressDots" class="dots"></span><button id="quitBtn" class="textbtn">終了</button></div>
+  <section id="topicSelect" class="stage topic-select-stage hidden"><span class="step">SELECT TOPIC</span><h2 id="topicSelectTitle">お題を選んでください</h2><input id="topicSearch" class="topic-search" type="search" placeholder="お題を検索（例：浮気・恋人・セックス）"><div class="topic-select-meta"><span id="topicCount"></span><button id="clearSearchBtn" class="textbtn">検索をクリア</button></div><div id="topicList" class="topic-list"></div></section>
+  <section id="answererPass" class="stage hidden"><span class="step">ANSWERER</span><p>端末をこの人に渡してください</p><div id="answererName" class="big-name"></div><div class="privacy-box">👁 本人だけが画面を見てください</div><button id="showSecretBtn" class="primary">秘密の数字を見る</button></section>
+  <section id="secretStage" class="stage secret-stage hidden"><span class="step gold">SECRET NUMBER</span><p id="secretOwner"></p><div id="secretNumber" class="secret"></div><p class="secret-hint">この数字の「強さ」に合う答えを考えてください</p><div class="privacy-box">数字を覚えたら必ず隠してください</div><button id="hideSecretBtn" class="primary goldbtn">覚えたので隠す</button></section>
+  <section id="topicStage" class="stage hidden"><span class="step">TOPIC</span><div class="scale"><b>1</b><span>かなり軽め</span><i>━━━━</i><span>かなり強め</span><b>100</b></div><div id="topic" class="topic"></div><div class="answer-box"><strong id="answererPrompt"></strong><p>秘密の数字は言わず、その感覚に合う答えをみんなに伝えてください。</p></div><button id="startGuessBtn" class="primary">回答した → みんなの予想へ</button></section>
+  <section id="guessPass" class="stage hidden"><span class="step">GUESS</span><p><b id="guessTargetPass"></b> の数字を予想します</p><div id="guesserName" class="big-name"></div><div class="privacy-box">この人に端末を渡してください</div><button id="openGuessBtn" class="primary">自分だけ予想する</button></section>
+  <section id="guessStage" class="stage hidden"><span class="step">YOUR GUESS</span><p><strong id="guessTarget"></strong> の秘密の数字は？</p><div class="topic small" id="guessTopic"></div><div class="guess-number" id="guessNumberDisplay">50</div><input id="guessSlider" class="guess-slider" type="range" min="1" max="100" value="50"><div class="slider-labels"><span>1</span><span>100</span></div><label class="direct-label">直接入力 <input id="guessInput" type="number" min="1" max="100" inputmode="numeric" value="50"></label><button id="saveGuessBtn" class="primary">この数字で決定</button><p class="privacy">決定後、あなたの予想は次の人には表示されません</p></section>
+  <section id="guessSaved" class="stage hidden"><span class="step">LOCKED</span><div class="check">✓</div><h2 id="guessSavedTitle">予想を保存しました</h2><p>数字は非公開のままです。</p><button id="nextGuesserBtn" class="primary">次の人へ</button></section>
+  <section id="roundSaved" class="stage hidden"><span class="step">ROUND COMPLETE</span><div class="check">✓</div><h2 id="savedTitle"></h2><p>正解も、みんなの予想も、誤差もまだ秘密です。</p><button id="nextAnswererBtn" class="primary">次の回答者へ</button></section>
+  <section id="revealIntro" class="stage hidden"><span class="step gold">REVEAL</span><div class="reveal-mark">?</div><h2>全員の予想がそろいました</h2><p>ここから一人ずつ、秘密の数字と詳しい誤差を発表します。</p><button id="beginRevealBtn" class="primary goldbtn">答え合わせを始める</button></section>
+  <section id="revealStage" class="stage hidden"><span class="step gold">RESULT</span><div id="revealCounter" class="reveal-counter"></div><h2 id="revealName"></h2><div class="result-topic" id="revealTopic"></div><div class="correct-label">秘密の数字</div><div id="revealSecret" class="reveal-secret"></div><div id="revealErrors" class="reveal-errors"></div><button id="nextRevealBtn" class="primary">次の結果を見る</button></section>
+  <section id="results" class="stage results-stage hidden"><span class="step gold">FINAL RESULT</span><h2>みんなの理解度</h2><p class="subcopy">平均誤差が小さいほど、みんなの価値観を読めています。</p><div id="finalRanking" class="card final"></div><div class="card"><div class="section-title">BEST MATCH</div><h2>誰が誰を一番わかってた？</h2><div id="bestMatches"></div></div><details class="card detail-results"><summary>全ラウンドの詳しい結果</summary><div id="resultRounds"></div></details><button id="restartBtn" class="primary">もう一度遊ぶ</button></section>
+</section></main>
+<script src="topics-data.js"></script><script src="script.js"></script><script>if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script></body></html>

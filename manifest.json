@@ -1,13 +1,13 @@
 {
-  "name": "だれが一番みんなのことわかってる？",
-  "short_name": "わかってる？",
-  "description": "相手の価値観を数字で推理する『だれが一番みんなのことわかってる？』250問版",
+  "name": "HOW WELL DO YOU KNOW ME?",
+  "short_name": "KNOW ME?",
+  "description": "だれが一番みんなのことわかってる？ 大人の価値観推理ゲーム",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f5f7",
-  "theme_color": "#f5f5f7",
+  "background_color": "#120b10",
+  "theme_color": "#120b10",
   "orientation": "landscape",
   "icons": [
     {
