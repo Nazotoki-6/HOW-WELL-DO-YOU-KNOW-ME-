@@ -1,18 +1,12 @@
-MIDNIGHT TALK QUEST v55 (2026-12-29)
-全1,000問／通常900問＋年末特集100問。
-全1,000問を選ぶと通常・年末両方を出題。年末特集モードは100問のみ。
-6人全員が初期参加。ゆか（赤い眼鏡）とりさ（花の髪飾り）の正式イラストを元に、タイトルバナー内へ6人同サイズのドット絵として追加。過去の共通の思い出を要求するお題は削除・一般化。
-iPhoneは縦2×2の4枚、タブレット/PCは6枚。従来のオリジナルBGMとデザインを維持。
-GitHub Pages: ZIPを解凍し、中のファイルとassetsを既存サイトと同じ場所に上書きします。
-manifest.webmanifest、service-worker.js、style.css、script.jsも更新してください。
-オンラインで一度起動し、更新通知が出れば「今すぐ更新」を押してください。
-年末特集はクイズではなく、各人の考えと経験を語る会話カードです。
-ニュース・流行の確認資料（2026-12-28時点）
-JFA: https://www.jfa.jp/national_team/news/00036571/
-スポーツ庁: https://www.mext.go.jp/sports/content/20260323-spt_sseisaku02-000048407_0000001.pdf
-漢字検定協会: https://www.kanken.or.jp/kotoshinokanji/
-三省堂: https://prtimes.jp/main/html/rd/p/000000159.000014647.html
-2026年流行語: https://news.livedoor.com/article/detail/32948065/
-日経トレンディのヒット商品一覧（紹介記事）: https://storeguide.proguide.co.jp/data/13449/
-2026年の社会ニュース: https://www.kensetsunews.com/archives/1327358
-衛星観測等: https://www.isabou.net/Convenience/aviso/news_20261224.asp
+HOW WELL DO YOU KNOW ME? — Lounge Edition v4 TABLET
+
+ZIPを展開して index.html をブラウザで開いてください。
+タブレット横向きを推奨します。縦向きにも対応しています。
+オフラインで遊べます。実物カードは不要です。
+
+v4では横向きの広い画面にお題と入力を使いやすく配置し、
+数字の予想にゲーム内テンキーを用意しました。
+v3の全300問の文節単位の改行、ランダム抽選、全6問の誤差集計はそのままです。
+
+お題300問.pdf・CSVは確認用です。
+進行・テンキー・想定表示幅の検証は実施済みです。実機の表示確認は未実施です。

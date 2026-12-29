@@ -1,88 +1,606 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1021"><meta name="apple-mobile-web-app-capable" content="yes"><title>今夜の議題｜PIXEL NIGHT EDITION</title><link rel="manifest" href="manifest.webmanifest?v=55"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css?v=55"></head><body><div class="grain"></div><main class="wrap"><header class="game-hero" aria-label="今夜の議題。6人のレトロゲーム風キャラクター">
-<img class="hero-art" src="assets/pixel-night-banner.png" alt="夜の街並みを背景に、かず・たけ・ゆか・りさ・たろう・つよしの6人が並ぶレトロゲーム画面">
-<div class="mobile-game-title"><div class="minicap">MIDNIGHT TALK QUEST</div><h1>今夜の議題。</h1><div class="mobile-party"><div><img src="assets/take.png" alt="たけ"><span>たけ</span></div><div><img src="assets/kazu.png" alt="かず"><span>かず</span></div><div><img src="assets/yuka.png" alt="ゆか"><span>ゆか</span></div><div><img src="assets/risa.png" alt="りさ"><span>りさ</span></div><div><img src="assets/taro.png" alt="たろう"><span>たろう</span></div><div><img src="assets/tsuyoshi.png" alt="つよし"><span>つよし</span></div></div></div>
-</header><section class="top"><fieldset id="participants"><legend>参加メンバー <span id="participantStatus"></span></legend><label><input type="checkbox" value="たけ" checked>たけ</label><label><input type="checkbox" value="かず" checked>かず</label><label><input type="checkbox" value="たろう" checked>たろう</label><label><input type="checkbox" value="つよし" checked>つよし</label><label><input type="checkbox" value="ゆか" checked>ゆか</label><label><input type="checkbox" value="りさ" checked>りさ</label></fieldset><span class="eyebrow">SELECT TOPIC / 話題を選べ</span><p><span id="introCount">全1000問から議題を表示。</span>どの札も深掘り質問付き。<strong>内容を見て</strong>好きなカードを選んでください。</p><div class="filters"><label for="topicMode">モード</label><select id="topicMode"><option value="all">全1,000問</option><option value="regular">通常 900問</option><option value="year">2026年末特集 100問</option></select><label for="category">ジャンル</label><select id="category"><option>すべて</option></select></div><div class="sfx-panel"><button type="button" id="sfxToggle" aria-pressed="true">♪ 効果音 ON</button></div><div class="music-panel" role="group" aria-label="BGM操作"><button id="musicToggle" title="オリジナル深夜バラエティ・ラウンジBGM" class="music-toggle" type="button" aria-pressed="false">♫ BGM再生</button><label for="musicVolume">音量</label><input id="musicVolume" type="range" min="0" max="100" value="22" aria-label="BGMの音量"><span id="musicState" aria-live="polite">停止中</span></div><audio id="bgm" src="assets/midnight-bgm.mp3" preload="none" loop></audio></section><section class="cards" id="cards" aria-label="6枚の話題カード"></section><div class="control"><button id="refresh" class="mainbtn">↻　NEXT 6 TOPICS</button><span id="remaining"></span></div><section class="news"><div class="newsTitle"><span>号外</span><b>最近のニュースで語る</b></div><p>新しいニュースは各サイトで確認。気になるニュースの見出しで話せます。</p><div class="links"><a href="https://news.google.com/home?hl=ja&gl=JP&ceid=JP:ja" target="_blank" rel="noopener">Google ニュース ↗</a><a href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">NHK ↗</a></div><label for="headline">話したいニュースを入力</label><textarea id="headline" rows="2" maxlength="200" placeholder="ニュースの見出しを入力"></textarea><button id="makeNews" class="outline">このニュースを議題にする</button></section><footer><span class="build-label">MIDNIGHT TALK QUEST v55</span> 答えたくない質問はパスしてOK。参加者の話は参加者だけの秘密。<br>話題カードはオフラインでも利用できます。</footer></main><div class="update-banner" id="updateNotice" role="status" aria-live="polite" hidden><strong>🔔 新しいバージョンがあります！</strong><p id="updateMessage">更新すると最新のお題や機能が使えるようになります。</p><div class="update-actions"><button id="updateNow" type="button">今すぐ更新</button><button id="updateLater" class="secondary" type="button">あとで</button></div></div><div id="updateSuccess" class="update-success" role="status" hidden></div><div class="overlay" id="overlay" hidden><div class="backdrop" id="backdrop"></div><article class="reveal" role="dialog" aria-modal="true" aria-labelledby="question"><div class="reveal-head"><span id="revealTag">本日の議題</span><button id="close" aria-label="閉じる">×</button></div><div class="flash">TOPIC SELECTED!</div><div class="rule"></div><h2 id="question"></h2><p id="followup"></p><div class="deep-talk"><h3>会話を膨らませる追加質問</h3><ol id="deepPrompts"></ol><p class="deep-tip">話題に合わせて、経験・理由・別の立場まで話してみよう。答えにくい話はパスでOK。</p></div><div class="talk-timer" aria-label="トークタイマー"><label for="timerMinutes">トーク時間</label><select id="timerMinutes"><option value="0">無制限</option><option value="300">5分</option><option value="600">10分</option></select><output id="timerDisplay" aria-live="off">∞</output><button id="timerStart" type="button">▶ 開始</button><button id="timerReset" type="button">↺ リセット</button></div><div class="reaction-area" id="reactionArea" aria-live="polite"><img id="reactionAvatar" src="assets/take.png" alt="キャラクター"><span id="reactionMessage">今夜は何を語ろう？</span></div><div class="speaker" id="speaker">全員で話してみよう！</div><div id="selectedPlayer" class="selected-player" hidden></div><div class="reveal-actions"><button id="chooseSpeaker" class="outline">🎯 話す人を決める</button><button id="another" class="mainbtn">別の札を選ぶ</button></div></article></div><script src="script.js?v=55"></script><script>/* v47: PWA update notice. Works on GitHub Pages / HTTPS, not on file://. */
-(() => {
-  const APP_VERSION = 'v55';
-  const notice = document.getElementById('updateNotice');
-  const updateNow = document.getElementById('updateNow');
-  const updateLater = document.getElementById('updateLater');
-  const message = document.getElementById('updateMessage');
-  const success = document.getElementById('updateSuccess');
-  try {
-    if (sessionStorage.getItem('mtq-just-updated') === 'yes') {
-      sessionStorage.removeItem('mtq-just-updated');
-      success.textContent = `${APP_VERSION}に更新しました！`;
-      success.hidden = false;
-      window.setTimeout(() => success.hidden = true, 5500);
-    }
-  } catch (_) {}
-  if (!('serviceWorker' in navigator) || !['https:', 'http:'].includes(location.protocol) ||
-      (location.protocol === 'http:' && !['localhost','127.0.0.1'].includes(location.hostname))) return;
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#201628">
+<title>HOW WELL DO YOU KNOW ME?｜30日レク Lounge Edition v4</title>
+<style>
+:root {
+ color-scheme: dark;
+ --bg:#110e19;--panel:#201928;--panel2:#2d2336;--line:#514054;
+ --text:#faf5ed;--muted:#c8bbcb;--gold:#f3d2a2;--gold-dark:#b78658;
+ --rose:#f4adbf;--teal:#a2d9c5;--paper:#fff5e5;--ink:#352635;
+ --shadow:0 26px 70px #08050c99;--serif:Georgia,"Times New Roman","Yu Mincho","Hiragino Mincho ProN",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100svh;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:var(--text);line-height:1.6;background:
+ radial-gradient(ellipse at 8% 8%,#68425455 0,transparent 43%),
+ radial-gradient(ellipse at 93% 1%,#ad78503d 0,transparent 30%),
+ radial-gradient(ellipse at 100% 100%,#462d594d,transparent 55%),
+ linear-gradient(140deg,#17121e 0%,#150f1b 50%,#241827 100%);
+ isolation:isolate;}
+body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:
+ repeating-linear-gradient(125deg,transparent 0 66px,#dcb88907 67px,#dcb88907 68px,transparent 69px 123px),
+ radial-gradient(ellipse at 50% 0%,#f5b7780c,transparent 70%);mask-image:linear-gradient(#000b,#0003 82%,transparent);}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #f6dba8;outline-offset:4px}
+button:disabled{opacity:.38;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.shell{max-width:1140px;margin:auto;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 24px;border-bottom:1px solid #b9927650;padding:6px 0 19px}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.brand-mark{width:39px;height:39px;border:1px solid #eac79a;transform:rotate(45deg);display:grid;place-items:center;border-radius:9px;background:linear-gradient(155deg,#7a514b,#3f3042);box-shadow:0 0 24px #ce91584a;flex-shrink:0;margin:3px 5px 3px 2px}
+.brand-mark span{transform:rotate(-45deg);font-family:var(--serif);font-size:26px;line-height:1;color:#ffe4bc}
+.brand-title{font-family:var(--serif);font-size:clamp(13px,2.25vw,23px);font-weight:600;line-height:1.18;color:#f9e1bb;letter-spacing:.045em}
+.brand-sub{font-size:11px;letter-spacing:.08em;color:#c7b0a9;font-weight:600;margin-top:4px}
+.small{font-size:13px;color:var(--muted)}
+.card{position:relative;min-width:0;overflow:hidden;isolation:isolate;background:
+ linear-gradient(130deg,#413044c9 0%,#241929f7 37%,#211a2cf5 100%);
+ border:1px solid #b68a745e;border-radius:27px;padding:clamp(20px,3.1vw,36px);
+ box-shadow:var(--shadow),inset 0 1px 0 #ffe5c610;animation:arrival .36s ease both}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 0 0,#edaa8220,transparent 54%)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.2vw,46px);line-height:1.25;letter-spacing:-.045em;margin:4px 0 12px;overflow-wrap:break-word;line-break:strict}
+h2{font-size:clamp(21px,3vw,29px);line-height:1.35;margin:0 0 9px;letter-spacing:-.035em}
+h3{font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.14em;font-weight:800}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.section{background:#100d1852;border:1px solid #b2929b35;border-radius:18px;padding:clamp(15px,2vw,22px);min-width:0}
+.label{display:block;font-size:13px;color:#d6c2d3;font-weight:750;margin-bottom:9px;line-height:1.5}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;border:1px solid #a8849863;border-radius:13px;min-height:54px;padding:13px 18px;color:#f1e5de;font-weight:800;background:linear-gradient(150deg,#453246,#2d2336);text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:0 5px 12px #05040a2b;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;line-height:1.35;min-width:0}
+.btn.primary{background:linear-gradient(115deg,#f8e1b8,#d8ab78 55%,#f0c99b);border-color:#f2cfa6;color:#30202b;box-shadow:0 8px 25px #ce986043,inset 0 1px 0 #fff3dbb8}
+.btn.primary::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);flex-shrink:0;margin-left:6px}
+.btn.wide{width:100%}
+.btn.ghost{background:#1f182830;border-color:#90708459;box-shadow:none;color:var(--muted)}
+.btn.slim{font-size:12px;min-height:43px;padding:10px 13px;white-space:nowrap}
+.btn:active:not(:disabled){transform:translateY(2px) scale(.985)}
+@media(hover:hover){.btn:hover:not(:disabled){border-color:var(--gold);box-shadow:0 7px 24px #d9b17b2a}.topic-option:hover{border-color:#d5b28c;background:#443047}}
+.btn.selected{border:1px solid #e9bd9c;background:linear-gradient(135deg,#6c4656,#4e3548);color:#ffe8c0;box-shadow:inset 0 0 0 1px #e9bd9c2d}
+.btn.selected::before{content:"";width:7px;height:7px;border-radius:50%;background:#f8d8a8;box-shadow:0 0 10px #ffd29c77;flex-shrink:0}
+.buttons{display:flex;flex-wrap:wrap;gap:10px}
+.buttons>*{flex:1;min-width:115px}
+.notice{border-left:2px solid #e8bd89;background:#aa794914;border-radius:0 10px 10px 0;padding:11px 13px;font-size:13px;color:#e0c9ca;line-height:1.65}
+.error{color:#ffb1c5;font-size:14px;font-weight:700;min-height:1.3em}
+.error:empty{display:none}
+.hint{font-size:13px;color:var(--muted)}
+.counter{font-size:12px;color:#c5b4c6;margin-top:6px}
+.topic-wrap{min-width:0}
+.input{width:100%;background:#140f1d;border:1px solid #8c71888c;border-radius:12px;padding:13px 14px;min-height:51px;color:var(--text);font-size:16px;transition:border-color .15s}
+.input::placeholder{color:#ae9cac}
+select.input{max-width:100%;text-overflow:ellipsis}
+textarea{resize:vertical;min-height:100px;line-height:1.6}
+.center{text-align:center;max-width:700px;margin:0 auto}
+.center .topic{text-align:left}
+.bottom{margin-top:8px}
+.spacer{height:4px}
+/* Opening / seating layout */
+.lobby{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;padding:0}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:36px 28px 28px;background:
+ radial-gradient(ellipse at 48% 55%,#bd7f6b28,transparent 60%),
+ linear-gradient(150deg,#623e4c5e,#39293ddb 54%,#2b2135);min-width:0;border-right:1px solid #d8ae912d}
+.hero::after{content:"";position:absolute;inset:12px;border:1px solid #d9b68d25;border-radius:20px;pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(27px,3.55vw,44px);letter-spacing:-.055em;line-height:1.28;margin:9px 0 10px;color:#fff1da}
+.hero .muted{font-size:14px;max-width:350px}
+.hero-art{position:relative;min-height:215px;display:grid;place-items:center;perspective:700px;isolation:isolate}
+.orbit-ring{position:absolute;width:min(95%,320px);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #e3bf9436;border-radius:50%;z-index:-1;pointer-events:none}
+.orbit-ring::before,.orbit-ring::after{content:"";position:absolute;inset:15px;border:1px dashed #fad0a82d;border-radius:50%}
+.orbit-ring::after{inset:38px;border-style:solid;border-color:#f2c59816}
+.deck{width:270px;height:200px;position:relative;margin:0 auto;max-width:100%}
+.deck-card{position:absolute;width:112px;height:158px;top:17px;left:calc(50% - 56px);border-radius:13px;border:1px solid #f7d9b3b8;display:grid;place-items:center;font:600 51px/1 var(--serif);box-shadow:0 10px 25px #08030a8c;overflow:hidden;isolation:isolate}
+.deck-card::after{content:"";position:absolute;inset:7px;border:1px solid currentColor;border-radius:8px;opacity:.32;pointer-events:none}
+.deck-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background:repeating-linear-gradient(135deg,transparent 0 9px,currentColor 10px,transparent 11px 19px);mask-image:linear-gradient(transparent,#0005)}
+.deck-left{background:linear-gradient(150deg,#523246,#2e2036);color:#f0cfa6;transform:translate(-70px,16px) rotate(-19deg)}
+.deck-right{background:linear-gradient(145deg,#bd8868,#785160);color:#ffead6;transform:translate(70px,15px) rotate(19deg)}
+.deck-front{background:linear-gradient(160deg,#fff4de,#ddba91 82%);color:#4b3040;transform:translateY(-3px);border-color:#ffefd0;font-size:72px;box-shadow:0 14px 36px #0b060bad,0 0 35px #e7b97b37}
+.deck-front .deck-dot{position:absolute;left:50%;bottom:18px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);border:1px solid #795354}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:2;border-top:1px solid #e2c2a341;padding-top:15px;gap:10px;text-align:center}
+.hero-stats div+div{border-left:1px solid #e2c2a32d}
+.hero-stats strong{font:500 30px/1 var(--serif);color:#ffe3b7;display:block}
+.hero-stats span{font-size:11px;color:#d8c6cb;margin-top:6px;display:block}
+.lobby-controls{padding:34px 30px 29px 0;display:flex;flex-direction:column;gap:17px;min-width:0}
+.lobby-controls .section{padding:15px}
+.lobby-controls .btn{min-height:48px}
+.lobby-controls .btn.primary{min-height:58px;font-size:18px}
+.lobby-controls .label{font-size:13px}
+.roles{display:grid;gap:12px}
+.role-title{font-size:12px;font-weight:800;color:#cbabbc;letter-spacing:.03em;display:flex;align-items:center;gap:7px}
+.role-title::after{content:"";height:1px;background:#caaa9c45;flex:1}
+.names{display:flex;flex-wrap:wrap;gap:7px}
+.name{display:inline-flex;align-items:center;gap:7px;border:1px solid #c09da140;border-radius:9px;padding:7px 10px;background:#3b3043;color:#eddfec;font-weight:750;font-size:14px;min-width:0}
+.name.woman{border-color:#d9a3b457;background:#643d55;color:#ffe2e7}
+.name::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9b0d7;box-shadow:0 0 10px #b299ca6b;flex-shrink:0}
+.name.woman::before{background:#f8b6c6;box-shadow:0 0 10px #f8b6c66b}
+/* Shared round / status */
+.round-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:0}
+.round-count{font-family:var(--serif);font-size:22px;font-weight:500;color:#f9d8ac;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.045em}
+.round-name{font-size:14px;color:#ffd5df;font-weight:800;background:#75465975;border:1px solid #dba3b04a;border-radius:99px;padding:7px 13px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0 0 5px}
+.step{height:18px;display:flex;gap:6px;align-items:center;color:#a292a7;font-size:10px;letter-spacing:.045em;font-weight:800;min-width:0}
+.step::before{content:"";height:4px;border-radius:20px;background:#8e728c47;flex:1}
+.step.done{color:#a6e0c9}
+.step.done::before{background:#a0d9c0}
+.step.current{color:#ffe1ae}
+.step.current::before{background:linear-gradient(90deg,#d19264,#ffe3b1);box-shadow:0 0 12px #efbf8757}
+.player-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:5px 0 0}
+.player-pill{text-align:center;min-width:0;padding:7px 4px;font-weight:750;font-size:12px;line-height:1.25;border:1px solid #a384994a;border-radius:10px;color:#c8b5c7;background:#191420;white-space:nowrap}
+.player-pill .player-dot{width:6px;height:6px;border-radius:50%;display:block;margin:0 auto 5px;background:#725c78}
+.player-pill.active{border-color:#e7bb8a;color:#ffe5bc;background:#69503f69}
+.player-pill.active .player-dot{background:#f8cf96;box-shadow:0 0 12px #efb56588}
+.player-pill.finished{color:#a8e3cc;background:#2f514b68;border-color:#82c6a75c}
+.player-pill.finished .player-dot{background:#a6d9c1}
+/* The actual question looks like a premium paper deck card. */
+.question-card{position:relative;padding:25px 23px 22px;border-radius:19px;isolation:isolate;color:var(--ink);background:
+ radial-gradient(ellipse at 100% 0%,#f4d5ad 0,transparent 49%),
+ linear-gradient(155deg,#fff5e5,#f9ead6 55%,#ead1ad);border:1px solid #ffe4bd;
+ box-shadow:0 15px 30px #09050c66,inset 0 0 1px #fdf0d8}
+.question-card::after{content:"";position:absolute;inset:7px;border:1px solid #a7836d38;border-radius:13px;pointer-events:none;z-index:-1}
+.question-card .genre{color:#815d5a;font-size:12px;font-weight:800;letter-spacing:.04em}
+.topic{font-size:clamp(22px,3.65vw,34px);font-weight:850;line-height:1.5;overflow-wrap:break-word;word-break:normal;line-break:strict;text-wrap:pretty;margin:14px 0 21px;letter-spacing:-.035em}
+.topic.small-topic{font-size:clamp(20px,3vw,28px)}
+.scale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:7px 0 0;position:relative}
+.scale::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#a35772,#c09879,#64837b);border-radius:4px}
+.scale>div{padding:9px 9px 4px;overflow-wrap:anywhere;line-break:strict;min-width:0;background:#fff9ed80;border-radius:4px 4px 8px 8px}
+.scale>div:last-child{text-align:right}
+.scale b{display:block;font:600 27px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:#9a4e68;margin-bottom:5px}
+.scale>div:last-child b{color:#427c70}
+.scale span{font-size:13px;line-height:1.5;font-weight:650;display:block;color:#523c47}
+.empty-card{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;border:1px dashed #d8b18f80;background:linear-gradient(145deg,#3c3043,#231b30);border-radius:18px;padding:25px;gap:14px}
+.empty-card .empty-orbit{width:76px;height:76px;display:grid;place-items:center;border:1px solid #d3b087;border-radius:42%;transform:rotate(45deg);background:#6847595e;box-shadow:0 0 25px #d3a16d26}
+.empty-card .empty-orbit span{transform:rotate(-45deg);font:500 46px/1 var(--serif);color:#f5d4a5}
+.empty-card p{color:#d9c5d3;font-size:14px;line-height:1.65}
+.genre{font-size:12px;color:var(--gold);font-weight:800}
+.topic-list{display:grid;gap:8px;max-height:min(42vh,360px);min-height:145px;overflow-y:auto;overscroll-behavior:contain;margin-top:12px;padding-right:3px;scrollbar-width:thin;scrollbar-color:#a87e8d #241a2b}
+.topic-option{display:flex;width:100%;text-align:left;align-items:center;gap:10px;justify-content:space-between;min-height:62px;border:1px solid #94738745;border-radius:11px;padding:11px 12px;background:#251a2c;overflow-wrap:anywhere;transition:background .15s,border .15s}
+.topic-option strong{display:block;font-size:15px;line-height:1.55;word-break:normal;line-break:strict;text-wrap:pretty;color:#f6e8e5}
+.topic-option span:first-child{min-width:0}
+.topic-option span:last-child{flex-shrink:0;color:#e7b98c;font-size:19px;font-weight:800}
+.topic-option.selected{border:1px solid #f3ca9c;background:linear-gradient(130deg,#694858,#463242);box-shadow:inset 3px 0 #f0c992}
+/* Privacy and number reveal */
+.private{color:#ffd1df;font-weight:800;font-size:14px;letter-spacing:.02em}
+.private-label{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.lock-icon{height:12px;width:15px;border:1.5px solid currentColor;border-radius:3px;display:inline-block;position:relative;margin-top:5px}
+.lock-icon::before{content:"";position:absolute;left:3px;right:3px;height:7px;top:-8px;border:1.5px solid currentColor;border-bottom:0;border-radius:8px 8px 0 0}
+.private-medallion{width:88px;height:88px;display:grid;place-items:center;margin:12px auto 0;border-radius:24px;transform:rotate(45deg);background:radial-gradient(circle at 24% 12%,#b47e8652,transparent 54%),linear-gradient(145deg,#6b4256,#382640);border:1px solid #edc8aa97;box-shadow:0 12px 34px #10091199,0 0 36px #d6a07c29}
+.private-medallion .lock-icon{transform:rotate(-45deg) scale(2.15);color:#ffd8bd}
+.private-medallion.done{color:#b0e4cd;background:linear-gradient(145deg,#41605a,#343346);border-color:#a9d6c97a}
+.private-medallion.done span{font-size:43px;line-height:1;font-weight:800;transform:rotate(-45deg)}
+.gate{padding-top:28px;padding-bottom:28px}
+.gate h1{margin-top:18px;font-family:var(--serif)}
+.gate .muted{max-width:520px;margin:auto}
+.private-panel{background:radial-gradient(ellipse at 50% 0%,#b27b8f20,transparent 55%),#1d1528a6;border-color:#c48a9c6e}
+.secret-number{display:grid;place-items:center;position:relative;isolation:isolate;width:min(100%,185px);height:220px;margin:0 auto;border-radius:18px;background:linear-gradient(140deg,#ffe9c8,#cc9f78);border:1px solid #ffdfa7;color:#45293d;font:600 clamp(74px,13vw,112px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.055em;box-shadow:0 17px 32px #0a050f88;animation:card-flip .55s cubic-bezier(.18,.7,.32,1) both}
+.secret-number::after{content:"";position:absolute;inset:9px;border:1px solid #855a5e66;border-radius:11px;z-index:-1}
+.big-number{height:98px;padding:12px 9px;text-align:center;color:#ffe2b6;font:600 58px/1 var(--serif);letter-spacing:.015em;max-width:240px;margin:auto;display:block;font-variant-numeric:tabular-nums;border:1px solid #bd927f91;background:#1a1120;box-shadow:inset 0 2px 11px #08040a88}
+.big-number::placeholder{font-size:34px;color:#ad8e9d}
+.shared-card{border:1px solid #d5b08b52;background:#251c2d8a}
+.clue{font-weight:800;font-size:clamp(22px,3.7vw,32px);white-space:pre-wrap;overflow-wrap:anywhere;line-break:strict;line-height:1.5;padding:15px 16px;color:#ffe3b9;background:linear-gradient(145deg,#5d3e52,#34283d);border:1px solid #d9b1855e;border-radius:13px;letter-spacing:-.018em}
+.clue::before{content:"“";font:400 35px/.8 var(--serif);color:#d9aa84;vertical-align:middle;margin-right:5px}
+.guess-count{color:#f6d5ae;font-size:14px;font-weight:750}
+.end-state{color:#b4edcf;font-weight:850;font-size:14px;letter-spacing:.045em}
+.round-complete{font:600 clamp(49px,9vw,82px)/1 var(--serif);color:#f4d1a1;letter-spacing:-.025em;text-shadow:0 0 30px #f0b9854d;margin-top:12px}
+/* Finale */
+.result{max-width:940px;margin:auto}
+.final-head{position:relative;isolation:isolate;text-align:center;padding:25px 12px 19px;border-bottom:1px solid #f2c89247;overflow:hidden}
+.final-head::before{content:"";position:absolute;z-index:-1;inset:-40px 0 0;background:radial-gradient(ellipse at 50% 45%,#d5a26428,transparent 67%),repeating-conic-gradient(from 3deg at 50% 42%,#eec4950c 0deg 1deg,transparent 1deg 28deg);mask-image:radial-gradient(ellipse at 50% 48%,#000 10%,transparent 73%);pointer-events:none}
+.final-head .eyebrow{font-size:13px;letter-spacing:.2em}
+.final-head h1{font-family:var(--serif);color:#ffe7bd;font-size:clamp(30px,4.8vw,51px);margin:8px 0}
+.final-head p{font-size:14px}
+.winner-banner{display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 9px 0;text-align:center}
+.winner-ornament{width:34px;height:34px;display:grid;place-items:center;transform:rotate(45deg);border:1px solid #deb47e;box-shadow:0 0 18px #d8b16a38;border-radius:8px;background:#6b4d43;color:#ffe4b4;flex-shrink:0}
+.winner-ornament span{transform:rotate(-45deg);font:600 21px/1 var(--serif)}
+.winner-name{min-width:0;color:#f5dfb4;font-size:clamp(22px,3.9vw,36px);line-height:1.4;font-weight:850;overflow-wrap:anywhere}
+.rank-row{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:13px;padding:14px 18px;border:1px solid #b28c9d46;border-radius:15px;background:linear-gradient(110deg,#281e30,#201827);margin-top:11px;min-width:0;animation:arrival .42s ease both}
+.rank-row:nth-child(2){animation-delay:.06s}.rank-row:nth-child(3){animation-delay:.12s}.rank-row:nth-child(4){animation-delay:.18s}
+.rank-row.winner{background:linear-gradient(110deg,#704e4a,#4a3349 75%);border-color:#ecca99;box-shadow:0 6px 23px #f1bd8225,inset 0 0 0 1px #f0cb9540}
+.rank-n{font:500 31px/1 var(--serif);color:#d1c2d1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank-n .ordinal{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;margin-left:2px;font-weight:700}
+.winner .rank-n{color:#ffe8af}
+.rank-person{font-size:23px;font-weight:850;overflow-wrap:anywhere;line-height:1.4}
+.rank-score{text-align:right;color:#f4e5d5}
+.rank-score strong{font:600 clamp(30px,5vw,44px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.rank-score span{display:block;font-size:11px;color:#c8b4c7;margin-top:5px;white-space:nowrap}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:4px}
+.detail{border:1px solid #aa899e61;border-radius:14px;background:#1c1525;padding:17px;min-width:0}
+.detail h3{margin-top:8px}
+.answer{color:#ffe1ad;font:600 42px/1 var(--serif);margin:5px 0}
+.detail table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px;font-size:15px}
+.detail td,.detail th{padding:8px 5px;border-bottom:1px solid #9c81934d;text-align:right}
+.detail td:first-child,.detail th:first-child{text-align:left}
+.detail td:last-child{color:#b2e4d2;font-weight:850}
+.clue-small{white-space:pre-wrap;overflow-wrap:anywhere;line-break:strict;color:#e0cddd;font-size:14px;margin:12px 0}
+@keyframes arrival{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-flip{0%{transform:rotateY(75deg) scale(.92);opacity:.25}100%{transform:rotateY(0) scale(1);opacity:1}}
+@media(min-width:950px){.lobby .hero{padding:40px 34px 32px}.lobby-controls{padding-right:34px}}
+@media(max-width:760px){
+ .shell{padding:12px max(14px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ header{margin-bottom:17px;padding-bottom:14px}
+ .brand-mark{width:32px;height:32px}.brand-mark span{font-size:23px}.brand-sub{font-size:10px;letter-spacing:.015em}.brand{gap:9px}
+ .card{padding:19px;border-radius:19px}.lobby{display:block;padding:0}
+ .hero{border-right:0;border-bottom:1px solid #be988d54;padding:24px 21px 20px;gap:12px;border-radius:19px 19px 0 0}
+ .hero::after{inset:9px;border-radius:14px}
+ .hero-copy{max-width:100%}.hero h1{font-size:clamp(28px,7vw,39px)}
+ .hero-art{min-height:153px;height:153px}.deck{height:160px;width:250px;transform:scale(.8);transform-origin:50% 45%}.orbit-ring{width:208px}.hero-stats{padding-top:10px}
+ .hero-stats strong{font-size:25px}.hero-stats span{font-size:10px;margin-top:3px}.lobby-controls{padding:19px;gap:14px}
+ .grid,.details{grid-template-columns:1fr}.grid{gap:16px}
+ .stack{gap:15px}
+ .scale{gap:8px}.scale span{font-size:12.5px}
+ .question-card{padding:22px 18px 17px;border-radius:16px}
+ .topic{font-size:clamp(22px,5.5vw,30px);margin:10px 0 17px}
+ .topic.small-topic{font-size:clamp(20px,5vw,27px)}
+ .topic-list{max-height:235px;min-height:100px}
+ .empty-card{min-height:144px;padding:17px;gap:10px}
+ .empty-card .empty-orbit{width:49px;height:49px;border-radius:16px}.empty-card .empty-orbit span{font-size:34px}
+ .rank-row{grid-template-columns:40px minmax(0,1fr) auto;padding:13px;gap:9px}.rank-n{font-size:25px}
+ .rank-person{font-size:20px}.btn.slim{padding:9px 10px}
+ .buttons>*{min-width:105px}
+ .round-count{font-size:18px}.round-name{font-size:12px;padding:6px 10px}
+ .step{font-size:9px;gap:3px}.steps{gap:4px}
+ .private-medallion{width:70px;height:70px;border-radius:19px;margin-top:6px}
+ .gate{padding:24px 19px}
+ .secret-number{height:165px;width:142px}
+ .big-number{height:84px;font-size:48px}
+ .shared-card{padding:15px}.clue{padding:12px}
+}
+@media(max-width:360px){.brand-title{font-size:12px}.brand-sub{font-size:9px}.brand-mark{width:27px;height:27px}.shell{padding-left:10px;padding-right:10px}.card{padding:15px}.lobby{padding:0}.lobby-controls{padding:15px}.hero{padding:21px 16px}.btn{padding:12px 10px;font-size:14px}.round-name{font-size:11px}.player-pill{font-size:11px}.name{font-size:13px;padding:6px 8px}}
+@media(min-width:761px) and (max-height:760px){.shell{padding-top:12px}header{margin-bottom:18px;padding-bottom:12px}.hero-art{min-height:180px}.hero{padding-top:25px;gap:13px}.lobby-controls{padding-top:23px;padding-bottom:23px;gap:12px}.lobby-controls .section{padding:12px}.card:not(.lobby){padding:25px}.topic-list{max-height:235px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-  let registration = null;
-  let waitingWorker = null;
-  let refreshing = false;
-  let updateRequested = false;
-  // Ignore initial controller claim on a fresh installation.
-  let alreadyControlled = Boolean(navigator.serviceWorker.controller);
 
-  function announceUpdate(worker = null) {
-    if (!alreadyControlled) return;
-    if (worker) waitingWorker = worker;
-    notice.hidden = false;
-  }
-  function reloadUpdatedApp() {
-    if (refreshing) return;
-    refreshing = true;
-    try { sessionStorage.setItem('mtq-just-updated','yes'); } catch (_) {}
-    window.location.reload();
-  }
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!alreadyControlled) { alreadyControlled = true; return; }
-    waitingWorker = null;
-    if (updateRequested) reloadUpdatedApp();
-    else announceUpdate(); // New SW activated automatically; user chooses when to refresh.
-  });
-  updateNow.addEventListener('click', () => {
-    updateRequested = true;
-    updateNow.disabled = true;
-    message.textContent = '新しいバージョンを読み込んでいます…';
-    const worker = registration?.waiting || waitingWorker;
-    if (worker && worker.state !== 'activated') worker.postMessage({type:'SKIP_WAITING'});
-    else reloadUpdatedApp();
-  });
-  updateLater.addEventListener('click', () => {notice.hidden = true;});
-  function watchInstalling(reg) {
-    const installing = reg.installing;
-    if (!installing) return;
-    installing.addEventListener('statechange', () => {
-      if (installing.state === 'installed' && alreadyControlled) {
-        // If the service worker waits, prompt before activation. If it skips
-        // waiting, controllerchange will prompt to reload in its place.
-        if (reg.waiting) announceUpdate(reg.waiting);
-      }
-    });
-  }
-  async function check() {
-    if (document.hidden || !navigator.onLine || !registration) return;
-    try {
-      await registration.update();
-      if (registration.waiting) announceUpdate(registration.waiting);
-    } catch (err) {console.debug('更新確認をスキップ', err);}
-  }
-  window.addEventListener('load', async () => {
-    try {
-      registration = await navigator.serviceWorker.register('./service-worker.js?v=55',
-         {scope:'./', updateViaCache:'none'});
-      registration.addEventListener('updatefound', () => watchInstalling(registration));
-      if (registration.installing) watchInstalling(registration);
-      if (registration.waiting) announceUpdate(registration.waiting);
-      await check();
-    } catch (err) {console.warn('オフライン登録ができませんでした',err);}
-  });
-  document.addEventListener('visibilitychange', () => {if (!document.hidden) void check();});
-  window.addEventListener('online', () => void check());
-  window.setInterval(() => {if (!document.hidden) void check();}, 30*60*1000);
-})();
-</script></body></html>
+/* V2 : readable question face; only automatic draws. */
+.question-card{
+  background:linear-gradient(155deg,#fffdf6 0%,#fff7e9 60%,#f8ead1 100%);
+  color:#231e29;
+  padding:clamp(22px,3vw,33px);
+  border-color:#fff0d3;
+  box-shadow:0 9px 24px #09050c58,inset 0 0 1px #fff;
+}
+.question-card::after{border-color:#9b795432;inset:8px}
+.question-card .genre{font-family:inherit;color:#6d4f4c;font-size:14px;line-height:1.5;letter-spacing:0;font-weight:750;overflow-wrap:anywhere}
+.topic,.topic.small-topic{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;
+  font-size:clamp(25px,3.6vw,39px);
+  line-height:1.6;letter-spacing:.015em;font-weight:800;
+  margin:15px 0 25px;white-space:normal;word-break:normal;line-break:strict;
+  overflow-wrap:break-word;text-wrap:pretty;color:#241d28;
+}
+.topic.small-topic{font-size:clamp(24px,3vw,32px)}
+.scale{gap:12px;align-items:stretch}
+.scale::before{display:none}
+.scale>div,.scale>div:last-child{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;
+  border-radius:11px;padding:13px 14px;background:#f5e4e6;border:1px solid #e3c6cd;border-top:4px solid #9f4f6b;
+}
+.scale>div:last-child{background:#e5f0e8;border-color:#c0d8c7;border-top:4px solid #517e66}
+.scale b{font:700 15px/1.4 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;color:#7a304a;white-space:nowrap;margin-bottom:8px}
+.scale>div:last-child b{color:#2d614c}
+.scale b strong{font-size:31px;font-family:var(--serif);line-height:1;margin-right:3px}
+.scale span{font-size:17px;font-weight:700;line-height:1.65;color:#332630;word-break:normal;overflow-wrap:break-word;letter-spacing:.015em}
+.random-card-stage{width:min(100%,820px);margin:5px auto 0}
+.random-card-stage .question-card{min-height:240px;display:flex;flex-direction:column;justify-content:center}
+.random-card-stage .topic{font-size:clamp(28px,4vw,43px);margin-top:19px;margin-bottom:28px}
+.random-card-stage .question-card .scale{margin-top:auto}
+.random-card-stage .genre{font-size:15px}
+.random-actions{width:min(100%,820px);margin:0 auto;display:grid;gap:10px}
+.random-actions .primary{font-size:18px;min-height:60px}
+.random-actions .hint{text-align:center}
+.lobby-controls{justify-content:center}
+.lobby-controls .notice{font-size:14px}
+.shuffle-rules{display:flex;flex-direction:column;gap:9px}
+.shuffle-rule{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;color:#f1dfd9;font-size:14px}
+.shuffle-rule span:first-child{color:#f4d1a1;font-size:18px;line-height:1.25;text-align:center}
+.shared-card{padding:0;border:0;background:transparent}
+.shared-card .clue{font-size:clamp(24px,3.4vw,33px);line-height:1.6;padding:18px;background:#392b40;color:#fff3df;border-color:#d4b19a88;overflow-wrap:anywhere}
+.shared-card .label{font-size:15px;color:#f2d8bf;margin:12px 0 8px}
+.player-pill{white-space:normal;overflow-wrap:break-word}
+@media(max-width:760px){
+  .question-card{padding:21px 18px 18px}
+  .question-card .genre{font-size:13px}
+  .topic,.topic.small-topic,.random-card-stage .topic{font-size:clamp(25px,6.8vw,33px);margin:14px 0 20px;line-height:1.55;letter-spacing:.01em}
+  .scale{gap:9px}
+  .scale>div,.scale>div:last-child{padding:10px 9px}
+  .scale b{font-size:13px;margin-bottom:5px}
+  .scale b strong{font-size:26px}
+  .scale span{font-size:16px;line-height:1.6}
+  .random-card-stage .question-card{min-height:0}
+  .random-card-stage .genre{font-size:13px}
+  .shared-card{padding:0}
+  .shared-card .clue{padding:14px;font-size:24px}
+}
+@media(max-width:400px){
+  .scale{grid-template-columns:1fr;gap:8px}
+  .scale>div,.scale>div:last-child{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr);align-items:center;gap:9px;border-top-width:1px;border-left:4px solid #9f4f6b;padding:10px 11px}
+  .scale>div:last-child{border-left-color:#517e66}
+  .scale b{margin:0;white-space:normal;font-size:12px}
+  .scale b strong{display:block;font-size:27px;margin:0 0 2px}
+  .topic,.topic.small-topic,.random-card-stage .topic{font-size:25px;line-height:1.6}
+}
+
+
+/* V3 — Japanese phrase-aware typography. */
+.topic,.topic.small-topic,.random-card-stage .topic{
+ font-size:clamp(23px,2.95vw,35px);
+ line-height:1.52;letter-spacing:.005em;font-weight:750;
+ margin:17px 0 23px;
+ max-inline-size:19em;
+ white-space:normal;text-wrap:balance;
+ word-break:normal;overflow-wrap:normal;line-break:strict;
+}
+.topic.small-topic{font-size:clamp(22px,2.65vw,29px);max-inline-size:19em}
+.random-card-stage .topic{font-size:clamp(25px,3.05vw,36px);max-inline-size:19em}
+.phrase-layout .phrase{display:inline-block;white-space:nowrap;word-break:keep-all}
+.phrase-layout .topic-line{display:block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+.detail .phrase-layout{font-size:18px;line-height:1.55;text-wrap:balance;max-inline-size:100%}
+.question-card .genre{font-weight:650}
+.scale span{font-size:16px;line-height:1.55;letter-spacing:0}
+@media(max-width:760px){
+ .topic,.topic.small-topic,.random-card-stage .topic{font-size:clamp(22px,5.3vw,28px);line-height:1.52;margin:12px 0 18px;letter-spacing:0}
+ .scale span{font-size:15px;line-height:1.55}
+}
+@media(max-width:480px){
+ .scale{grid-template-columns:1fr;gap:7px}
+ .scale>div,.scale>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 12px;border-top-width:1px;border-left:4px solid #9f4f6b}
+ .scale>div:last-child{border-left-color:#517e66}
+ .scale b{font-size:12px;margin:0;white-space:nowrap}
+ .scale b strong{display:inline;font-size:25px;margin-right:3px}
+ .scale span{font-size:15px;line-height:1.5}
+}
+
+
+/* V4: primary layout for tablets in landscape, with touch-friendly entry. */
+.guess-entry{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+.guess-entry .big-number{height:82px;max-width:100%;font-size:49px;background:#171020;color:#ffe4b5;font-variant-numeric:tabular-nums;caret-color:transparent;text-align:center}
+.guess-entry .big-number[readonly]{cursor:default}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:460px;margin:auto}
+.num-key{border:1px solid #b2919b70;background:linear-gradient(145deg,#493347,#312439);border-radius:12px;min-height:50px;color:#fff0db;box-shadow:inset 0 1px 0 #f5d6b518,0 3px 5px #140a1c53;text-align:center;font-size:24px;font-weight:750;line-height:1.15;padding:8px 4px;touch-action:manipulation}
+.num-key:active{background:#6b4b59;transform:translateY(1px)}
+.num-key.function-key{font-family:inherit;font-size:14px;font-weight:700;color:#e8d6d8;background:#2b2033}
+.num-key:focus-visible{outline:3px solid #f4d1a1;outline-offset:2px}
+.guess-entry .primary{min-height:55px;font-size:17px}
+.guess-entry .error{font-size:13px;margin:0;text-align:center}
+.guess-entry .error:empty{display:none}
+@media(orientation:landscape) and (min-width:760px){
+ .shell{max-width:1320px;padding:12px max(19px,env(safe-area-inset-right)) max(17px,env(safe-area-inset-bottom)) max(19px,env(safe-area-inset-left))}
+ header{padding:4px 0 10px;margin-bottom:13px}
+ .brand-mark{width:35px;height:35px}
+ .brand-title{font-size:clamp(17px,2vw,23px)}
+ .brand-sub{font-size:10px;margin-top:3px}
+ .card,.card:not(.lobby){padding:clamp(17px,2.25vw,30px);border-radius:21px}
+ .card.stack{gap:12px}
+ .card.lobby{padding:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px}
+ .lobby .hero{border-right:1px solid #be988d54;border-bottom:0;border-radius:0;padding:26px 28px;gap:13px}
+ .hero-art{height:auto;min-height:180px}
+ .lobby-controls{padding:24px 25px 24px 0;gap:12px}
+ .lobby-controls .section{padding:15px}
+ .lobby-controls .btn.primary{min-height:56px}
+ .grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(15px,2vw,24px);align-items:start}
+ .details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .round-top{gap:10px;margin:0}
+ .round-count{font-size:21px}
+ .round-name{font-size:14px}
+ .steps{margin:0 0 3px}
+ .step{height:16px}
+ .random-card-stage{width:min(100%,970px);margin:0 auto}
+ .random-card-stage h2{font-size:23px;margin-bottom:10px}
+ .random-card-stage .question-card{min-height:210px;padding:clamp(22px,2.6vw,34px)}
+ .random-card-stage .topic{font-size:clamp(27px,3.0vw,37px);max-inline-size:19em;line-height:1.5;margin:14px 0 20px}
+ .random-actions{width:min(100%,970px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;align-items:stretch}
+ .random-actions .primary,.random-actions .ghost{min-height:59px;font-size:16px}
+ .random-actions .hint{grid-column:1/-1;margin-top:0;font-size:12px}
+ .question-card{padding:clamp(20px,2.2vw,26px)}
+ .topic,.topic.small-topic{font-size:clamp(23px,2.55vw,31px);line-height:1.5;max-inline-size:19em;margin:11px 0 17px}
+ .scale{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .scale>div,.scale>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-left-width:1px;border-top-width:4px;padding:10px 12px}
+ .scale b{font-size:13px;margin:0;white-space:nowrap}
+ .scale b strong{display:inline;font-size:27px;margin-right:3px}
+ .scale span{font-size:15.5px;line-height:1.5}
+ .shared-card .label{font-size:14px}
+ .shared-card .clue{font-size:clamp(22px,2.5vw,30px);padding:14px;line-height:1.5}
+ .private-panel{padding:16px;gap:10px}
+ .private-panel .label{margin-bottom:4px}
+ .private-panel .private{font-size:14px}
+ .private-panel .secret-number{width:142px;height:159px;font-size:83px}
+ .private-panel textarea{min-height:82px}
+ .player-strip{gap:6px;margin:0}
+ .player-pill{font-size:12px;padding:7px 4px}
+ .guess-entry{gap:8px}
+ .guess-entry .big-number{height:65px;font-size:42px}
+ .keypad{gap:7px}
+ .num-key{min-height:47px;font-size:23px;padding:6px 4px}
+ .num-key.function-key{font-size:13px}
+ .guess-entry .primary{min-height:51px}
+ .center.gate{max-width:850px;padding:23px 30px;gap:12px}
+ .gate h1{margin-top:10px}
+ .private-medallion{width:72px;height:72px;border-radius:18px}
+ .round-complete{font-size:clamp(45px,6vw,73px)}
+ .final-head{padding:14px 12px 13px}
+ .rank-row{padding:11px 15px;margin-top:8px}
+}
+@media(orientation:landscape) and (min-width:760px) and (max-height:650px){
+ .shell{padding-top:7px;padding-bottom:10px}
+ header{margin-bottom:8px;padding-bottom:8px}
+ .brand-mark{width:29px;height:29px}
+ .card,.card:not(.lobby){padding:15px 19px}
+ .card.stack{gap:9px}
+ .round-count{font-size:18px}
+ .step{height:13px}
+ .random-card-stage .question-card{min-height:165px;padding:19px 25px}
+ .private-panel{padding:12px;gap:8px}
+ .private-panel .secret-number{width:112px;height:122px;font-size:64px}
+ .private-panel textarea{min-height:60px}
+ .guess-entry{gap:6px}
+ .guess-entry .big-number{height:54px;font-size:34px}
+ .keypad{gap:5px}
+ .num-key{min-height:40px;font-size:19px;padding:4px}
+ .guess-entry .primary{min-height:44px;font-size:15px}
+ .private-panel h2{font-size:19px;margin-bottom:3px}
+ .shared-card .clue{padding:11px;font-size:21px}
+ .lobby .hero{padding:19px 23px;gap:8px}
+ .hero-art{min-height:142px;height:142px}
+ .deck{transform:scale(.75);transform-origin:50% 40%}
+ .lobby-controls{gap:9px;padding:17px 18px 17px 0}
+ .lobby-controls .section{padding:10px}
+}
+@media(orientation:portrait) and (min-width:761px) and (max-width:1100px){
+ .shell{max-width:920px}
+ .grid{grid-template-columns:1fr}
+ .lobby{display:block;padding:0}
+ .hero{border-bottom:1px solid #be988d54;border-right:0}
+ .hero-art{min-height:185px}
+ .lobby-controls{padding:23px 27px}
+ .random-actions{grid-template-columns:1fr}
+ .guess-entry{max-width:520px;margin:auto}
+ .keypad{max-width:520px}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><span class="brand-mark" aria-hidden="true"><span>?</span></span><div><div class="brand-title">HOW WELL DO YOU KNOW ME?</div><div class="brand-sub">30日レク — Lounge Edition v4</div></div></div><button class="btn ghost slim" id="reset" type="button" hidden>最初に戻る</button></header>
+<main id="app"></main>
+</div>
+<script>
+"use strict";
+const TOPICS = [{"id":1,"genre":"日常・こだわり","q":"朝起きてすぐにしたいこと","low":"全然したくない","high":"真っ先にしたい"},{"id":2,"genre":"日常・こだわり","q":"家にあったら生活が快適になるもの","low":"なくても平気","high":"生活が変わる"},{"id":3,"genre":"日常・こだわり","q":"疲れた日の夕飯でうれしいもの","low":"気分が上がらない","high":"最高にうれしい"},{"id":4,"genre":"日常・こだわり","q":"家事の中で面倒だと感じる作業","low":"全く苦にならない","high":"絶対に後回しにしたい"},{"id":5,"genre":"日常・こだわり","q":"自分の部屋に置きたいインテリア","low":"全く興味がない","high":"絶対に置きたい"},{"id":6,"genre":"日常・こだわり","q":"雨の日に家でやりたいこと","low":"気が進まない","high":"一日中やりたい"},{"id":7,"genre":"日常・こだわり","q":"自分がつい買ってしまうもの","low":"衝動買いしない","high":"見つけたら即購入"},{"id":8,"genre":"日常・こだわり","q":"コンビニでつい手に取る商品","low":"ほぼ選ばない","high":"毎回買いたくなる"},{"id":9,"genre":"日常・こだわり","q":"家の中で散らかっていると気になる場所","low":"放っておける","high":"すぐ片付けたい"},{"id":10,"genre":"日常・こだわり","q":"寝る前に過ごしたい時間","low":"気持ちが落ち着かない","high":"最高に落ち着く"},{"id":11,"genre":"日常・こだわり","q":"服を選ぶときに重視するポイント","low":"ほとんど重視しない","high":"絶対に譲れない"},{"id":12,"genre":"日常・こだわり","q":"外出前の身支度で手を抜ける部分","low":"絶対に手を抜けない","high":"全く気にしない"},{"id":13,"genre":"日常・こだわり","q":"お風呂での時間を贅沢にするもの","low":"あっても変わらない","high":"毎日使いたい"},{"id":14,"genre":"日常・こだわり","q":"一日の中で幸せを感じる瞬間","low":"ほとんど感じない","high":"心から幸せ"},{"id":15,"genre":"日常・こだわり","q":"一人で外食するなら入りやすい店","low":"絶対に入りづらい","high":"気軽に入れる"},{"id":16,"genre":"日常・こだわり","q":"家電の故障で困るもの","low":"なくても困らない","high":"一日でも困る"},{"id":17,"genre":"日常・こだわり","q":"自分が我慢できる部屋の汚れ","low":"全く我慢できない","high":"余裕で我慢できる"},{"id":18,"genre":"日常・こだわり","q":"時間を忘れて見続けてしまう動画","low":"すぐ飽きる","high":"何時間でも見られる"},{"id":19,"genre":"日常・こだわり","q":"自分の機嫌を直してくれる小さな出来事","low":"全然変わらない","high":"一瞬で機嫌が良くなる"},{"id":20,"genre":"日常・こだわり","q":"自分の生活に取り入れたい朝の習慣","low":"絶対続かない","high":"喜んで毎日続ける"},{"id":21,"genre":"日常・こだわり","q":"忙しい日に省略しても平気なこと","low":"絶対に省略できない","high":"迷わず省略できる"},{"id":22,"genre":"日常・こだわり","q":"自宅で一番リラックスできる過ごし方","low":"落ち着かない","high":"完全にくつろげる"},{"id":23,"genre":"日常・こだわり","q":"予定が急に空いた日にまずしたいこと","low":"別にしたくない","high":"すぐにしたい"},{"id":24,"genre":"日常・こだわり","q":"家族に任せられたら助かること","low":"自分で十分できる","high":"本気で助かる"},{"id":25,"genre":"日常・こだわり","q":"自分の生活で地味にストレスになること","low":"全く気にならない","high":"毎日だと限界"},{"id":26,"genre":"休日・遊び・趣味","q":"休日に誘われたら行きたい場所","low":"行きたくない","high":"即答で行きたい"},{"id":27,"genre":"休日・遊び・趣味","q":"友達とやるなら盛り上がりそうな遊び","low":"あまり盛り上がらない","high":"大盛り上がり"},{"id":28,"genre":"休日・遊び・趣味","q":"一人でも満喫できる休日の過ごし方","low":"一人では無理","high":"一人だからこそ最高"},{"id":29,"genre":"休日・遊び・趣味","q":"旅行先で経験したいアクティビティ","low":"絶対に避けたい","high":"絶対に体験したい"},{"id":30,"genre":"休日・遊び・趣味","q":"日帰り旅行でうれしい寄り道","low":"興味がない","high":"目的地以上に楽しみ"},{"id":31,"genre":"休日・遊び・趣味","q":"旅行でお金をかけたい部分","low":"節約したい","high":"惜しまず使いたい"},{"id":32,"genre":"休日・遊び・趣味","q":"ホテルにあったらうれしいサービス","low":"なくても平気","high":"最高にありがたい"},{"id":33,"genre":"休日・遊び・趣味","q":"遠出してでも見たい景色","low":"近所でも十分","high":"何時間かけても見たい"},{"id":34,"genre":"休日・遊び・趣味","q":"友達と泊まりで行くなら楽しそうな場所","low":"気が進まない","high":"思い出になる"},{"id":35,"genre":"休日・遊び・趣味","q":"大人数でやると楽しいレクリエーション","low":"退屈になりそう","high":"夢中になる"},{"id":36,"genre":"休日・遊び・趣味","q":"雨で予定が変わったときの代わりの遊び","low":"がっかりする","high":"むしろ楽しみ"},{"id":37,"genre":"休日・遊び・趣味","q":"昔好きだった遊びで今もやりたいもの","low":"もう興味がない","high":"今すぐやりたい"},{"id":38,"genre":"休日・遊び・趣味","q":"旅行のお土産でもらってうれしいもの","low":"あまり使わない","high":"大喜びする"},{"id":39,"genre":"休日・遊び・趣味","q":"休日に挑戦したい新しい趣味","low":"挑戦したくない","high":"すぐ始めたい"},{"id":40,"genre":"休日・遊び・趣味","q":"人に勧めたくなる娯楽","low":"勧めるほどではない","high":"絶対に勧めたい"},{"id":41,"genre":"休日・遊び・趣味","q":"イベントで自分が任されたい役割","low":"絶対に避けたい","high":"喜んで引き受ける"},{"id":42,"genre":"休日・遊び・趣味","q":"テーマパークで乗りたいアトラクション","low":"絶対に乗らない","high":"何度でも乗りたい"},{"id":43,"genre":"休日・遊び・趣味","q":"臨時休暇が取れた日にしたい贅沢","low":"魅力を感じない","high":"迷わず実行したい"},{"id":44,"genre":"休日・遊び・趣味","q":"子どもの頃に戻った気分になれる遊び","low":"懐かしくない","high":"童心に返る"},{"id":45,"genre":"休日・遊び・趣味","q":"休みの日に友達と過ごしたい時間帯","low":"都合が悪い","high":"一番うれしい"},{"id":46,"genre":"休日・遊び・趣味","q":"夜更かししてまで続けたいこと","low":"すぐ寝たい","high":"朝まで続けたい"},{"id":47,"genre":"休日・遊び・趣味","q":"初めての街で見つけるとうれしい店","low":"素通りする","high":"必ず立ち寄る"},{"id":48,"genre":"休日・遊び・趣味","q":"休日の予定を変更してでも参加したい誘い","low":"予定を優先する","high":"すぐ変更する"},{"id":49,"genre":"休日・遊び・趣味","q":"見ているだけでも楽しいもの","low":"全く興味がない","high":"ずっと眺めたい"},{"id":50,"genre":"休日・遊び・趣味","q":"次の集まりでみんなと作ってみたい思い出","low":"特に魅力がない","high":"絶対に実現したい"},{"id":51,"genre":"性格・意外な一面","q":"実は自分が負けず嫌いになる場面","low":"勝敗を気にしない","high":"絶対に負けたくない"},{"id":52,"genre":"性格・意外な一面","q":"自分では意外と得意だと思っていること","low":"苦手意識がある","high":"人に自慢できる"},{"id":53,"genre":"性格・意外な一面","q":"人には見られたくない自分の瞬間","low":"見られても平気","high":"絶対に見られたくない"},{"id":54,"genre":"性格・意外な一面","q":"褒められると照れてしまう自分の特徴","low":"何とも思わない","high":"顔が赤くなる"},{"id":55,"genre":"性格・意外な一面","q":"自分の中で子どもっぽいと思う一面","low":"そうは思わない","high":"かなり子どもっぽい"},{"id":56,"genre":"性格・意外な一面","q":"自分が意外と頑固になるこだわり","low":"すぐに譲れる","high":"絶対に譲れない"},{"id":57,"genre":"性格・意外な一面","q":"人前で緊張してしまう状況","low":"全く緊張しない","high":"頭が真っ白になる"},{"id":58,"genre":"性格・意外な一面","q":"自分が涙もろくなる出来事","low":"涙は出ない","high":"号泣してしまう"},{"id":59,"genre":"性格・意外な一面","q":"一人のときについやってしまう行動","low":"ほとんどしない","high":"無意識にやる"},{"id":60,"genre":"性格・意外な一面","q":"自分の性格で直したいと思うところ","low":"直す気はない","high":"本気で直したい"},{"id":61,"genre":"性格・意外な一面","q":"自分が人より敏感だと感じること","low":"ほとんど気づかない","high":"すぐに気づく"},{"id":62,"genre":"性格・意外な一面","q":"自分の意外な弱点だと思うもの","low":"余裕で平気","high":"本当に弱い"},{"id":63,"genre":"性格・意外な一面","q":"感情が表情に出てしまう場面","low":"完全に隠せる","high":"全く隠せない"},{"id":64,"genre":"性格・意外な一面","q":"自分がつい真剣になってしまうこと","low":"適当に済ませる","high":"全力を出す"},{"id":65,"genre":"性格・意外な一面","q":"人から任されると燃えること","low":"やる気にならない","high":"本領を発揮する"},{"id":66,"genre":"性格・意外な一面","q":"実は人に頼るのが苦手な場面","low":"気軽に頼れる","high":"自力で抱え込む"},{"id":67,"genre":"性格・意外な一面","q":"自分の自信につながる出来事","low":"自信に関係ない","high":"一気に自信がつく"},{"id":68,"genre":"性格・意外な一面","q":"自分が怖いと感じる身近なもの","low":"全く怖くない","high":"絶対に近づけない"},{"id":69,"genre":"性格・意外な一面","q":"自分がつい考えすぎてしまうこと","low":"全く考え込まない","high":"眠れないほど考える"},{"id":70,"genre":"性格・意外な一面","q":"失敗しても笑って済ませられること","low":"深く落ち込む","high":"大笑いで終わる"},{"id":71,"genre":"性格・意外な一面","q":"自分が意外と大胆になれる状況","low":"消極的になる","high":"思い切って動ける"},{"id":72,"genre":"性格・意外な一面","q":"自分の気持ちを切り替えられるきっかけ","low":"引きずってしまう","high":"一瞬で切り替わる"},{"id":73,"genre":"性格・意外な一面","q":"自分がすぐに顔に出してしまう感情","low":"表情に出ない","high":"誰でも分かる"},{"id":74,"genre":"性格・意外な一面","q":"ちょっとだけ自分に甘くなる言い訳","low":"許せない","high":"喜んで許せる"},{"id":75,"genre":"性格・意外な一面","q":"周りに知られていない自分の好きな一面","low":"好きとは思わない","high":"実は誇りに思う"},{"id":76,"genre":"友情・人間関係","q":"友達にされても意外と許せること","low":"絶対に許せない","high":"笑って許せる"},{"id":77,"genre":"友情・人間関係","q":"友達からされるとうれしい気遣い","low":"特にうれしくない","high":"ずっと覚えている"},{"id":78,"genre":"友情・人間関係","q":"友達との約束で許せる遅刻理由","low":"納得できない","high":"快く許せる"},{"id":79,"genre":"友情・人間関係","q":"落ち込んだとき友達にしてほしいこと","low":"そっとしてほしい","high":"本当に救われる"},{"id":80,"genre":"友情・人間関係","q":"友達にだけ相談できる内容","low":"話したくない","high":"気軽に話せる"},{"id":81,"genre":"友情・人間関係","q":"長く付き合う友達に求める性格","low":"あまり大切でない","high":"絶対に大切"},{"id":82,"genre":"友情・人間関係","q":"友達からの誘いで断りづらいもの","low":"気軽に断れる","high":"どうしても断れない"},{"id":83,"genre":"友情・人間関係","q":"友達の家に行ったときに気になること","low":"気にならない","high":"すごく気になる"},{"id":84,"genre":"友情・人間関係","q":"自分のために友達がしてくれたら感動すること","low":"普通のこと","high":"一生忘れない"},{"id":85,"genre":"友情・人間関係","q":"友達に言われて地味に傷つく言葉","low":"全く傷つかない","high":"かなり傷つく"},{"id":86,"genre":"友情・人間関係","q":"友達に話されると反応に困る話題","low":"自然に反応できる","high":"言葉に詰まる"},{"id":87,"genre":"友情・人間関係","q":"友達に借りられても平気な自分のもの","low":"絶対に貸せない","high":"気軽に貸せる"},{"id":88,"genre":"友情・人間関係","q":"友達にされると距離を置きたくなること","low":"全く気にならない","high":"関係を見直す"},{"id":89,"genre":"友情・人間関係","q":"友達同士で秘密にしてほしい内容","low":"広まっても平気","high":"絶対に秘密にしたい"},{"id":90,"genre":"友情・人間関係","q":"集まりで自分が好きな空気感","low":"居心地が悪い","high":"ずっといたい"},{"id":91,"genre":"友情・人間関係","q":"友達の意外な一面で好感が上がること","low":"印象は変わらない","high":"一気に好感が上がる"},{"id":92,"genre":"友情・人間関係","q":"久しぶりに会う友達と話したいこと","low":"興味がない","high":"真っ先に話したい"},{"id":93,"genre":"友情・人間関係","q":"自分が友達のためなら頑張れること","low":"引き受けられない","high":"進んでやる"},{"id":94,"genre":"友情・人間関係","q":"友達に悪意なく指摘されても平気なこと","low":"かなり気にする","high":"素直に笑える"},{"id":95,"genre":"友情・人間関係","q":"友達からもらう連絡でうれしいもの","low":"特にうれしくない","high":"すぐ返信したい"},{"id":96,"genre":"友情・人間関係","q":"友達にめでたいことがあったときしたいお祝い","low":"やりたくない","high":"全力で祝いたい"},{"id":97,"genre":"友情・人間関係","q":"初対面の人と仲良くなるきっかけ","low":"距離が縮まらない","high":"すぐ打ち解ける"},{"id":98,"genre":"友情・人間関係","q":"仲良くなるまで人に見せない一面","low":"すぐ見せられる","high":"親友にしか見せない"},{"id":99,"genre":"友情・人間関係","q":"友達に自分を理解してもらえたと感じる瞬間","low":"理解されたと思わない","high":"心から理解されたと思う"},{"id":100,"genre":"友情・人間関係","q":"昔からの友達とだからこそできること","low":"誰とでもできる","high":"この仲間だからできる"},{"id":101,"genre":"お金・暮らし","q":"急に100万円もらったらやってみたいこと","low":"全く使いたくない","high":"迷わず使いたい"},{"id":102,"genre":"お金・暮らし","q":"自分へのご褒美にお金をかけたいもの","low":"お金をかけたくない","high":"奮発したい"},{"id":103,"genre":"お金・暮らし","q":"安くても十分だと思うもの","low":"安さでは選べない","high":"一番安いもので十分"},{"id":104,"genre":"お金・暮らし","q":"予想外の出費でも納得できるもの","low":"納得できない","high":"喜んで払える"},{"id":105,"genre":"お金・暮らし","q":"一万円のプレゼント券で選びたいもの","low":"魅力を感じない","high":"真っ先に選びたい"},{"id":106,"genre":"お金・暮らし","q":"高くても長く使いたいもの","low":"安物で構わない","high":"品質にこだわりたい"},{"id":107,"genre":"お金・暮らし","q":"節約のためならできること","low":"絶対に無理","high":"苦なくできる"},{"id":108,"genre":"お金・暮らし","q":"無料でもらえるなら欲しいもの","low":"受け取りたくない","high":"絶対に欲しい"},{"id":109,"genre":"お金・暮らし","q":"買い替えるタイミングで悩むもの","low":"すぐに決められる","high":"長く悩む"},{"id":110,"genre":"お金・暮らし","q":"自分がお金の無駄遣いだと思うこと","low":"価値がある","high":"本当にもったいない"},{"id":111,"genre":"お金・暮らし","q":"身軽に暮らすために手放せるもの","low":"絶対に手放せない","high":"今すぐ手放せる"},{"id":112,"genre":"お金・暮らし","q":"理想の家に欠かせない設備","low":"なくても平気","high":"絶対に必要"},{"id":113,"genre":"お金・暮らし","q":"住む場所を選ぶときに優先したい条件","low":"あまり気にしない","high":"絶対に譲れない"},{"id":114,"genre":"お金・暮らし","q":"もし自分専用の部屋があったら置きたいもの","low":"いらない","high":"真っ先に置きたい"},{"id":115,"genre":"お金・暮らし","q":"週に一度無料で利用できたらうれしいサービス","low":"利用しない","high":"毎週利用する"},{"id":116,"genre":"お金・暮らし","q":"思い切って買っても後悔しなさそうなもの","low":"必ず後悔する","high":"きっと大満足"},{"id":117,"genre":"お金・暮らし","q":"時間を買えるならお金を払って減らしたい作業","low":"自分でやりたい","high":"いくらか払って任せたい"},{"id":118,"genre":"お金・暮らし","q":"誕生日に現金以外でもらいたいもの","low":"困ってしまう","high":"すごく欲しい"},{"id":119,"genre":"お金・暮らし","q":"家族全員で楽しむために出費したいこと","low":"必要を感じない","high":"積極的に使いたい"},{"id":120,"genre":"お金・暮らし","q":"物を選ぶときに決め手となる特徴","low":"判断に関係しない","high":"それだけで決める"},{"id":121,"genre":"お金・暮らし","q":"一生無料になったら助かる費用","low":"ほとんど助からない","high":"人生が変わる"},{"id":122,"genre":"お金・暮らし","q":"少し奮発すれば気分が良くなる買い物","low":"気分は変わらない","high":"大満足"},{"id":123,"genre":"お金・暮らし","q":"自分がいつか持ってみたい高価なもの","low":"興味がない","high":"夢に見るほど欲しい"},{"id":124,"genre":"お金・暮らし","q":"臨時収入があったら誰かにしてあげたいこと","low":"したいと思わない","high":"すぐにしたい"},{"id":125,"genre":"お金・暮らし","q":"暮らしの中でこれだけは節約したくないもの","low":"節約できる","high":"絶対に削れない"},{"id":126,"genre":"仕事・社会・得手不得手","q":"もし転職するなら挑戦してみたい仕事","low":"絶対に選ばない","high":"本気でやってみたい"},{"id":127,"genre":"仕事・社会・得手不得手","q":"自分が働く上で大切にしたい条件","low":"気にしない","high":"最優先"},{"id":128,"genre":"仕事・社会・得手不得手","q":"職場で頼まれるとうれしい仕事","low":"気が進まない","high":"得意なので大歓迎"},{"id":129,"genre":"仕事・社会・得手不得手","q":"職場の人にされるとイラッとすること","low":"全く気にならない","high":"強いストレスになる"},{"id":130,"genre":"仕事・社会・得手不得手","q":"初めて任されたら不安な役割","low":"余裕でこなせる","high":"かなり不安"},{"id":131,"genre":"仕事・社会・得手不得手","q":"チームで力を発揮できそうな担当","low":"全く向いていない","high":"ぴったりだと思う"},{"id":132,"genre":"仕事・社会・得手不得手","q":"自分が仕事で達成感を覚える瞬間","low":"達成感がない","high":"最高の達成感"},{"id":133,"genre":"仕事・社会・得手不得手","q":"仕事仲間に言われてうれしい一言","low":"特に響かない","high":"自信がつく"},{"id":134,"genre":"仕事・社会・得手不得手","q":"自分の能力を生かせそうな特技","low":"役に立たない","high":"大いに役立つ"},{"id":135,"genre":"仕事・社会・得手不得手","q":"社会人になって身につけておきたかった技能","low":"不要だと思う","high":"絶対に身につけたい"},{"id":136,"genre":"仕事・社会・得手不得手","q":"仕事中にありがたい差し入れ","low":"不要","high":"心からうれしい"},{"id":137,"genre":"仕事・社会・得手不得手","q":"忙しい日に助けてもらいたいこと","low":"助けは不要","high":"本当にありがたい"},{"id":138,"genre":"仕事・社会・得手不得手","q":"自分に合いそうな働き方","low":"全く合わない","high":"理想そのもの"},{"id":139,"genre":"仕事・社会・得手不得手","q":"職場で勇気を出して言えそうなこと","low":"絶対に言えない","high":"堂々と言える"},{"id":140,"genre":"仕事・社会・得手不得手","q":"一日だけ体験してみたい職業","low":"興味がない","high":"ぜひ体験したい"},{"id":141,"genre":"仕事・社会・得手不得手","q":"自分が続けるのが難しそうな単純作業","low":"楽に続けられる","high":"すぐ飽きてしまう"},{"id":142,"genre":"仕事・社会・得手不得手","q":"職場で気持ちよく働ける人の行動","low":"特に変わらない","high":"すごく働きやすい"},{"id":143,"genre":"仕事・社会・得手不得手","q":"仕事の失敗から立ち直るのに役立つこと","low":"立ち直れない","high":"すぐ立ち直れる"},{"id":144,"genre":"仕事・社会・得手不得手","q":"勤務先に導入してほしい福利厚生","low":"必要ない","high":"ぜひ導入してほしい"},{"id":145,"genre":"仕事・社会・得手不得手","q":"自分の仕事を人に教えるとき難しいこと","low":"説明しやすい","high":"説明するのが大変"},{"id":146,"genre":"仕事・社会・得手不得手","q":"人前で発表するなら自信を持てる内容","low":"自信がない","high":"堂々と発表できる"},{"id":147,"genre":"仕事・社会・得手不得手","q":"働いていて自分が成長したと思う経験","low":"成長を感じない","high":"大きく成長した"},{"id":148,"genre":"仕事・社会・得手不得手","q":"仕事以外で役に立った社会人のスキル","low":"役に立たない","high":"よく役立つ"},{"id":149,"genre":"仕事・社会・得手不得手","q":"人に感謝されるとやりがいを感じる行動","low":"やりがいを感じない","high":"最高に励みになる"},{"id":150,"genre":"仕事・社会・得手不得手","q":"明日から自由に選べるなら取り入れたい仕事の習慣","low":"取り入れたくない","high":"すぐ実践したい"},{"id":151,"genre":"人生・夢・価値観","q":"実はちょっと憧れている生き方","low":"魅力を感じない","high":"心から憧れる"},{"id":152,"genre":"人生・夢・価値観","q":"人生をやり直せるなら変えてみたいこと","low":"変える必要はない","high":"絶対に変えたい"},{"id":153,"genre":"人生・夢・価値観","q":"一生に一度は経験してみたいこと","low":"必要ない","high":"必ず経験したい"},{"id":154,"genre":"人生・夢・価値観","q":"自分の人生で大切にしている考え方","low":"大切だと思わない","high":"生き方の軸"},{"id":155,"genre":"人生・夢・価値観","q":"一年間自由な時間があったらやりたいこと","low":"やりたくない","high":"必ず実現する"},{"id":156,"genre":"人生・夢・価値観","q":"今から学び直したいこと","low":"学ぶ気がない","high":"すぐ学びたい"},{"id":157,"genre":"人生・夢・価値観","q":"将来の自分に残しておきたい思い出","low":"忘れても平気","high":"絶対に忘れたくない"},{"id":158,"genre":"人生・夢・価値観","q":"自分の過去で褒めてあげたい選択","low":"誇りに思わない","high":"心から褒めたい"},{"id":159,"genre":"人生・夢・価値観","q":"老後に楽しみたい過ごし方","low":"避けたい","high":"理想の老後"},{"id":160,"genre":"人生・夢・価値観","q":"自分の中で成功だと思える出来事","low":"成功とは思わない","high":"人生の大成功"},{"id":161,"genre":"人生・夢・価値観","q":"人を見て尊敬する生き方","low":"尊敬にはつながらない","high":"見習いたいほど尊敬"},{"id":162,"genre":"人生・夢・価値観","q":"今後も変わらず守りたい自分の習慣","low":"変えても平気","high":"一生続けたい"},{"id":163,"genre":"人生・夢・価値観","q":"自分の人生観が変わりそうな体験","low":"影響はない","high":"根本から変わりそう"},{"id":164,"genre":"人生・夢・価値観","q":"もし何歳でも始められるなら挑戦したいこと","low":"興味がない","high":"絶対に始めたい"},{"id":165,"genre":"人生・夢・価値観","q":"一つだけ願いが叶うなら選びたい願い","low":"叶わなくてもいい","high":"心から叶えたい"},{"id":166,"genre":"人生・夢・価値観","q":"自分にとって勇気が必要な決断","low":"簡単に決められる","high":"相当な勇気がいる"},{"id":167,"genre":"人生・夢・価値観","q":"どんな困難があっても続けたいこと","low":"簡単に諦められる","high":"絶対に諦めない"},{"id":168,"genre":"人生・夢・価値観","q":"人生でこれから増やしたい時間","low":"増やしたくない","high":"もっともっと増やしたい"},{"id":169,"genre":"人生・夢・価値観","q":"過去の自分に教えてあげたい考え方","low":"伝える必要はない","high":"絶対に伝えたい"},{"id":170,"genre":"人生・夢・価値観","q":"自分が価値を感じる人生の経験","low":"価値を感じない","high":"かけがえのない経験"},{"id":171,"genre":"人生・夢・価値観","q":"目の前の人を幸せにするためにできること","low":"実行は難しい","high":"喜んで実行する"},{"id":172,"genre":"人生・夢・価値観","q":"年齢を重ねても残しておきたい自分の魅力","low":"特に残したくない","high":"一生失いたくない"},{"id":173,"genre":"人生・夢・価値観","q":"いつか自分の力で達成したい目標","low":"達成に興味がない","high":"必ず叶えたい"},{"id":174,"genre":"人生・夢・価値観","q":"自分にとって本当の贅沢だと思う時間","low":"贅沢ではない","high":"何よりの贅沢"},{"id":175,"genre":"人生・夢・価値観","q":"人生の最後まで大切にしたいもの","low":"執着はない","high":"何よりも大切"},{"id":176,"genre":"恋愛・ときめき","q":"異性にされるとドキッとする仕草","low":"全くドキッとしない","high":"心臓が跳ねる"},{"id":177,"genre":"恋愛・ときめき","q":"魅力を感じる異性の声や話し方","low":"魅力を感じない","high":"ずっと聞いていたい"},{"id":178,"genre":"恋愛・ときめき","q":"好きな人から言われてうれしい褒め言葉","low":"響かない","high":"何度思い出しても嬉しい"},{"id":179,"genre":"恋愛・ときめき","q":"恋愛で自分が理想とする出会い方","low":"理想ではない","high":"憧れるほど理想"},{"id":180,"genre":"恋愛・ときめき","q":"初デートで連れていってもらいたい場所","low":"全く行きたくない","high":"最高のデートになる"},{"id":181,"genre":"恋愛・ときめき","q":"意外なところで異性に魅力を感じる瞬間","low":"魅力は変わらない","high":"一気に惹かれる"},{"id":182,"genre":"恋愛・ときめき","q":"異性の服装で好感が持てるもの","low":"好みではない","high":"すごく好み"},{"id":183,"genre":"恋愛・ときめき","q":"恋愛相手に惹かれる性格","low":"惹かれない","high":"ものすごく惹かれる"},{"id":184,"genre":"恋愛・ときめき","q":"異性にさりげなくされたら嬉しい気配り","low":"気づかない","high":"すごく嬉しい"},{"id":185,"genre":"恋愛・ときめき","q":"好きな人と歩くなら心地よいシチュエーション","low":"楽しくなさそう","high":"ずっと歩いていたい"},{"id":186,"genre":"恋愛・ときめき","q":"付き合う前に一緒にしてみたいこと","low":"したくない","high":"ぜひ一緒にしたい"},{"id":187,"genre":"恋愛・ときめき","q":"異性のギャップで魅力的に感じる一面","low":"印象は変わらない","high":"心を奪われる"},{"id":188,"genre":"恋愛・ときめき","q":"告白されるなら嬉しいタイミング","low":"困ってしまう","high":"非常に嬉しい"},{"id":189,"genre":"恋愛・ときめき","q":"恋愛で自分からアプローチできる方法","low":"恥ずかしくて無理","high":"自然にできる"},{"id":190,"genre":"恋愛・ときめき","q":"好きな人のためなら頑張りたいこと","low":"頑張れない","high":"喜んで努力する"},{"id":191,"genre":"恋愛・ときめき","q":"デート中に相手にされると冷める行動","low":"全く気にならない","high":"一気に冷める"},{"id":192,"genre":"恋愛・ときめき","q":"異性と会う前に気をつけたい身だしなみ","low":"全く気にしない","high":"必ず整える"},{"id":193,"genre":"恋愛・ときめき","q":"好きな人に呼ばれて嬉しい呼び方","low":"うれしくない","high":"たまらなく嬉しい"},{"id":194,"genre":"恋愛・ときめき","q":"恋愛映画で実際に経験してみたい場面","low":"絶対に経験したくない","high":"心から憧れる"},{"id":195,"genre":"恋愛・ときめき","q":"異性からのメッセージでつい笑顔になる内容","low":"特に変わらない","high":"ニヤけてしまう"},{"id":196,"genre":"恋愛・ときめき","q":"告白の言葉で心を動かされるもの","low":"心に響かない","high":"心から感動する"},{"id":197,"genre":"恋愛・ときめき","q":"デートで相手に任せても安心なこと","low":"自分で決めたい","high":"完全に任せられる"},{"id":198,"genre":"恋愛・ときめき","q":"相手の第一印象で特に注目する部分","low":"注目しない","high":"どうしても見る"},{"id":199,"genre":"恋愛・ときめき","q":"好きな人と共有したい趣味や楽しみ","low":"共有しなくていい","high":"ぜひ共有したい"},{"id":200,"genre":"恋愛・ときめき","q":"好きな人に自分からしてあげたいサプライズ","low":"したくない","high":"ぜひ実行したい"},{"id":201,"genre":"恋愛・距離感","q":"恋人からの連絡で心地よいと感じる頻度","low":"負担になる","high":"ちょうどよく安心する"},{"id":202,"genre":"恋愛・距離感","q":"恋人に隠さず話せる自分の秘密","low":"絶対に話せない","high":"気軽に話せる"},{"id":203,"genre":"恋愛・距離感","q":"恋人が異性の友達と過ごすとき許容できる状況","low":"全く納得できない","high":"気にせず送り出せる"},{"id":204,"genre":"恋愛・距離感","q":"恋人にされるとやきもちを焼くこと","low":"全く焼かない","high":"かなり焼いてしまう"},{"id":205,"genre":"恋愛・距離感","q":"恋人と意見が違っても受け入れられること","low":"絶対に受け入れられない","high":"問題なく受け入れる"},{"id":206,"genre":"恋愛・距離感","q":"恋人に自分の予定を伝えておきたい場面","low":"伝える必要はない","high":"必ず伝えたい"},{"id":207,"genre":"恋愛・距離感","q":"恋人のために一人の時間を譲れる状況","low":"絶対に譲れない","high":"喜んで譲れる"},{"id":208,"genre":"恋愛・距離感","q":"恋人に頼られると嬉しいこと","low":"負担に感じる","high":"頼られるほど嬉しい"},{"id":209,"genre":"恋愛・距離感","q":"恋人に干渉されたくない自分の領域","low":"干渉されても平気","high":"絶対に守りたい"},{"id":210,"genre":"恋愛・距離感","q":"恋人とのけんかで冷静になれるきっかけ","low":"全く落ち着かない","high":"すぐ落ち着ける"},{"id":211,"genre":"恋愛・距離感","q":"恋人の正直さに救われる場面","low":"救われるとは思わない","high":"心からありがたい"},{"id":212,"genre":"恋愛・距離感","q":"恋人にされても許せる小さな失敗","low":"許せない","high":"笑って許せる"},{"id":213,"genre":"恋愛・距離感","q":"恋人に謝られたら納得できる謝り方","low":"余計に腹が立つ","high":"素直に納得する"},{"id":214,"genre":"恋愛・距離感","q":"恋人とおそろいにしたら嬉しいもの","low":"恥ずかしくて嫌","high":"喜んでそろえる"},{"id":215,"genre":"恋愛・距離感","q":"恋人の前でなら素直に甘えられる場面","low":"絶対に甘えられない","high":"自然に甘えられる"},{"id":216,"genre":"恋愛・距離感","q":"恋人が一人で楽しんでいても気にしないこと","low":"かなり気になる","high":"全く気にならない"},{"id":217,"genre":"恋愛・距離感","q":"付き合っている相手から相談されたいこと","low":"相談されると困る","high":"何でも力になりたい"},{"id":218,"genre":"恋愛・距離感","q":"恋人と離れている日に欲しい安心感につながる行動","low":"安心感は変わらない","high":"とても安心する"},{"id":219,"genre":"恋愛・距離感","q":"相手との価値観の違いで妥協できること","low":"妥協できない","high":"自分から譲れる"},{"id":220,"genre":"恋愛・距離感","q":"恋人に自分の弱さを見せられる場面","low":"見せたくない","high":"自然に見せられる"},{"id":221,"genre":"恋愛・距離感","q":"恋人にしてほしい励まし方","low":"逆に落ち込む","high":"前を向ける"},{"id":222,"genre":"恋愛・距離感","q":"恋愛中に友達へ相談したくなること","low":"相談しない","high":"すぐ相談する"},{"id":223,"genre":"恋愛・距離感","q":"相手の愛情を実感できる日常の行動","low":"愛情は感じない","high":"愛されていると実感"},{"id":224,"genre":"恋愛・距離感","q":"恋人の過去について聞いても平気な話題","low":"聞きたくない","high":"気軽に聞ける"},{"id":225,"genre":"恋愛・距離感","q":"関係を長続きさせるために大切だと思うこと","low":"重要ではない","high":"何よりも重要"},{"id":226,"genre":"パートナー・結婚・将来","q":"パートナーと一緒に楽しみたい家での時間","low":"一人の方がいい","high":"一緒だと最高"},{"id":227,"genre":"パートナー・結婚・将来","q":"パートナーに分担してもらうと助かる家事","low":"分担しなくていい","high":"本当に助かる"},{"id":228,"genre":"パートナー・結婚・将来","q":"結婚記念日にしてもらえたら嬉しいこと","low":"あまり嬉しくない","high":"忘れられないほど嬉しい"},{"id":229,"genre":"パートナー・結婚・将来","q":"一緒に暮らす相手の習慣で受け入れられるもの","low":"絶対に無理","high":"問題なく受け入れる"},{"id":230,"genre":"パートナー・結婚・将来","q":"パートナーと休日の予定を決めるとき大切なこと","low":"気にしない","high":"必ず大切にする"},{"id":231,"genre":"パートナー・結婚・将来","q":"家族との時間で楽しみにしたい恒例行事","low":"楽しみではない","high":"毎回楽しみ"},{"id":232,"genre":"パートナー・結婚・将来","q":"パートナーが忙しいとき自分にできる気遣い","low":"難しくてできない","high":"喜んでできる"},{"id":233,"genre":"パートナー・結婚・将来","q":"一緒に暮らす上で自分だけのこだわりを守りたい部分","low":"どうでもいい","high":"絶対に守る"},{"id":234,"genre":"パートナー・結婚・将来","q":"パートナーに理解してもらえるとうれしい自分の習性","low":"理解は不要","high":"すごくありがたい"},{"id":235,"genre":"パートナー・結婚・将来","q":"相手が記念日を忘れたとき納得できる理由","low":"許せない","high":"仕方ないと思う"},{"id":236,"genre":"パートナー・結婚・将来","q":"パートナーと笑い合える日常の出来事","low":"全く笑えない","high":"二人で爆笑する"},{"id":237,"genre":"パートナー・結婚・将来","q":"付き合いが長くてもしてほしい愛情表現","low":"必要ない","high":"ずっとしてほしい"},{"id":238,"genre":"パートナー・結婚・将来","q":"パートナーが決めてくれたら助かる家庭のこと","low":"自分で決めたい","high":"全面的に任せたい"},{"id":239,"genre":"パートナー・結婚・将来","q":"パートナーとお金の使い方で意見を合わせたいこと","low":"別々でいい","high":"必ず意見を合わせたい"},{"id":240,"genre":"パートナー・結婚・将来","q":"パートナーが疲れて帰宅したときしてあげたいこと","low":"したくない","high":"自然にしてあげたい"},{"id":241,"genre":"パートナー・結婚・将来","q":"家でのけんかを避けるために心がけたいこと","low":"必要性を感じない","high":"絶対に心がけたい"},{"id":242,"genre":"パートナー・結婚・将来","q":"理想の夫婦やカップルが休日にしていること","low":"理想とは思わない","high":"とても理想的"},{"id":243,"genre":"パートナー・結婚・将来","q":"パートナーと一緒に歳を重ねて楽しみたいこと","low":"興味がない","high":"一生楽しみたい"},{"id":244,"genre":"パートナー・結婚・将来","q":"パートナーに覚えておいてほしい自分の好み","low":"覚えていなくても平気","high":"覚えていてほしい"},{"id":245,"genre":"パートナー・結婚・将来","q":"家族から「ありがとう」と言われたら嬉しいこと","low":"特に嬉しくない","high":"心から嬉しい"},{"id":246,"genre":"パートナー・結婚・将来","q":"相手の実家に行くとき安心できる気遣い","low":"気遣いは不要","high":"安心して過ごせる"},{"id":247,"genre":"パートナー・結婚・将来","q":"パートナーに将来の相談をしたいこと","low":"一人で考えたい","high":"必ず一緒に考えたい"},{"id":248,"genre":"パートナー・結婚・将来","q":"二人の関係をより深める共同作業","low":"関係は変わらない","high":"すごく仲が深まる"},{"id":249,"genre":"パートナー・結婚・将来","q":"長く一緒に暮らす人にしてほしくないこと","low":"全く気にならない","high":"絶対にやめてほしい"},{"id":250,"genre":"パートナー・結婚・将来","q":"忙しい毎日でも二人で守りたい習慣","low":"必要ない","high":"毎日続けたい"},{"id":251,"genre":"大人の本音・色気","q":"異性のどんな雰囲気に大人の色気を感じるか","low":"全く色気を感じない","high":"すごく色気を感じる"},{"id":252,"genre":"大人の本音・色気","q":"異性の香りで惹かれるもの","low":"好みではない","high":"たまらなく好み"},{"id":253,"genre":"大人の本音・色気","q":"異性の視線でドキドキする状況","low":"全くドキドキしない","high":"目を合わせられないほど"},{"id":254,"genre":"大人の本音・色気","q":"異性のさりげない距離の近さで照れる場面","low":"全く照れない","high":"顔を隠したいほど照れる"},{"id":255,"genre":"大人の本音・色気","q":"大人っぽいデートだと感じる過ごし方","low":"大人っぽくない","high":"とても大人っぽい"},{"id":256,"genre":"大人の本音・色気","q":"好きな人との手のつなぎ方でときめくもの","low":"ときめかない","high":"すごくときめく"},{"id":257,"genre":"大人の本音・色気","q":"好意のある相手の接近が嬉しい場面","low":"嬉しくない","high":"心から嬉しい"},{"id":258,"genre":"大人の本音・色気","q":"異性のさりげない優しさに色気を感じる瞬間","low":"色気は感じない","high":"強く惹かれる"},{"id":259,"genre":"大人の本音・色気","q":"異性の何気ない仕草で目が離せなくなるもの","low":"全く見ない","high":"つい目で追う"},{"id":260,"genre":"大人の本音・色気","q":"付き合っている相手からの甘い言葉で照れるもの","low":"全く照れない","high":"照れて返事ができない"},{"id":261,"genre":"大人の本音・色気","q":"好きな人と過ごす夜にロマンチックだと思う演出","low":"雰囲気は変わらない","high":"最高にロマンチック"},{"id":262,"genre":"大人の本音・色気","q":"恋愛の話題で思わず照れてしまう質問","low":"普通に答えられる","high":"顔が赤くなる"},{"id":263,"genre":"大人の本音・色気","q":"異性に自分の魅力として気づいてほしい部分","low":"気づかなくていい","high":"ぜひ気づいてほしい"},{"id":264,"genre":"大人の本音・色気","q":"大人になってから魅力を感じるようになった異性の特徴","low":"魅力を感じない","high":"今ではかなり魅力的"},{"id":265,"genre":"大人の本音・色気","q":"好きな人からのメッセージで夜にときめく内容","low":"何とも思わない","high":"眠れなくなるほど嬉しい"},{"id":266,"genre":"大人の本音・色気","q":"パートナーにされると心地よいスキンシップ","low":"好まない","high":"とても心地よい"},{"id":267,"genre":"大人の本音・色気","q":"恋人と二人きりだからこそ楽しめる時間","low":"特別感がない","high":"二人だけで楽しみたい"},{"id":268,"genre":"大人の本音・色気","q":"人前でパートナーとの仲の良さを見せられる行動","low":"恥ずかしくて無理","high":"自然にできる"},{"id":269,"genre":"大人の本音・色気","q":"好きな人の前で自分が甘えたくなる状況","low":"甘えたくならない","high":"思い切り甘えたくなる"},{"id":270,"genre":"大人の本音・色気","q":"恋愛相手と目が合って照れるシチュエーション","low":"平然としていられる","high":"目をそらすほど照れる"},{"id":271,"genre":"大人の本音・色気","q":"異性にされると「大人だな」と感じる振る舞い","low":"大人らしさを感じない","high":"とても大人らしい"},{"id":272,"genre":"大人の本音・色気","q":"恋愛で自分のペースを尊重されて嬉しいこと","low":"特に嬉しくない","high":"心からありがたい"},{"id":273,"genre":"大人の本音・色気","q":"大人同士のデートで気分を高める場所","low":"気分は変わらない","high":"すごく気分が上がる"},{"id":274,"genre":"大人の本音・色気","q":"パートナーに見せる自分の特別な表情","low":"普段から見せる","high":"二人きりでしか見せない"},{"id":275,"genre":"大人の本音・色気","q":"お互いが心地よく親密になれるきっかけ","low":"親密さは変わらない","high":"距離がぐっと縮まる"},{"id":276,"genre":"飲み会・笑い・もしも","q":"飲み会で振られたら盛り上がる話題","low":"盛り上がらない","high":"全員で盛り上がる"},{"id":277,"genre":"飲み会・笑い・もしも","q":"飲み会で披露できる自分の失敗談","low":"絶対に話せない","high":"大笑いしながら話せる"},{"id":278,"genre":"飲み会・笑い・もしも","q":"友達の前でなら思い切ってできること","low":"絶対にできない","high":"ノリよくできる"},{"id":279,"genre":"飲み会・笑い・もしも","q":"みんなに知られても笑って済ませられる秘密","low":"絶対に秘密にしたい","high":"大笑いで話せる"},{"id":280,"genre":"飲み会・笑い・もしも","q":"飲み会で言われたら笑ってしまう一言","low":"笑えない","high":"腹を抱えて笑う"},{"id":281,"genre":"飲み会・笑い・もしも","q":"無人島に一つだけ持っていくなら役立ちそうな物","low":"全く役立たない","high":"絶対に役立つ"},{"id":282,"genre":"飲み会・笑い・もしも","q":"一日だけ別の人になれるなら体験したい人物像","low":"全くなりたくない","high":"ぜひなってみたい"},{"id":283,"genre":"飲み会・笑い・もしも","q":"もし一週間だけ有名人になったらやりたいこと","low":"やりたくない","high":"真っ先にやりたい"},{"id":284,"genre":"飲み会・笑い・もしも","q":"急にテレビに出演するなら自信のある企画","low":"絶対に無理","high":"楽しんで参加できる"},{"id":285,"genre":"飲み会・笑い・もしも","q":"カラオケで歌うとテンションが上がる曲のタイプ","low":"気分が下がる","high":"最高潮になる"},{"id":286,"genre":"飲み会・笑い・もしも","q":"友達と一緒に笑えるドッキリの内容","low":"笑えない","high":"大笑いできる"},{"id":287,"genre":"飲み会・笑い・もしも","q":"飲み会で自分がつい話しすぎる話題","low":"全然話さない","high":"止まらなくなる"},{"id":288,"genre":"飲み会・笑い・もしも","q":"一日だけ超能力を使えるなら欲しい能力","low":"必要ない","high":"ぜひ使いたい"},{"id":289,"genre":"飲み会・笑い・もしも","q":"もしペットが話せたら聞いてみたいこと","low":"聞く必要がない","high":"絶対に聞きたい"},{"id":290,"genre":"飲み会・笑い・もしも","q":"自分を漫画のキャラクターに例えるなら似ている特徴","low":"全く似ていない","high":"自分そのもの"},{"id":291,"genre":"飲み会・笑い・もしも","q":"みんなの前でやるなら得意なモノマネの対象","low":"全くできない","high":"自信満々でできる"},{"id":292,"genre":"飲み会・笑い・もしも","q":"一日だけ子どもに戻ったらしたいこと","low":"全くしたくない","high":"真っ先にしたい"},{"id":293,"genre":"飲み会・笑い・もしも","q":"自分にキャッチコピーを付けるならしっくりくる言葉","low":"全くしっくりこない","high":"ぴったり"},{"id":294,"genre":"飲み会・笑い・もしも","q":"友達と交換できるならうらやましい日常の一場面","low":"交換したくない","high":"ぜひ交換したい"},{"id":295,"genre":"飲み会・笑い・もしも","q":"宝くじが当たったことを友達に伝えたくなる金額","low":"絶対に伝えない","high":"すぐ伝えたい"},{"id":296,"genre":"飲み会・笑い・もしも","q":"もし自分の人生が映画になるなら見られて平気な場面","low":"絶対に見せられない","high":"喜んで見せられる"},{"id":297,"genre":"飲み会・笑い・もしも","q":"飲み会で話すなら自信がある自慢話","low":"自慢にできない","high":"堂々と自慢できる"},{"id":298,"genre":"飲み会・笑い・もしも","q":"昔の自分を思い出して恥ずかしくなる行動","low":"全く恥ずかしくない","high":"思い出すだけで恥ずかしい"},{"id":299,"genre":"飲み会・笑い・もしも","q":"このメンバーに出すなら面白い罰ゲーム（無理のないもの）","low":"全く面白くない","high":"みんなで爆笑できる"},{"id":300,"genre":"飲み会・笑い・もしも","q":"みんなとの集まりで来年も続けたい恒例企画","low":"続けなくていい","high":"絶対に毎年続けたい"}];
+const PHRASES = {"1":{"parts":["朝起きて","すぐにしたいこと"],"breaks":[0]},"2":{"parts":["家にあったら","生活が快適に","なるもの"],"breaks":[0,1]},"3":{"parts":["疲れた日の夕飯で","うれしいもの"],"breaks":[0]},"4":{"parts":["家事の中で","面倒だと感じる作業"],"breaks":[0]},"5":{"parts":["自分の部屋に","置きたい","インテリア"],"breaks":[0,1]},"6":{"parts":["雨の日に","家でやりたいこと"],"breaks":[0]},"7":{"parts":["自分がつい","買ってしまうもの"],"breaks":[0]},"8":{"parts":["コンビニで","つい手に取る商品"],"breaks":[0]},"9":{"parts":["家の中で","散らかっていると","気になる場所"],"breaks":[0,0]},"10":{"parts":["寝る前に","過ごしたい時間"],"breaks":[0]},"11":{"parts":["服を選ぶときに","重視するポイント"],"breaks":[0]},"12":{"parts":["外出前の身支度で","手を抜ける部分"],"breaks":[0]},"13":{"parts":["お風呂での時間を","贅沢にするもの"],"breaks":[0]},"14":{"parts":["一日の中で","幸せを感じる瞬間"],"breaks":[0]},"15":{"parts":["一人で外食するなら","入りやすい店"],"breaks":[0]},"16":{"parts":["家電の故障で","困るもの"],"breaks":[0]},"17":{"parts":["自分が我慢できる","部屋の汚れ"],"breaks":[0]},"18":{"parts":["時間を忘れて","見続けてしまう動画"],"breaks":[0]},"19":{"parts":["自分の機嫌を","直してくれる","小さな出来事"],"breaks":[0,0]},"20":{"parts":["自分の生活に","取り入れたい","朝の習慣"],"breaks":[0,0]},"21":{"parts":["忙しい日に","省略しても平気なこと"],"breaks":[0]},"22":{"parts":["自宅で一番","リラックスできる","過ごし方"],"breaks":[0,0]},"23":{"parts":["予定が急に空いた日に","まずしたいこと"],"breaks":[0]},"24":{"parts":["家族に任せられたら","助かること"],"breaks":[0]},"25":{"parts":["自分の生活で","地味にストレスに","なること"],"breaks":[0,1]},"26":{"parts":["休日に誘われたら","行きたい場所"],"breaks":[0]},"27":{"parts":["友達とやるなら","盛り上がりそうな遊び"],"breaks":[0]},"28":{"parts":["一人でも満喫できる","休日の過ごし方"],"breaks":[0]},"29":{"parts":["旅行先で経験したい","アクティビティ"],"breaks":[0]},"30":{"parts":["日帰り旅行で","うれしい寄り道"],"breaks":[0]},"31":{"parts":["旅行で","お金をかけたい部分"],"breaks":[0]},"32":{"parts":["ホテルにあったら","うれしいサービス"],"breaks":[0]},"33":{"parts":["遠出してでも","見たい景色"],"breaks":[0]},"34":{"parts":["友達と泊まりで","行くなら","楽しそうな場所"],"breaks":[1,0]},"35":{"parts":["大人数でやると","楽しい","レクリエーション"],"breaks":[0,1]},"36":{"parts":["雨で予定が変わった","ときの","代わりの遊び"],"breaks":[1,0]},"37":{"parts":["昔好きだった遊びで","今もやりたいもの"],"breaks":[0]},"38":{"parts":["旅行のお土産で","もらってうれしいもの"],"breaks":[0]},"39":{"parts":["休日に挑戦したい","新しい趣味"],"breaks":[0]},"40":{"parts":["人に勧めたくなる娯楽"],"breaks":[]},"41":{"parts":["イベントで自分が","任されたい役割"],"breaks":[0]},"42":{"parts":["テーマパークで","乗りたい","アトラクション"],"breaks":[0,1]},"43":{"parts":["臨時休暇が取れた日に","したい贅沢"],"breaks":[0]},"44":{"parts":["子どもの頃に戻った","気分になれる遊び"],"breaks":[0]},"45":{"parts":["休みの日に","友達と","過ごしたい時間帯"],"breaks":[0,1]},"46":{"parts":["夜更かししてまで","続けたいこと"],"breaks":[0]},"47":{"parts":["初めての街で","見つけるとうれしい店"],"breaks":[0]},"48":{"parts":["休日の予定を","変更してでも","参加したい誘い"],"breaks":[0,0]},"49":{"parts":["見ているだけでも","楽しいもの"],"breaks":[0]},"50":{"parts":["次の集まりで","みんなと作ってみたい","思い出"],"breaks":[0,0]},"51":{"parts":["実は自分が","負けず嫌いになる場面"],"breaks":[0]},"52":{"parts":["自分では意外と","得意だと","思っていること"],"breaks":[0,1]},"53":{"parts":["人には見られたくない","自分の瞬間"],"breaks":[0]},"54":{"parts":["褒められると","照れてしまう","自分の特徴"],"breaks":[0,0]},"55":{"parts":["自分の中で","子どもっぽいと","思う一面"],"breaks":[0,1]},"56":{"parts":["自分が意外と","頑固になるこだわり"],"breaks":[0]},"57":{"parts":["人前で","緊張してしまう状況"],"breaks":[0]},"58":{"parts":["自分が","涙もろくなる出来事"],"breaks":[0]},"59":{"parts":["一人のときに","ついやってしまう行動"],"breaks":[0]},"60":{"parts":["自分の性格で","直したいと思うところ"],"breaks":[0]},"61":{"parts":["自分が人より","敏感だと感じること"],"breaks":[0]},"62":{"parts":["自分の意外な","弱点だと思うもの"],"breaks":[0]},"63":{"parts":["感情が表情に","出てしまう場面"],"breaks":[0]},"64":{"parts":["自分がつい","真剣になってしまうこと"],"breaks":[0]},"65":{"parts":["人から任されると","燃えること"],"breaks":[0]},"66":{"parts":["実は人に頼るのが","苦手な場面"],"breaks":[0]},"67":{"parts":["自分の自信に","つながる出来事"],"breaks":[0]},"68":{"parts":["自分が怖いと感じる","身近なもの"],"breaks":[0]},"69":{"parts":["自分がつい","考えすぎてしまうこと"],"breaks":[0]},"70":{"parts":["失敗しても","笑って","済ませられること"],"breaks":[0,1]},"71":{"parts":["自分が意外と","大胆になれる状況"],"breaks":[0]},"72":{"parts":["自分の気持ちを","切り替えられる","きっかけ"],"breaks":[0,0]},"73":{"parts":["自分がすぐに","顔に出してしまう感情"],"breaks":[0]},"74":{"parts":["ちょっとだけ","自分に甘くなる言い訳"],"breaks":[0]},"75":{"parts":["周りに","知られていない","自分の好きな一面"],"breaks":[0,0]},"76":{"parts":["友達にされても","意外と許せること"],"breaks":[0]},"77":{"parts":["友達からされると","うれしい気遣い"],"breaks":[0]},"78":{"parts":["友達との約束で","許せる遅刻理由"],"breaks":[0]},"79":{"parts":["落ち込んだとき","友達にしてほしいこと"],"breaks":[0]},"80":{"parts":["友達にだけ","相談できる内容"],"breaks":[0]},"81":{"parts":["長く付き合う友達に","求める性格"],"breaks":[0]},"82":{"parts":["友達からの誘いで","断りづらいもの"],"breaks":[0]},"83":{"parts":["友達の家に","行ったときに","気になること"],"breaks":[0,0]},"84":{"parts":["自分のために","友達がしてくれたら","感動すること"],"breaks":[0,0]},"85":{"parts":["友達に言われて","地味に傷つく言葉"],"breaks":[0]},"86":{"parts":["友達に話されると","反応に困る話題"],"breaks":[0]},"87":{"parts":["友達に借りられても","平気な自分のもの"],"breaks":[0]},"88":{"parts":["友達にされると","距離を","置きたくなること"],"breaks":[0,0]},"89":{"parts":["友達同士で","秘密にしてほしい内容"],"breaks":[0]},"90":{"parts":["集まりで","自分が好きな空気感"],"breaks":[0]},"91":{"parts":["友達の意外な一面で","好感が上がること"],"breaks":[0]},"92":{"parts":["久しぶりに会う","友達と話したいこと"],"breaks":[0]},"93":{"parts":["自分が友達のためなら","頑張れること"],"breaks":[0]},"94":{"parts":["友達に悪意なく","指摘されても","平気なこと"],"breaks":[0,0]},"95":{"parts":["友達からもらう連絡で","うれしいもの"],"breaks":[0]},"96":{"parts":["友達にめでたいことが","あったとき","したいお祝い"],"breaks":[0,0]},"97":{"parts":["初対面の人と","仲良くなるきっかけ"],"breaks":[0]},"98":{"parts":["仲良くなるまで","人に見せない一面"],"breaks":[0]},"99":{"parts":["友達に自分を","理解してもらえたと","感じる瞬間"],"breaks":[0,0]},"100":{"parts":["昔からの友達と","だからこそできること"],"breaks":[0]},"101":{"parts":["急に100万円","もらったら","やってみたいこと"],"breaks":[1,0]},"102":{"parts":["自分へのご褒美に","お金をかけたいもの"],"breaks":[0]},"103":{"parts":["安くても","十分だと思うもの"],"breaks":[0]},"104":{"parts":["予想外の出費でも","納得できるもの"],"breaks":[0]},"105":{"parts":["一万円の","プレゼント券で","選びたいもの"],"breaks":[0,0]},"106":{"parts":["高くても","長く使いたいもの"],"breaks":[0]},"107":{"parts":["節約のためなら","できること"],"breaks":[0]},"108":{"parts":["無料でもらえるなら","欲しいもの"],"breaks":[0]},"109":{"parts":["買い替える","タイミングで","悩むもの"],"breaks":[0,0]},"110":{"parts":["自分が","お金の無駄遣いだと","思うこと"],"breaks":[0,0]},"111":{"parts":["身軽に暮らすために","手放せるもの"],"breaks":[0]},"112":{"parts":["理想の家に","欠かせない設備"],"breaks":[0]},"113":{"parts":["住む場所を選ぶときに","優先したい条件"],"breaks":[0]},"114":{"parts":["もし自分専用の","部屋があったら","置きたいもの"],"breaks":[0,0]},"115":{"parts":["週に一度","無料で利用できたら","うれしいサービス"],"breaks":[0,0]},"116":{"parts":["思い切って買っても","後悔しなさそうなもの"],"breaks":[0]},"117":{"parts":["時間を買えるなら","お金を払って","減らしたい作業"],"breaks":[0,0]},"118":{"parts":["誕生日に","現金以外で","もらいたいもの"],"breaks":[0,0]},"119":{"parts":["家族全員で","楽しむために","出費したいこと"],"breaks":[0,0]},"120":{"parts":["物を選ぶときに","決め手となる特徴"],"breaks":[0]},"121":{"parts":["一生無料になったら","助かる費用"],"breaks":[0]},"122":{"parts":["少し奮発すれば","気分が良くなる買い物"],"breaks":[0]},"123":{"parts":["自分がいつか","持ってみたい","高価なもの"],"breaks":[0,0]},"124":{"parts":["臨時収入があったら","誰かに","してあげたいこと"],"breaks":[0,1]},"125":{"parts":["暮らしの中で","これだけは","節約したくないもの"],"breaks":[0,0]},"126":{"parts":["もし転職するなら","挑戦してみたい仕事"],"breaks":[0]},"127":{"parts":["自分が働く上で","大切にしたい条件"],"breaks":[0]},"128":{"parts":["職場で頼まれると","うれしい仕事"],"breaks":[0]},"129":{"parts":["職場の人にされると","イラッとすること"],"breaks":[0]},"130":{"parts":["初めて任されたら","不安な役割"],"breaks":[0]},"131":{"parts":["チームで力を","発揮できそうな担当"],"breaks":[0]},"132":{"parts":["自分が仕事で","達成感を覚える瞬間"],"breaks":[0]},"133":{"parts":["仕事仲間に言われて","うれしい一言"],"breaks":[0]},"134":{"parts":["自分の能力を","生かせそうな特技"],"breaks":[0]},"135":{"parts":["社会人になって","身につけて","おきたかった技能"],"breaks":[0,1]},"136":{"parts":["仕事中に","ありがたい差し入れ"],"breaks":[0]},"137":{"parts":["忙しい日に","助けてもらいたいこと"],"breaks":[0]},"138":{"parts":["自分に","合いそうな働き方"],"breaks":[0]},"139":{"parts":["職場で勇気を出して","言えそうなこと"],"breaks":[0]},"140":{"parts":["一日だけ","体験してみたい職業"],"breaks":[0]},"141":{"parts":["自分が続けるのが","難しそうな単純作業"],"breaks":[0]},"142":{"parts":["職場で気持ちよく","働ける人の行動"],"breaks":[0]},"143":{"parts":["仕事の失敗から","立ち直るのに","役立つこと"],"breaks":[0,0]},"144":{"parts":["勤務先に","導入してほしい","福利厚生"],"breaks":[0,0]},"145":{"parts":["自分の仕事を","人に教えるとき","難しいこと"],"breaks":[0,0]},"146":{"parts":["人前で発表するなら","自信を持てる内容"],"breaks":[0]},"147":{"parts":["働いていて","自分が成長したと","思う経験"],"breaks":[0,0]},"148":{"parts":["仕事以外で役に立った","社会人のスキル"],"breaks":[0]},"149":{"parts":["人に感謝されると","やりがいを感じる行動"],"breaks":[0]},"150":{"parts":["明日から自由に","選べるなら","取り入れたい","仕事の習慣"],"breaks":[0,0,0]},"151":{"parts":["実はちょっと","憧れている生き方"],"breaks":[0]},"152":{"parts":["人生をやり直せるなら","変えてみたいこと"],"breaks":[0]},"153":{"parts":["一生に一度は","経験してみたいこと"],"breaks":[0]},"154":{"parts":["自分の人生で","大切にしている考え方"],"breaks":[0]},"155":{"parts":["一年間","自由な時間があったら","やりたいこと"],"breaks":[0,0]},"156":{"parts":["今から","学び直したいこと"],"breaks":[0]},"157":{"parts":["将来の自分に","残しておきたい思い出"],"breaks":[0]},"158":{"parts":["自分の過去で","褒めてあげたい選択"],"breaks":[0]},"159":{"parts":["老後に","楽しみたい過ごし方"],"breaks":[0]},"160":{"parts":["自分の中で","成功だと思える出来事"],"breaks":[0]},"161":{"parts":["人を見て","尊敬する生き方"],"breaks":[0]},"162":{"parts":["今後も変わらず","守りたい自分の習慣"],"breaks":[0]},"163":{"parts":["自分の人生観が","変わりそうな体験"],"breaks":[0]},"164":{"parts":["もし何歳でも","始められるなら","挑戦したいこと"],"breaks":[0,0]},"165":{"parts":["一つだけ願いが","叶うなら","選びたい願い"],"breaks":[0,0]},"166":{"parts":["自分にとって","勇気が必要な決断"],"breaks":[0]},"167":{"parts":["どんな困難があっても","続けたいこと"],"breaks":[0]},"168":{"parts":["人生でこれから","増やしたい時間"],"breaks":[0]},"169":{"parts":["過去の自分に","教えてあげたい考え方"],"breaks":[0]},"170":{"parts":["自分が価値を感じる","人生の経験"],"breaks":[0]},"171":{"parts":["目の前の人を","幸せにするために","できること"],"breaks":[0,0]},"172":{"parts":["年齢を重ねても","残しておきたい","自分の魅力"],"breaks":[0,0]},"173":{"parts":["いつか自分の力で","達成したい目標"],"breaks":[0]},"174":{"parts":["自分にとって","本当の贅沢だと","思う時間"],"breaks":[0,1]},"175":{"parts":["人生の最後まで","大切にしたいもの"],"breaks":[0]},"176":{"parts":["異性にされると","ドキッとする仕草"],"breaks":[0]},"177":{"parts":["魅力を感じる","異性の声や話し方"],"breaks":[0]},"178":{"parts":["好きな人から","言われてうれしい","褒め言葉"],"breaks":[0,0]},"179":{"parts":["恋愛で自分が","理想とする出会い方"],"breaks":[0]},"180":{"parts":["初デートで","連れていって","もらいたい場所"],"breaks":[0,0]},"181":{"parts":["意外なところで","異性に魅力を","感じる瞬間"],"breaks":[0,1]},"182":{"parts":["異性の服装で","好感が持てるもの"],"breaks":[0]},"183":{"parts":["恋愛相手に","惹かれる性格"],"breaks":[0]},"184":{"parts":["異性にさりげなく","されたら嬉しい","気配り"],"breaks":[0,0]},"185":{"parts":["好きな人と歩くなら","心地よい","シチュエーション"],"breaks":[0,1]},"186":{"parts":["付き合う前に","一緒にしてみたいこと"],"breaks":[0]},"187":{"parts":["異性のギャップで","魅力的に感じる一面"],"breaks":[0]},"188":{"parts":["告白されるなら","嬉しいタイミング"],"breaks":[0]},"189":{"parts":["恋愛で自分から","アプローチできる方法"],"breaks":[0]},"190":{"parts":["好きな人のためなら","頑張りたいこと"],"breaks":[0]},"191":{"parts":["デート中に","相手にされると","冷める行動"],"breaks":[0,0]},"192":{"parts":["異性と会う前に","気をつけたい","身だしなみ"],"breaks":[0,0]},"193":{"parts":["好きな人に呼ばれて","嬉しい呼び方"],"breaks":[0]},"194":{"parts":["恋愛映画で","実際に","経験してみたい場面"],"breaks":[0,1]},"195":{"parts":["異性からの","メッセージで","つい笑顔になる内容"],"breaks":[0,0]},"196":{"parts":["告白の言葉で","心を動かされるもの"],"breaks":[0]},"197":{"parts":["デートで相手に","任せても安心なこと"],"breaks":[0]},"198":{"parts":["相手の第一印象で","特に注目する部分"],"breaks":[0]},"199":{"parts":["好きな人と","共有したい","趣味や楽しみ"],"breaks":[0,0]},"200":{"parts":["好きな人に","自分からしてあげたい","サプライズ"],"breaks":[0,0]},"201":{"parts":["恋人からの連絡で","心地よいと感じる頻度"],"breaks":[0]},"202":{"parts":["恋人に隠さず話せる","自分の秘密"],"breaks":[0]},"203":{"parts":["恋人が異性の友達と","過ごすとき","許容できる状況"],"breaks":[0,0]},"204":{"parts":["恋人にされると","やきもちを焼くこと"],"breaks":[0]},"205":{"parts":["恋人と意見が","違っても","受け入れられること"],"breaks":[0,0]},"206":{"parts":["恋人に自分の予定を","伝えておきたい場面"],"breaks":[0]},"207":{"parts":["恋人のために","一人の時間を","譲れる状況"],"breaks":[0,0]},"208":{"parts":["恋人に頼られると","嬉しいこと"],"breaks":[0]},"209":{"parts":["恋人に","干渉されたくない","自分の領域"],"breaks":[0,0]},"210":{"parts":["恋人とのけんかで","冷静になれるきっかけ"],"breaks":[0]},"211":{"parts":["恋人の正直さに","救われる場面"],"breaks":[0]},"212":{"parts":["恋人にされても","許せる小さな失敗"],"breaks":[0]},"213":{"parts":["恋人に謝られたら","納得できる謝り方"],"breaks":[0]},"214":{"parts":["恋人と","おそろいにしたら","嬉しいもの"],"breaks":[0,0]},"215":{"parts":["恋人の前でなら","素直に甘えられる場面"],"breaks":[0]},"216":{"parts":["恋人が一人で","楽しんでいても","気にしないこと"],"breaks":[0,0]},"217":{"parts":["付き合っている","相手から","相談されたいこと"],"breaks":[0,0]},"218":{"parts":["恋人と離れている日に","欲しい安心感に","つながる行動"],"breaks":[0,1]},"219":{"parts":["相手との","価値観の違いで","妥協できること"],"breaks":[0,0]},"220":{"parts":["恋人に自分の弱さを","見せられる場面"],"breaks":[0]},"221":{"parts":["恋人にしてほしい","励まし方"],"breaks":[0]},"222":{"parts":["恋愛中に","友達へ","相談したくなること"],"breaks":[0,1]},"223":{"parts":["相手の愛情を","実感できる","日常の行動"],"breaks":[0,0]},"224":{"parts":["恋人の過去について","聞いても平気な話題"],"breaks":[0]},"225":{"parts":["関係を長続き","させるために","大切だと思うこと"],"breaks":[0,0]},"226":{"parts":["パートナーと","一緒に楽しみたい","家での時間"],"breaks":[0,0]},"227":{"parts":["パートナーに","分担してもらうと","助かる家事"],"breaks":[0,0]},"228":{"parts":["結婚記念日に","してもらえたら","嬉しいこと"],"breaks":[0,0]},"229":{"parts":["一緒に暮らす相手の","習慣で","受け入れられるもの"],"breaks":[0,0]},"230":{"parts":["パートナーと","休日の予定を","決めるとき","大切なこと"],"breaks":[0,1,0]},"231":{"parts":["家族との時間で","楽しみにしたい","恒例行事"],"breaks":[0,0]},"232":{"parts":["パートナーが","忙しいとき","自分にできる気遣い"],"breaks":[1,0]},"233":{"parts":["一緒に暮らす上で","自分だけのこだわりを","守りたい部分"],"breaks":[0,1]},"234":{"parts":["パートナーに","理解してもらえると","うれしい自分の習性"],"breaks":[0,0]},"235":{"parts":["相手が記念日を","忘れたとき","納得できる理由"],"breaks":[0,0]},"236":{"parts":["パートナーと","笑い合える","日常の出来事"],"breaks":[0,0]},"237":{"parts":["付き合いが長くても","してほしい愛情表現"],"breaks":[0]},"238":{"parts":["パートナーが","決めてくれたら","助かる家庭のこと"],"breaks":[0,0]},"239":{"parts":["パートナーと","お金の使い方で","意見を合わせたいこと"],"breaks":[0,0]},"240":{"parts":["パートナーが疲れて","帰宅したとき","してあげたいこと"],"breaks":[0,0]},"241":{"parts":["家でのけんかを","避けるために","心がけたいこと"],"breaks":[0,0]},"242":{"parts":["理想の夫婦や","カップルが","休日にしていること"],"breaks":[0,0]},"243":{"parts":["パートナーと一緒に","歳を重ねて","楽しみたいこと"],"breaks":[0,0]},"244":{"parts":["パートナーに","覚えておいてほしい","自分の好み"],"breaks":[0,0]},"245":{"parts":["家族から","「ありがとう」と","言われたら嬉しいこと"],"breaks":[0,0]},"246":{"parts":["相手の実家に行くとき","安心できる気遣い"],"breaks":[0]},"247":{"parts":["パートナーに","将来の相談を","したいこと"],"breaks":[0,0]},"248":{"parts":["二人の関係を","より深める共同作業"],"breaks":[0]},"249":{"parts":["長く一緒に暮らす人に","してほしくないこと"],"breaks":[0]},"250":{"parts":["忙しい毎日でも","二人で守りたい習慣"],"breaks":[0]},"251":{"parts":["異性のどんな雰囲気に","大人の色気を感じるか"],"breaks":[0]},"252":{"parts":["異性の香りで","惹かれるもの"],"breaks":[0]},"253":{"parts":["異性の視線で","ドキドキする状況"],"breaks":[0]},"254":{"parts":["異性のさりげない","距離の近さで","照れる場面"],"breaks":[0,0]},"255":{"parts":["大人っぽいデートだと","感じる過ごし方"],"breaks":[0]},"256":{"parts":["好きな人との","手のつなぎ方で","ときめくもの"],"breaks":[0,0]},"257":{"parts":["好意のある相手の","接近が嬉しい場面"],"breaks":[0]},"258":{"parts":["異性のさりげない","優しさに","色気を感じる瞬間"],"breaks":[0,0]},"259":{"parts":["異性の何気ない仕草で","目が離せなくなるもの"],"breaks":[0]},"260":{"parts":["付き合っている","相手からの甘い言葉で","照れるもの"],"breaks":[0,0]},"261":{"parts":["好きな人と過ごす夜に","ロマンチックだと","思う演出"],"breaks":[0,0]},"262":{"parts":["恋愛の話題で","思わず","照れてしまう質問"],"breaks":[0,1]},"263":{"parts":["異性に","自分の魅力として","気づいてほしい部分"],"breaks":[0,0]},"264":{"parts":["大人になってから","魅力を感じるように","なった異性の特徴"],"breaks":[0,0]},"265":{"parts":["好きな人からの","メッセージで","夜にときめく内容"],"breaks":[0,0]},"266":{"parts":["パートナーにされると","心地よい","スキンシップ"],"breaks":[0,0]},"267":{"parts":["恋人と二人きり","だからこそ","楽しめる時間"],"breaks":[0,0]},"268":{"parts":["人前でパートナーとの","仲の良さを","見せられる行動"],"breaks":[0,0]},"269":{"parts":["好きな人の前で","自分が","甘えたくなる状況"],"breaks":[0,1]},"270":{"parts":["恋愛相手と目が合って","照れる","シチュエーション"],"breaks":[0,1]},"271":{"parts":["異性にされると","「大人だな」と","感じる振る舞い"],"breaks":[0,0]},"272":{"parts":["恋愛で自分のペースを","尊重されて嬉しいこと"],"breaks":[0]},"273":{"parts":["大人同士のデートで","気分を高める場所"],"breaks":[0]},"274":{"parts":["パートナーに見せる","自分の特別な表情"],"breaks":[0]},"275":{"parts":["お互いが心地よく","親密になれるきっかけ"],"breaks":[0]},"276":{"parts":["飲み会で振られたら","盛り上がる話題"],"breaks":[0]},"277":{"parts":["飲み会で披露できる","自分の失敗談"],"breaks":[0]},"278":{"parts":["友達の前でなら","思い切ってできること"],"breaks":[0]},"279":{"parts":["みんなに知られても","笑って","済ませられる秘密"],"breaks":[0,1]},"280":{"parts":["飲み会で言われたら","笑ってしまう一言"],"breaks":[0]},"281":{"parts":["無人島に一つだけ","持っていくなら","役立ちそうな物"],"breaks":[0,0]},"282":{"parts":["一日だけ別の人に","なれるなら","体験したい人物像"],"breaks":[0,0]},"283":{"parts":["もし一週間だけ","有名人になったら","やりたいこと"],"breaks":[0,0]},"284":{"parts":["急にテレビに","出演するなら","自信のある企画"],"breaks":[0,0]},"285":{"parts":["カラオケで歌うと","テンションが上がる","曲のタイプ"],"breaks":[0,0]},"286":{"parts":["友達と一緒に笑える","ドッキリの内容"],"breaks":[0]},"287":{"parts":["飲み会で自分が","つい話しすぎる話題"],"breaks":[0]},"288":{"parts":["一日だけ","超能力を使えるなら","欲しい能力"],"breaks":[0,0]},"289":{"parts":["もしペットが話せたら","聞いてみたいこと"],"breaks":[0]},"290":{"parts":["自分を漫画の","キャラクターに","例えるなら","似ている特徴"],"breaks":[0,0,0]},"291":{"parts":["みんなの前でやるなら","得意なモノマネの対象"],"breaks":[0]},"292":{"parts":["一日だけ","子どもに戻ったら","したいこと"],"breaks":[0,0]},"293":{"parts":["自分に","キャッチコピーを","付けるなら","しっくりくる言葉"],"breaks":[1,0,0]},"294":{"parts":["友達と交換できるなら","うらやましい","日常の一場面"],"breaks":[0,0]},"295":{"parts":["宝くじが","当たったことを","友達に","伝えたくなる金額"],"breaks":[1,0,1]},"296":{"parts":["もし自分の人生が","映画になるなら","見られて平気な場面"],"breaks":[0,0]},"297":{"parts":["飲み会で話すなら","自信がある自慢話"],"breaks":[0]},"298":{"parts":["昔の自分を思い出して","恥ずかしくなる行動"],"breaks":[0]},"299":{"parts":["このメンバーに","出すなら","面白い罰ゲーム","（無理のないもの）"],"breaks":[0,0,0]},"300":{"parts":["みんなとの集まりで","来年も続けたい","恒例企画"],"breaks":[0,0]}};
+const MEN = ["たけ","かず","たろう","つよし"];
+const KEY = "how-well-30day-random-v2";
+const GENRES = [...new Set(TOPICS.map(t=>t.genre))];
+const BY_ID = new Map(TOPICS.map(t=>[t.id,t]));
+const validNumber = v => Number.isInteger(v)&&v>=1&&v<=100;
+const esc = s => String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const randomIndex = (n,random=Math.random) => Math.min(n-1,Math.max(0,Math.floor(random()*n)));
+function shuffle(items,random=Math.random){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=randomIndex(i+1,random);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fresh(){return {version:2,phase:"setup",index:0,rounds:[],seenTopics:[],draftSecret:null};}
+function startGame(random=Math.random){const women=shuffle(["ゆか","ゆか","ゆか","りさ","りさ","りさ"],random);const s={...fresh(),phase:"topic",rounds:women.map(woman=>({woman,order:shuffle(MEN,random),topic:null,secret:null,clue:"",guesses:{}}))};randomTopic(s,random);return s;}
+function randomTopic(s,random=Math.random){if(s.phase!=="topic"||s.draftSecret!==null)throw Error("数字を見る前にお題を抽選してください。");const seen=new Set(s.seenTopics);const available=TOPICS.filter(t=>!seen.has(t.id));if(!available.length||(s.rounds[s.index].topic!==null&&available.length<=5-s.index))throw Error("残りのラウンド分のお題を確保するため、今のお題で進めてください。");const id=available[randomIndex(available.length,random)].id;s.rounds[s.index].topic=id;s.seenTopics.push(id);return id;}
+function lockTopic(s){if(s.phase!=="topic"||!BY_ID.has(s.rounds[s.index].topic))throw Error("お題を確認してください。");s.draftSecret=null;s.phase="privateGate";}
+function enterSecret(s){if(s.phase!=="privateGate")throw Error("順番を確認してください。");s.phase="secret";}
+function drawNumber(s,random=Math.random){if(s.phase!=="secret")throw Error("数字を引けません。");if(s.draftSecret!==null)return s.draftSecret;const prev=new Set(s.rounds.slice(0,s.index).map(r=>r.secret));const available=Array.from({length:100},(_,i)=>i+1).filter(n=>!prev.has(n));s.draftSecret=available[randomIndex(available.length,random)];return s.draftSecret;}
+function finishSecret(s,num,clue){if(s.phase!=="secret")throw Error("順番を確認してください。");if(s.draftSecret===null||num!==s.draftSecret)throw Error("先に数字を引いてください。");if(!validNumber(num))throw Error("数字を引いてください。");clue=String(clue).trim();if(!clue)throw Error("数字に合う具体例を入力してください。");if(clue.length>160)throw Error("回答は160文字以内で入力してください。");const r=s.rounds[s.index];r.secret=num;r.clue=clue;s.draftSecret=null;s.phase="guessGate";}
+function activeMan(s){const r=s.rounds[s.index];return r.order.find(n=>!Object.prototype.hasOwnProperty.call(r.guesses,n));}
+function beginGuess(s){if(s.phase!=="guessGate"||!activeMan(s))throw Error("順番を確認してください。");s.phase="guess";}
+function finishGuess(s,n){if(s.phase!=="guess")throw Error("順番を確認してください。");if(!validNumber(n))throw Error("1〜100の整数を入力してください。");const name=activeMan(s);if(!name)throw Error("全員の予想は確定しています。");s.rounds[s.index].guesses[name]=n;s.phase=activeMan(s)?"guessGate":"roundEnd";}
+function nextRound(s,random=Math.random){if(s.phase!=="roundEnd")throw Error("全員の予想を入力してください。");if(s.index===5){s.phase="done";return;}s.index++;s.draftSecret=null;s.phase="topic";randomTopic(s,random);}
+function getRanks(s){if(s.phase!=="done"||s.rounds.length!==6||s.rounds.some(r=>!validNumber(r.secret)||MEN.some(n=>!validNumber(r.guesses[n]))))throw Error("全6問終了後に結果を表示します。");const results=MEN.map(name=>({name,total:s.rounds.reduce((sum,r)=>sum+Math.abs(r.secret-r.guesses[name]),0)})).sort((a,b)=>a.total-b.total);return results.map((r,i)=>({...r,rank:i>0&&r.total===results[i-1].total?results.findIndex(v=>v.total===r.total)+1:i+1}));}
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return fresh();const s=JSON.parse(raw);const phases=["setup","topic","privateGate","secret","guessGate","guess","roundEnd","done"];if(s.version!==2||!phases.includes(s.phase)||!Number.isInteger(s.index)||s.index<0||s.index>5||!Array.isArray(s.rounds)||!Array.isArray(s.seenTopics))return fresh();if(s.phase==="setup")return fresh();if(s.rounds.length!==6||s.rounds.filter(r=>r.woman==="ゆか").length!==3||s.rounds.filter(r=>r.woman==="りさ").length!==3||s.rounds.some(r=>!Array.isArray(r.order)||r.order.length!==4||new Set(r.order).size!==4||r.order.some(n=>!MEN.includes(n))||!r.guesses||typeof r.guesses!=="object"||Object.entries(r.guesses).some(([n,v])=>!MEN.includes(n)||!validNumber(v))))return fresh();if(s.rounds.slice(0,s.index+1).some(r=>!BY_ID.has(r.topic))||!s.seenTopics.every(i=>BY_ID.has(i))||new Set(s.seenTopics).size!==s.seenTopics.length||s.draftSecret!==null&&!validNumber(s.draftSecret))return fresh();if(s.phase==="secret")s.phase="privateGate";if(s.phase==="guess")s.phase="guessGate";return s;}catch{return fresh();}}
+let state=load(),showDetails=false;
+const root=document.getElementById("app"),reset=document.getElementById("reset");
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
+function current(){return state.rounds[state.index];}
+function scale(t){return '<div class="scale"><div><b><strong>1</strong> の基準</b><span>'+esc(t.low)+'</span></div><div><b><strong>100</strong> の基準</b><span>'+esc(t.high)+'</span></div></div>';}
+
+function phraseData(t){return PHRASES[t.id]||{parts:[t.q],breaks:[]};}
+function phraseMarkup(t){return phraseData(t).parts.map(p=>'<span class="phrase">'+esc(p)+'</span>').join("");}
+function choosePhraseLines(widths,breaks,limit){
+ const n=widths.length, sum=widths.reduce((a,b)=>a+b,0);
+ if(!n)return [];
+ let best=null;
+ function walk(start,lines,lineWidths,weak){
+   if(start===n){
+     const avg=sum/lines.length;
+     const balance=lineWidths.reduce((score,w)=>score+Math.pow((w-avg)/limit,2)+(lines.length>1&&w<limit*.29?Math.pow(.29-w/limit,2)*2:0),0);
+     const score=lines.length*100+balance+weak*.22;
+     if(!best||score<best.score-1e-9)best={score,lines:lines.map(v=>v.slice())};
+     return;
+   }
+   if(best&&lines.length>=best.lines.length)return;
+   let width=0;
+   for(let end=start+1;end<=n;end++){
+     width+=widths[end-1];
+     if(width>limit+.1)break;
+     lines.push([start,end]);lineWidths.push(width);
+     walk(end,lines,lineWidths,weak+(end<n?(breaks[end-1]||0):0));
+     lines.pop();lineWidths.pop();
+   }
+ }
+ walk(0,[],[],0);
+ return best?best.lines:widths.map((_,i)=>[i,i+1]);
+}
+function layoutPhraseElement(el){
+ const t=BY_ID.get(Number(el.dataset.phraseId));if(!t)return;
+ const p=phraseData(t);
+ el.style.fontSize="";
+ el.innerHTML=phraseMarkup(t);
+ let limit=el.clientWidth-1;
+ if(limit<=0||typeof window.getComputedStyle!=="function")return;
+ const spans=Array.from(el.querySelectorAll(".phrase"));
+ let widths=spans.map(node=>node.getBoundingClientRect().width);
+ // Tiny handover screens: scale every phrase together rather than cut a word.
+ for(let k=0;k<3&&Math.max(...widths)>limit;k++){
+  const original=parseFloat(window.getComputedStyle(el).fontSize);
+  if(!Number.isFinite(original)||original<=0)break;
+  el.style.fontSize=Math.max(9,Math.floor(original*(limit-1)/Math.max(...widths)*10)/10)+"px";
+  limit=el.clientWidth-1;
+  widths=spans.map(node=>node.getBoundingClientRect().width);
+ }
+ const lines=choosePhraseLines(widths,p.breaks,limit);
+ el.innerHTML=lines.map(([i,j])=>'<span class="topic-line">'+esc(p.parts.slice(i,j).join(""))+'</span>').join("");
+}
+function layoutAllPhrases(){
+ if(typeof root.querySelectorAll!=="function")return;
+ for(const el of root.querySelectorAll(".phrase-layout"))layoutPhraseElement(el);
+}
+let layoutFrame=null;
+function schedulePhraseLayout(){
+ if(layoutFrame!==null)return;
+ if(typeof window.requestAnimationFrame!=="function"){layoutAllPhrases();return;}
+ layoutFrame=window.requestAnimationFrame(()=>{layoutFrame=null;layoutAllPhrases();});
+}
+function topicDisplay(t,small=false){return '<div class="topic-wrap question-card"><div class="genre">No.'+String(t.id).padStart(3,"0")+'　'+esc(t.genre)+'</div><div class="topic phrase-layout '+(small?"small-topic":"")+'" data-phrase-id="'+t.id+'">'+phraseMarkup(t)+'</div>'+scale(t)+'</div>'; }
+function progress(){return '<div class="round-top"><span class="round-count">ROUND '+String(state.index+1).padStart(2,"0")+' / 06</span><span class="round-name">回答者：'+current().woman+'</span></div><div class="steps" aria-label="全6問中'+(state.index+1)+'問目">'+Array.from({length:6},(_,i)=>'<div class="step '+(i<state.index?"done":i===state.index?"current":"")+'">'+String(i+1).padStart(2,"0")+'</div>').join("")+'</div>'; }
+function btn(label,action,cls="",disabled=false){return '<button type="button" class="btn '+cls+'" data-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';}
+function inputError(msg){const error=document.getElementById("error");if(error)error.textContent=msg;}
+function positiveNumber(id){const el=document.getElementById(id);if(!el||!el.value.trim()||!/^\d{1,3}$/.test(el.value.trim()))return NaN;return Number(el.value.trim());}
+function setup(){return '<div class="card lobby"><section class="hero"><div class="hero-copy"><div class="eyebrow">30日の特別ルール</div><h1>誰が二人のことを<br>一番わかっている？</h1><p class="muted">ゆか・りさが3問ずつ回答。男性4人が隠された数字を予想する全6問の誤差勝負。</p></div><div class="hero-art" aria-hidden="true"><div class="orbit-ring"></div><div class="deck"><div class="deck-card deck-left">1</div><div class="deck-card deck-right">100</div><div class="deck-card deck-front">?<span class="deck-dot"></span></div></div></div><div class="hero-stats"><div><strong>300</strong><span>収録お題</span></div><div><strong>6</strong><span>ラウンド</span></div><div><strong>4</strong><span>予想プレイヤー</span></div></div></section><section class="lobby-controls"><div class="roles"><div class="role-title">回答する人</div><div class="names"><span class="name woman">ゆか</span><span class="name woman">りさ</span></div><div class="role-title">推理する人</div><div class="names">'+MEN.map(n=>'<span class="name">'+n+'</span>').join("")+'</div></div><div class="section shuffle-rules"><h2>すべて自動抽選</h2><div class="shuffle-rule"><span>◇</span><span>回答者と推理する人の順番はランダム</span></div><div class="shuffle-rule"><span>◇</span><span>300問からお題をランダムに出題</span></div><div class="shuffle-rule"><span>◇</span><span>1〜100の数字はアプリ内で抽選</span></div></div><div class="notice">正解と誤差は全6問が終わるまで非公開。合計誤差の少ない人が勝者です。</div>'+btn("ゲーム開始","start","primary wide")+'</section></div>'; }
+function topicScreen(){const t=BY_ID.get(current().topic);return '<div class="card stack">'+progress()+'<div class="random-card-stage"><h2>今回のお題</h2>'+topicDisplay(t)+'</div><div class="random-actions">'+btn(current().woman+'の回答へ進む',"lock-topic","primary wide")+btn("パスして別のお題を抽選","random-topic","ghost wide",TOPICS.length-state.seenTopics.length<=5-state.index)+'<p class="hint">答えにくいお題は、数字を見る前にパスできます。</p></div></div>'; }
+function privateGate(){return '<div class="card center stack gate">'+progress()+'<div class="private-medallion" aria-hidden="true"><span class="lock-icon"></span></div><div class="private"><span class="private-label">回答者専用</span></div><h1>'+current().woman+'に端末を渡してね</h1><p class="muted">ここから先は数字と回答を入力するまで、男性4人は見ないでください。</p>'+btn("私だけが見ています","enter-secret","primary wide")+btn("お題選択に戻る","back-topic","ghost wide")+'</div>'; }
+function secretScreen(){const t=BY_ID.get(current().topic);return '<div class="card stack">'+progress()+'<div class="grid"><div>'+topicDisplay(t,true)+'</div><div class="section center stack private-panel"><div class="private private-label"><span class="lock-icon" aria-hidden="true"></span>'+current().woman+'だけが見る数字</div>'+(state.draftSecret===null?btn("数字を引く","draw-number","primary wide"):'<div class="secret-number">'+state.draftSecret+'</div>')+'<div><label class="label" for="clue">数字に合う具体例を入力（数字は書かない）</label><textarea class="input" id="clue" maxlength="160" '+(state.draftSecret===null?'disabled':'')+' placeholder="例：〇〇してくれること"></textarea></div><div id="error" class="error" role="alert"></div>'+btn("回答確定・数字を隠す","finish-secret","primary wide",state.draftSecret===null)+'</div></div></div>'; }
+function sharedQuestion(){const r=current();return '<div class="section shared-card">'+topicDisplay(BY_ID.get(r.topic),true)+'<p class="label" style="margin-top:19px">'+r.woman+'の回答</p><div class="clue">'+esc(r.clue)+'</div></div>'; }
+function playerProgress(){const r=current(),a=activeMan(state);return '<div class="player-strip" aria-label="予想の入力状況">'+r.order.map(n=>{const finished=Object.prototype.hasOwnProperty.call(r.guesses,n);return '<div class="player-pill '+(finished?"finished":n===a?"active":"")+'"><span class="player-dot" aria-hidden="true"></span>'+n+'</div>';}).join("")+'</div>';}
+function guessGate(){const r=current(),complete=Object.keys(r.guesses).length;return '<div class="card stack">'+progress()+'<div class="grid"><div>'+sharedQuestion()+'</div><div class="center stack"><div class="guess-count">予想登録 '+complete+' / 4 人</div>'+playerProgress()+'<h1>'+activeMan(state)+'の番</h1><p class="muted">1〜100の数字を予想してください。ほかの人に見えないように入力します。</p>'+btn("予想を入力する","begin-guess","primary wide")+'</div></div></div>'; }
+function numberPad(){return '<div class="keypad" aria-label="数字入力">'+["1","2","3","4","5","6","7","8","9","clear","0","back"].map(k=>'<button type="button" class="num-key '+(k==="clear"||k==="back"?"function-key":"")+'" data-key="'+k+'"'+(k==="clear"?' aria-label="入力を消去"':k==="back"?' aria-label="最後の数字を削除"':'')+'>'+(k==="clear"?"クリア":k==="back"?"削除":k)+'</button>').join("")+'</div>';}
+function guessScreen(){return '<div class="card stack">'+progress()+'<div class="grid"><div>'+sharedQuestion()+'</div><div class="section center stack private-panel"><div class="private private-label"><span class="lock-icon" aria-hidden="true"></span>'+activeMan(state)+'だけが見る画面</div>'+playerProgress()+'<h2>予想する数字は？</h2><div class="guess-entry"><input type="text" class="input big-number" inputmode="none" readonly autocomplete="off" maxlength="3" id="guess-num" aria-label="予想する数字" placeholder="1–100">'+numberPad()+'<div id="error" class="error" role="alert"></div>'+btn("確定して隠す","finish-guess","primary wide")+'</div><p class="hint">確定した数字は全6問終了まで表示されません。</p></div></div></div>'; }
+function roundEnd(){return '<div class="card center stack gate">'+progress()+'<div class="private-medallion done" aria-hidden="true"><span>✓</span></div><div class="end-state">4人全員の予想が完了</div><div class="round-complete">ROUND '+String(state.index+1).padStart(2,"0")+'</div><h2>完了！</h2><p class="muted">結果は全6問が終わるまで秘密です。</p>'+btn(state.index===5?"みんなの理解度を発表":"次のラウンドへ","next-round","primary wide")+'</div>'; }
+function resultScreen(){const ranks=getRanks(state),winners=ranks.filter(r=>r.rank===1).map(r=>r.name).join("・");const details=showDetails?'<div class="details">'+state.rounds.map((r,i)=>{const t=BY_ID.get(r.topic);return '<article class="detail"><div class="genre">ROUND '+(i+1)+'　'+r.woman+'</div><h3 class="phrase-layout" data-phrase-id="'+t.id+'">'+phraseMarkup(t)+'</h3><div class="clue-small">回答：'+esc(r.clue)+'</div><div class="small">正解の数字</div><div class="answer">'+r.secret+'</div><table><thead><tr class="muted"><th>参加者</th><th>予想</th><th>誤差</th></tr></thead><tbody>'+MEN.map(n=>'<tr><td>'+n+'</td><td>'+r.guesses[n]+'</td><td>'+Math.abs(r.secret-r.guesses[n])+'</td></tr>').join("")+'</tbody></table></article>';}).join("")+'</div>':"";return '<div class="card stack result"><div class="final-head"><div class="eyebrow">FINAL RESULT</div><h1>みんなの理解度</h1><p class="muted">全6問の合計誤差が少ない順</p><div class="winner-banner"><div class="winner-ornament" aria-hidden="true"><span>1</span></div><div class="winner-name">'+esc(winners)+'</div></div></div><div>'+ranks.map(r=>'<div class="rank-row '+(r.rank===1?"winner":"")+'"><div class="rank-n">'+r.rank+'<span class="ordinal">位</span></div><div class="rank-person">'+esc(r.name)+'</div><div class="rank-score"><strong>'+r.total+'</strong><span>合計誤差</span></div></div>').join("")+'</div>'+btn(showDetails?"詳細を閉じる":"各ラウンドの詳細を見る","details","wide")+details+'<div class="bottom">'+btn("もう一度遊ぶ","restart","ghost wide")+'</div></div>'; }
+function render(){reset.hidden=state.phase==="setup";const screens={setup,topic:topicScreen,privateGate,secret:secretScreen,guessGate,guess:guessScreen,roundEnd,done:resultScreen};root.innerHTML=screens[state.phase]();layoutAllPhrases();persist();window.scrollTo(0,0);}
+function pressNumberKey(key){
+ if(state.phase!=="guess")return;
+ const el=document.getElementById("guess-num");if(!el)return;
+ let v=el.value;
+ if(key==="clear")v="";
+ else if(key==="back")v=v.slice(0,-1);
+ else if(/^[0-9]$/.test(key)){if(v.length<3)v=(v==="0"?"":v)+key;}
+ else return;
+ el.value=v;inputError("");
+}
+function action(a){try{switch(a){
+case "start":state=startGame();showDetails=false;break;
+case "random-topic":randomTopic(state);break;
+case "lock-topic":lockTopic(state);break;
+case "enter-secret":enterSecret(state);break;
+case "back-topic":if(state.draftSecret!==null){alert("すでに数字を引いているため、お題は変更できません。");return;}state.phase="topic";break;
+case "draw-number":drawNumber(state);break;
+case "finish-secret":finishSecret(state,state.draftSecret,document.getElementById("clue").value);break;
+case "begin-guess":beginGuess(state);break;
+case "finish-guess":finishGuess(state,positiveNumber("guess-num"));break;
+case "next-round":nextRound(state);break;
+case "details":showDetails=!showDetails;break;
+case "restart":if(!confirm("今回のゲームを終了し、最初から遊びますか？"))return;state=fresh();showDetails=false;break;
+default:return;
+}render();}catch(e){if(document.getElementById("error"))inputError(e.message);else alert(e.message);}}
+root.addEventListener("click",e=>{const button=e.target.closest("button");if(!button)return;if(button.dataset.action)action(button.dataset.action);else if(button.dataset.key)pressNumberKey(button.dataset.key);});
+reset.addEventListener("click",()=>action("restart"));
+if(typeof document.addEventListener==="function")document.addEventListener("keydown",e=>{if(state.phase!=="guess"||e.ctrlKey||e.metaKey||e.altKey)return;const key=e.key;if(/^[0-9]$/.test(key)){e.preventDefault();pressNumberKey(key);}else if(key==="Backspace"||key==="Delete"){e.preventDefault();pressNumberKey(key==="Backspace"?"back":"clear");}});
+if(typeof window.addEventListener==="function"){window.addEventListener("resize",schedulePhraseLayout);window.addEventListener("orientationchange",schedulePhraseLayout);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedulePhraseLayout);
+render();
+</script>
+</body>
+</html>
