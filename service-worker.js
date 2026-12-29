@@ -1,6 +1,6 @@
 /* Original HOW WELL lounge -- scoped offline cache */
 const PREFIX = 'how-well-lounge:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'v5';
+const CACHE = PREFIX + 'v6';
 const INDEX = new URL('./index.html', self.registration.scope).href;
 const ASSETS = [
   './index.html', './manifest.webmanifest',
