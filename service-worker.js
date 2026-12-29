@@ -1,55 +1,29 @@
-const CACHE_NAME = 'midnight-talk-quest-v55-1000-yearend-six-banner-20261229';
-const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./index.html?v=55",
-  "./style.css",
-  "./style.css?v=55",
-  "./script.js",
-  "./script.js?v=55",
-  "./manifest.webmanifest",
-  "./manifest.webmanifest?v=55",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png",
-  "./assets/tsuyoshi.png",
-  "./assets/midnight-bgm.mp3",
-  "./assets/take.png",
-  "./assets/taro.png",
-  "./assets/kazu.png",
- "./assets/yuka.png",
- "./assets/risa.png",
-  "./assets/pixel-night-banner.png"
-];
+/* Original HOW WELL lounge -- scoped offline cache */
+const PREFIX = 'how-well-lounge:' + self.registration.scope + ':';
+const CACHE = PREFIX + 'v5';
+const INDEX = new URL('./index.html', self.registration.scope).href;
+const ASSETS = [
+  './index.html', './manifest.webmanifest',
+  './icons/icon-64.png', './icons/icon-180.png',
+  './icons/icon-192.png', './icons/icon-512.png'
+].map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => {
- event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
- event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('midnight-talk-quest-') && key!==CACHE_NAME).map(key=>caches.delete(key)))),self.clients.claim()]));
+  event.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key))))
+    .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
- const request=event.request;
- if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin) return;
- const pathname=new URL(request.url).pathname;
- const codeFile=/\/(?:index\.html|script\.js|style\.css|manifest\.webmanifest)$/.test(pathname);
- if(request.mode==='navigate' || codeFile) {
-  // Online-first for app pages and code; offline falls back to the installed shell.
-  event.respondWith(fetch(request,{cache:"no-store"}).then(response=>{
-    if(response.ok) {
-      const copy=response.clone();
-      event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.put(request,copy)));
-    }
-    return response;
-  }).catch(async()=>{
-    return (await caches.match(request)) || (request.mode==='navigate' ? await caches.match('./index.html') : await caches.match(pathname)) || Response.error();
-  }));
- } else {
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.put(request,copy)));}
-    return response;
-  })));
- }
-});
-
-self.addEventListener('message', event => {
- if(event.data && event.data.type==='SKIP_WAITING') self.skipWaiting();
+  const req=event.request, url=new URL(req.url);
+  if(req.method!=='GET'||!url.href.startsWith(self.registration.scope))return;
+  if(req.mode==='navigate'&&(url.pathname===new URL(self.registration.scope).pathname||url.pathname===new URL(INDEX).pathname)){
+    event.respondWith(fetch(req).then(response=>{
+      if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(INDEX,copy)));}
+      return response;
+    }).catch(()=>caches.match(INDEX).then(response=>response||Response.error())));
+  } else if(ASSETS.includes(url.href)){
+    event.respondWith(caches.open(CACHE).then(cache=>cache.match(req).then(hit=>hit||fetch(req))));
+  }
 });
