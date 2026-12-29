@@ -1,98 +1,55 @@
-const CACHE_NAME = "value-game-cache-v11-5-20260922";
-
-const CORE_ASSETS = [
+const CACHE_NAME = 'midnight-talk-quest-v55-1000-yearend-six-banner-20261229';
+const APP_SHELL = [
   "./",
   "./index.html",
+  "./index.html?v=55",
   "./style.css",
+  "./style.css?v=55",
   "./script.js",
-  "./topics.csv",
-  "./topics-data.js",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png"
+  "./script.js?v=55",
+  "./manifest.webmanifest",
+  "./manifest.webmanifest?v=55",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/tsuyoshi.png",
+  "./assets/midnight-bgm.mp3",
+  "./assets/take.png",
+  "./assets/taro.png",
+  "./assets/kazu.png",
+ "./assets/yuka.png",
+ "./assets/risa.png",
+  "./assets/pixel-night-banner.png"
 ];
-
-self.addEventListener("install", function(event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(function(cache) {
-        return cache.addAll(CORE_ASSETS);
-      })
-  );
+self.addEventListener('install', event => {
+ event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate', event => {
+ event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('midnight-talk-quest-') && key!==CACHE_NAME).map(key=>caches.delete(key)))),self.clients.claim()]));
+});
+self.addEventListener('fetch', event => {
+ const request=event.request;
+ if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin) return;
+ const pathname=new URL(request.url).pathname;
+ const codeFile=/\/(?:index\.html|script\.js|style\.css|manifest\.webmanifest)$/.test(pathname);
+ if(request.mode==='navigate' || codeFile) {
+  // Online-first for app pages and code; offline falls back to the installed shell.
+  event.respondWith(fetch(request,{cache:"no-store"}).then(response=>{
+    if(response.ok) {
+      const copy=response.clone();
+      event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.put(request,copy)));
+    }
+    return response;
+  }).catch(async()=>{
+    return (await caches.match(request)) || (request.mode==='navigate' ? await caches.match('./index.html') : await caches.match(pathname)) || Response.error();
+  }));
+ } else {
+  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.put(request,copy)));}
+    return response;
+  })));
+ }
 });
 
-self.addEventListener("message", function(event) {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
-
-self.addEventListener("activate", function(event) {
-  event.waitUntil(
-    caches.keys()
-      .then(function(keys) {
-        return Promise.all(
-          keys.map(function(key) {
-            if (key !== CACHE_NAME && (key.indexOf("ito-game-cache-") === 0 || key.indexOf("value-game-cache-") === 0)) {
-              return caches.delete(key);
-            }
-          })
-        );
-      })
-      .then(function() {
-        return self.clients.claim();
-      })
-  );
-});
-
-self.addEventListener("fetch", function(event) {
-  if (event.request.method !== "GET") return;
-
-  const requestURL = new URL(event.request.url);
-  if (requestURL.origin !== self.location.origin) return;
-
-  // HTML navigation: try network first so updates appear quickly,
-  // then fall back to the cached app shell when offline.
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request)
-        .then(function(response) {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(function(cache) {
-              cache.put("./index.html", copy);
-            });
-          }
-          return response;
-        })
-        .catch(function() {
-          return caches.match("./index.html")
-            .then(function(response) {
-              return response || caches.match("./");
-            });
-        })
-    );
-    return;
-  }
-
-  // Static files / CSV: cache first, network fallback.
-  event.respondWith(
-    caches.match(event.request)
-      .then(function(cached) {
-        if (cached) return cached;
-
-        return fetch(event.request).then(function(response) {
-          if (!response || response.status !== 200 || response.type === "opaque") {
-            return response;
-          }
-
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(function(cache) {
-            cache.put(event.request, copy);
-          });
-          return response;
-        });
-      })
-  );
+self.addEventListener('message', event => {
+ if(event.data && event.data.type==='SKIP_WAITING') self.skipWaiting();
 });

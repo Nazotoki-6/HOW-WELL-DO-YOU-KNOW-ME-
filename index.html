@@ -1,39 +1,88 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#120b10">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KNOW ME?">
-<title>HOW WELL DO YOU KNOW ME?</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
-</head>
-<body><main class="app">
-<section id="setup" class="screen hero-screen">
-  <div class="eyebrow">ADULT VALUE GUESSING GAME</div>
-  <h1>HOW WELL<br>DO YOU KNOW ME?</h1>
-  <p class="jp-title">だれが一番みんなのことわかってる？</p>
-  <p class="lead">答えから相手の「秘密の数字」を読み解く、大人の価値観推理ゲーム。</p>
-  <div class="card"><div class="section-title">PLAYERS</div><h2>参加メンバー</h2><div id="players" class="players"></div><p class="note">3人以上を選択。全員が1回ずつ回答者になります。</p></div>
-  <div class="card"><div class="section-title">TOPIC MODE</div><h2>お題の選び方</h2><div class="mode-grid"><label class="mode-option"><input type="radio" name="topicMode" value="random" checked><span><b>RANDOM</b><small>150問からランダム</small></span></label><label class="mode-option"><input type="radio" name="topicMode" value="select"><span><b>SELECT</b><small>一覧から好きなお題を選ぶ</small></span></label></div><p class="note">SELECTでは検索もできます。同じゲーム中に使ったお題は「使用済み」になります。</p></div>
-  <div class="card rules"><div class="section-title">HOW TO PLAY</div><h2>遊び方</h2><p><b>01</b> 回答者だけが1〜100の秘密の数字を見る</p><p><b>02</b> お題に対して、その数字の感覚に合う回答をする</p><p><b>03</b> ほかの全員が数字を個別に予想する</p><p><b>04</b> 正解も誤差も最後まで秘密</p><p><b>05</b> 全員終了後、一人ずつ答え合わせ</p></div>
-  <button id="startBtn" class="primary">GAME START</button><p id="msg" class="msg"></p>
-</section>
-<section id="game" class="screen hidden">
-  <div class="top"><span id="roundLabel"></span><span id="progressDots" class="dots"></span><button id="quitBtn" class="textbtn">終了</button></div>
-  <section id="topicSelect" class="stage topic-select-stage hidden"><span class="step">SELECT TOPIC</span><h2 id="topicSelectTitle">お題を選んでください</h2><input id="topicSearch" class="topic-search" type="search" placeholder="お題を検索（例：浮気・恋人・セックス）"><div class="topic-select-meta"><span id="topicCount"></span><button id="clearSearchBtn" class="textbtn">検索をクリア</button></div><div id="topicList" class="topic-list"></div></section>
-  <section id="answererPass" class="stage hidden"><span class="step">ANSWERER</span><p>端末をこの人に渡してください</p><div id="answererName" class="big-name"></div><div class="privacy-box">👁 本人だけが画面を見てください</div><button id="showSecretBtn" class="primary">秘密の数字を見る</button></section>
-  <section id="secretStage" class="stage secret-stage hidden"><span class="step gold">SECRET NUMBER</span><p id="secretOwner"></p><div id="secretNumber" class="secret"></div><p class="secret-hint">この数字の「強さ」に合う答えを考えてください</p><div class="privacy-box">数字を覚えたら必ず隠してください</div><button id="hideSecretBtn" class="primary goldbtn">覚えたので隠す</button></section>
-  <section id="topicStage" class="stage hidden"><span class="step">TOPIC</span><div class="scale"><b>1</b><span>かなり軽め</span><i>━━━━</i><span>かなり強め</span><b>100</b></div><div id="topic" class="topic"></div><div class="answer-box"><strong id="answererPrompt"></strong><p>秘密の数字は言わず、その感覚に合う答えをみんなに伝えてください。</p></div><button id="startGuessBtn" class="primary">回答した → みんなの予想へ</button></section>
-  <section id="guessPass" class="stage hidden"><span class="step">GUESS</span><p><b id="guessTargetPass"></b> の数字を予想します</p><div id="guesserName" class="big-name"></div><div class="privacy-box">この人に端末を渡してください</div><button id="openGuessBtn" class="primary">自分だけ予想する</button></section>
-  <section id="guessStage" class="stage hidden"><span class="step">YOUR GUESS</span><p><strong id="guessTarget"></strong> の秘密の数字は？</p><div class="topic small" id="guessTopic"></div><div class="guess-number" id="guessNumberDisplay">50</div><input id="guessSlider" class="guess-slider" type="range" min="1" max="100" value="50"><div class="slider-labels"><span>1</span><span>100</span></div><label class="direct-label">直接入力 <input id="guessInput" type="number" min="1" max="100" inputmode="numeric" value="50"></label><button id="saveGuessBtn" class="primary">この数字で決定</button><p class="privacy">決定後、あなたの予想は次の人には表示されません</p></section>
-  <section id="guessSaved" class="stage hidden"><span class="step">LOCKED</span><div class="check">✓</div><h2 id="guessSavedTitle">予想を保存しました</h2><p>数字は非公開のままです。</p><button id="nextGuesserBtn" class="primary">次の人へ</button></section>
-  <section id="roundSaved" class="stage hidden"><span class="step">ROUND COMPLETE</span><div class="check">✓</div><h2 id="savedTitle"></h2><p>正解も、みんなの予想も、誤差もまだ秘密です。</p><button id="nextAnswererBtn" class="primary">次の回答者へ</button></section>
-  <section id="revealIntro" class="stage hidden"><span class="step gold">REVEAL</span><div class="reveal-mark">?</div><h2>全員の予想がそろいました</h2><p>ここから一人ずつ、秘密の数字と詳しい誤差を発表します。</p><button id="beginRevealBtn" class="primary goldbtn">答え合わせを始める</button></section>
-  <section id="revealStage" class="stage hidden"><span class="step gold">RESULT</span><div id="revealCounter" class="reveal-counter"></div><h2 id="revealName"></h2><div class="result-topic" id="revealTopic"></div><div class="correct-label">秘密の数字</div><div id="revealSecret" class="reveal-secret"></div><div id="revealErrors" class="reveal-errors"></div><button id="nextRevealBtn" class="primary">次の結果を見る</button></section>
-  <section id="results" class="stage results-stage hidden"><span class="step gold">FINAL RESULT</span><h2>みんなの理解度</h2><p class="subcopy">平均誤差が小さいほど、みんなの価値観を読めています。</p><div id="finalRanking" class="card final"></div><div class="card"><div class="section-title">BEST MATCH</div><h2>誰が誰を一番わかってた？</h2><div id="bestMatches"></div></div><details class="card detail-results"><summary>全ラウンドの詳しい結果</summary><div id="resultRounds"></div></details><button id="restartBtn" class="primary">もう一度遊ぶ</button></section>
-</section></main>
-<script src="topics-data.js"></script><script src="script.js"></script><script>if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script></body></html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1021"><meta name="apple-mobile-web-app-capable" content="yes"><title>今夜の議題｜PIXEL NIGHT EDITION</title><link rel="manifest" href="manifest.webmanifest?v=55"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css?v=55"></head><body><div class="grain"></div><main class="wrap"><header class="game-hero" aria-label="今夜の議題。6人のレトロゲーム風キャラクター">
+<img class="hero-art" src="assets/pixel-night-banner.png" alt="夜の街並みを背景に、かず・たけ・ゆか・りさ・たろう・つよしの6人が並ぶレトロゲーム画面">
+<div class="mobile-game-title"><div class="minicap">MIDNIGHT TALK QUEST</div><h1>今夜の議題。</h1><div class="mobile-party"><div><img src="assets/take.png" alt="たけ"><span>たけ</span></div><div><img src="assets/kazu.png" alt="かず"><span>かず</span></div><div><img src="assets/yuka.png" alt="ゆか"><span>ゆか</span></div><div><img src="assets/risa.png" alt="りさ"><span>りさ</span></div><div><img src="assets/taro.png" alt="たろう"><span>たろう</span></div><div><img src="assets/tsuyoshi.png" alt="つよし"><span>つよし</span></div></div></div>
+</header><section class="top"><fieldset id="participants"><legend>参加メンバー <span id="participantStatus"></span></legend><label><input type="checkbox" value="たけ" checked>たけ</label><label><input type="checkbox" value="かず" checked>かず</label><label><input type="checkbox" value="たろう" checked>たろう</label><label><input type="checkbox" value="つよし" checked>つよし</label><label><input type="checkbox" value="ゆか" checked>ゆか</label><label><input type="checkbox" value="りさ" checked>りさ</label></fieldset><span class="eyebrow">SELECT TOPIC / 話題を選べ</span><p><span id="introCount">全1000問から議題を表示。</span>どの札も深掘り質問付き。<strong>内容を見て</strong>好きなカードを選んでください。</p><div class="filters"><label for="topicMode">モード</label><select id="topicMode"><option value="all">全1,000問</option><option value="regular">通常 900問</option><option value="year">2026年末特集 100問</option></select><label for="category">ジャンル</label><select id="category"><option>すべて</option></select></div><div class="sfx-panel"><button type="button" id="sfxToggle" aria-pressed="true">♪ 効果音 ON</button></div><div class="music-panel" role="group" aria-label="BGM操作"><button id="musicToggle" title="オリジナル深夜バラエティ・ラウンジBGM" class="music-toggle" type="button" aria-pressed="false">♫ BGM再生</button><label for="musicVolume">音量</label><input id="musicVolume" type="range" min="0" max="100" value="22" aria-label="BGMの音量"><span id="musicState" aria-live="polite">停止中</span></div><audio id="bgm" src="assets/midnight-bgm.mp3" preload="none" loop></audio></section><section class="cards" id="cards" aria-label="6枚の話題カード"></section><div class="control"><button id="refresh" class="mainbtn">↻　NEXT 6 TOPICS</button><span id="remaining"></span></div><section class="news"><div class="newsTitle"><span>号外</span><b>最近のニュースで語る</b></div><p>新しいニュースは各サイトで確認。気になるニュースの見出しで話せます。</p><div class="links"><a href="https://news.google.com/home?hl=ja&gl=JP&ceid=JP:ja" target="_blank" rel="noopener">Google ニュース ↗</a><a href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">NHK ↗</a></div><label for="headline">話したいニュースを入力</label><textarea id="headline" rows="2" maxlength="200" placeholder="ニュースの見出しを入力"></textarea><button id="makeNews" class="outline">このニュースを議題にする</button></section><footer><span class="build-label">MIDNIGHT TALK QUEST v55</span> 答えたくない質問はパスしてOK。参加者の話は参加者だけの秘密。<br>話題カードはオフラインでも利用できます。</footer></main><div class="update-banner" id="updateNotice" role="status" aria-live="polite" hidden><strong>🔔 新しいバージョンがあります！</strong><p id="updateMessage">更新すると最新のお題や機能が使えるようになります。</p><div class="update-actions"><button id="updateNow" type="button">今すぐ更新</button><button id="updateLater" class="secondary" type="button">あとで</button></div></div><div id="updateSuccess" class="update-success" role="status" hidden></div><div class="overlay" id="overlay" hidden><div class="backdrop" id="backdrop"></div><article class="reveal" role="dialog" aria-modal="true" aria-labelledby="question"><div class="reveal-head"><span id="revealTag">本日の議題</span><button id="close" aria-label="閉じる">×</button></div><div class="flash">TOPIC SELECTED!</div><div class="rule"></div><h2 id="question"></h2><p id="followup"></p><div class="deep-talk"><h3>会話を膨らませる追加質問</h3><ol id="deepPrompts"></ol><p class="deep-tip">話題に合わせて、経験・理由・別の立場まで話してみよう。答えにくい話はパスでOK。</p></div><div class="talk-timer" aria-label="トークタイマー"><label for="timerMinutes">トーク時間</label><select id="timerMinutes"><option value="0">無制限</option><option value="300">5分</option><option value="600">10分</option></select><output id="timerDisplay" aria-live="off">∞</output><button id="timerStart" type="button">▶ 開始</button><button id="timerReset" type="button">↺ リセット</button></div><div class="reaction-area" id="reactionArea" aria-live="polite"><img id="reactionAvatar" src="assets/take.png" alt="キャラクター"><span id="reactionMessage">今夜は何を語ろう？</span></div><div class="speaker" id="speaker">全員で話してみよう！</div><div id="selectedPlayer" class="selected-player" hidden></div><div class="reveal-actions"><button id="chooseSpeaker" class="outline">🎯 話す人を決める</button><button id="another" class="mainbtn">別の札を選ぶ</button></div></article></div><script src="script.js?v=55"></script><script>/* v47: PWA update notice. Works on GitHub Pages / HTTPS, not on file://. */
+(() => {
+  const APP_VERSION = 'v55';
+  const notice = document.getElementById('updateNotice');
+  const updateNow = document.getElementById('updateNow');
+  const updateLater = document.getElementById('updateLater');
+  const message = document.getElementById('updateMessage');
+  const success = document.getElementById('updateSuccess');
+  try {
+    if (sessionStorage.getItem('mtq-just-updated') === 'yes') {
+      sessionStorage.removeItem('mtq-just-updated');
+      success.textContent = `${APP_VERSION}に更新しました！`;
+      success.hidden = false;
+      window.setTimeout(() => success.hidden = true, 5500);
+    }
+  } catch (_) {}
+  if (!('serviceWorker' in navigator) || !['https:', 'http:'].includes(location.protocol) ||
+      (location.protocol === 'http:' && !['localhost','127.0.0.1'].includes(location.hostname))) return;
+
+  let registration = null;
+  let waitingWorker = null;
+  let refreshing = false;
+  let updateRequested = false;
+  // Ignore initial controller claim on a fresh installation.
+  let alreadyControlled = Boolean(navigator.serviceWorker.controller);
+
+  function announceUpdate(worker = null) {
+    if (!alreadyControlled) return;
+    if (worker) waitingWorker = worker;
+    notice.hidden = false;
+  }
+  function reloadUpdatedApp() {
+    if (refreshing) return;
+    refreshing = true;
+    try { sessionStorage.setItem('mtq-just-updated','yes'); } catch (_) {}
+    window.location.reload();
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!alreadyControlled) { alreadyControlled = true; return; }
+    waitingWorker = null;
+    if (updateRequested) reloadUpdatedApp();
+    else announceUpdate(); // New SW activated automatically; user chooses when to refresh.
+  });
+  updateNow.addEventListener('click', () => {
+    updateRequested = true;
+    updateNow.disabled = true;
+    message.textContent = '新しいバージョンを読み込んでいます…';
+    const worker = registration?.waiting || waitingWorker;
+    if (worker && worker.state !== 'activated') worker.postMessage({type:'SKIP_WAITING'});
+    else reloadUpdatedApp();
+  });
+  updateLater.addEventListener('click', () => {notice.hidden = true;});
+  function watchInstalling(reg) {
+    const installing = reg.installing;
+    if (!installing) return;
+    installing.addEventListener('statechange', () => {
+      if (installing.state === 'installed' && alreadyControlled) {
+        // If the service worker waits, prompt before activation. If it skips
+        // waiting, controllerchange will prompt to reload in its place.
+        if (reg.waiting) announceUpdate(reg.waiting);
+      }
+    });
+  }
+  async function check() {
+    if (document.hidden || !navigator.onLine || !registration) return;
+    try {
+      await registration.update();
+      if (registration.waiting) announceUpdate(registration.waiting);
+    } catch (err) {console.debug('更新確認をスキップ', err);}
+  }
+  window.addEventListener('load', async () => {
+    try {
+      registration = await navigator.serviceWorker.register('./service-worker.js?v=55',
+         {scope:'./', updateViaCache:'none'});
+      registration.addEventListener('updatefound', () => watchInstalling(registration));
+      if (registration.installing) watchInstalling(registration);
+      if (registration.waiting) announceUpdate(registration.waiting);
+      await check();
+    } catch (err) {console.warn('オフライン登録ができませんでした',err);}
+  });
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) void check();});
+  window.addEventListener('online', () => void check());
+  window.setInterval(() => {if (!document.hidden) void check();}, 30*60*1000);
+})();
+</script></body></html>

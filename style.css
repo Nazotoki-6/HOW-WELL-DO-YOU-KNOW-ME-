@@ -1,4 +1,718 @@
-:root{--bg:#120b10;--panel:#20151c;--panel2:#2a1a23;--text:#f8f3f5;--muted:#b9aab2;--gold:#d9b46d;--wine:#7d213d;--wine2:#a83255;--line:#4a303d;--green:#75c69b}*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(circle at 50% -10%,#452033 0,#1d1018 32%,var(--bg) 68%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;min-height:100vh}.app{max-width:720px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(54px + env(safe-area-inset-bottom))}.hidden{display:none!important}.hero-screen{padding-top:22px}.eyebrow,.section-title{color:var(--gold);font-size:11px;letter-spacing:.22em;font-weight:900;text-align:center}.section-title{text-align:left;margin-bottom:5px}h1{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,10.8vw,68px);line-height:.94;letter-spacing:-.035em;margin:20px 0 13px;color:#fff;text-shadow:0 8px 32px #000}.jp-title{text-align:center;color:var(--gold);font-weight:800;letter-spacing:.08em;margin:0}.lead{text-align:center;color:var(--muted);line-height:1.7;margin:18px auto 28px;max-width:520px}.card,.stage,.result-card{background:linear-gradient(180deg,#251821,#1d1319);border:1px solid #4b303d;border-radius:24px;padding:22px;margin:14px 0;box-shadow:0 18px 45px #0005}.card h2{margin:3px 0 15px}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.player{background:#160e13;border:1px solid #49313d;border-radius:15px;padding:14px;font-weight:800}.player:has(input:checked){border-color:var(--gold);background:#2a1a21}.player input{accent-color:var(--wine2);transform:scale(1.25);margin-right:9px}.rules p{display:flex;gap:12px;align-items:flex-start;color:#e7dfe3}.rules p b{color:var(--gold);font-family:Georgia,serif}.note,.privacy,.subcopy{color:var(--muted);font-size:13px;text-align:center;line-height:1.6}.primary{width:100%;border:1px solid #bd496d;border-radius:17px;padding:17px;background:linear-gradient(180deg,var(--wine2),var(--wine));color:#fff;font-size:17px;font-weight:900;letter-spacing:.03em;margin-top:16px;box-shadow:0 10px 25px #7d213d55}.primary:active{transform:translateY(1px)}.goldbtn{background:linear-gradient(180deg,#e2c17e,#b88b42);border-color:#efd9a4;color:#1a1015;box-shadow:0 10px 28px #c69d5140}.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;background:#120b10dd;backdrop-filter:blur(10px);font-size:12px;font-weight:900;letter-spacing:.08em}.textbtn{border:0;background:none;color:#d9869e}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#4b3540}.dots i.now{background:var(--gold);box-shadow:0 0 10px #d9b46d}.dots i.done{background:var(--green)}.stage{text-align:center;min-height:78vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.step{display:inline-block;align-self:center;border:1px solid #654352;background:#170f14;border-radius:999px;padding:7px 14px;color:#d7c7cf;font-size:11px;letter-spacing:.15em;font-weight:900}.step.gold{color:var(--gold);border-color:#8e7042}.big-name{font-size:clamp(50px,14vw,86px);font-weight:950;margin:28px 0;letter-spacing:-.04em}.privacy-box{margin:8px auto;padding:12px 16px;border:1px solid #523642;border-radius:14px;background:#160e13;color:#c9bac1;font-size:13px}.secret-stage{background:radial-gradient(circle at center,#4b2636 0,#24141d 45%,#160e13 100%)}.secret{font-family:Georgia,serif;font-size:clamp(118px,35vw,200px);font-weight:900;line-height:.9;margin:30px 0 20px;color:var(--gold);text-shadow:0 0 40px #d9b46d33}.secret-hint{color:#e8d8df}.topic{font-size:clamp(22px,6.2vw,38px);font-weight:900;line-height:1.45;margin:30px 0;color:#fff}.topic.small{font-size:clamp(18px,4.8vw,24px);margin:18px 0}.topic-line{display:block;white-space:nowrap}.scale{display:flex;align-items:center;justify-content:center;gap:8px;color:#bfaeb7;font-size:11px;margin-top:20px}.scale b{font-size:20px;color:var(--gold)}.scale i{font-style:normal;color:#624653}.answer-box{background:#160e13;border:1px solid #4a303d;border-radius:18px;padding:18px}.answer-box p{color:#c6b7be;line-height:1.6;margin-bottom:0}.guess-number{font-family:Georgia,serif;font-size:86px;font-weight:900;color:var(--gold);line-height:1;margin:20px 0 10px}.guess-slider{width:100%;accent-color:var(--wine2);height:34px}.slider-labels{display:flex;justify-content:space-between;color:var(--muted);font-weight:800}.direct-label{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);margin:18px 0}.direct-label input{width:92px;border:1px solid #5c3c4b;background:#160e13;color:#fff;border-radius:12px;padding:10px;text-align:center;font-size:22px;font-weight:900}.check{font-size:90px;color:var(--green);font-weight:900}.reveal-mark{font-family:Georgia,serif;font-size:130px;color:var(--gold);line-height:1}.reveal-counter{color:var(--gold);font-weight:900;letter-spacing:.12em;margin:15px}.result-topic{font-weight:800;background:#160e13;border:1px solid #4a303d;padding:14px;border-radius:14px;line-height:1.5}.correct-label{color:var(--muted);font-size:12px;letter-spacing:.12em;margin-top:24px}.reveal-secret{font-family:Georgia,serif;font-size:96px;font-weight:900;color:var(--gold);line-height:1.05;margin:5px 0 20px}.reveal-errors{border-top:1px solid var(--line)}.reveal-row{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);text-align:left}.reveal-row .guessval{color:#cbbdc4}.reveal-row strong{font-size:22px;color:#fff}.reveal-row small{grid-column:2/4;color:var(--gold);text-align:right}.results-stage{justify-content:flex-start;padding-top:34px}.final{width:100%;box-shadow:none}.rank-row{display:grid;grid-template-columns:42px 1fr auto;gap:8px 10px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center;text-align:left}.rank-row>span{color:var(--muted);font-weight:900}.rank-row strong{color:var(--gold)}.rank-row small{grid-column:3;color:var(--muted)}.rank-row.winner{background:linear-gradient(90deg,#d9b46d16,transparent);border-radius:12px;padding-left:8px;padding-right:8px}.rank-row.winner>span{color:var(--gold);font-size:24px}.match-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}.match-row span{color:#c9bac1}.match-row b{color:#fff}.match-row strong{grid-column:2;color:var(--gold);font-size:12px}.detail-results{width:100%;text-align:left}.detail-results summary{cursor:pointer;font-weight:900;color:var(--gold)}.mini-result{padding:14px 0;border-bottom:1px solid var(--line)}.mini-result h3{display:flex;justify-content:space-between;gap:10px}.mini-result h3 span{color:var(--gold)}.mini-topic{color:#c9bac1;margin-bottom:10px}.mini-result p{margin:8px 0}.mini-result strong{color:var(--gold)}.msg{color:#ff9bb7;text-align:center;font-weight:800}@media(min-width:700px){.players{grid-template-columns:repeat(3,1fr)}}@media(max-width:380px){.topic{font-size:20px}.scale{gap:5px;font-size:10px}.stage{padding:18px}.reveal-row{grid-template-columns:1fr auto}.reveal-row strong{grid-column:2}.reveal-row small{grid-column:2}.guessval{grid-row:2}}
+:root{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#f7f3e8;background:#151515}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#303030,#141414 70%);min-height:100dvh}.grain{position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}button,select,textarea{font:inherit}.wrap{position:relative;max-width:770px;padding:30px 16px 45px;margin:auto}header{text-align:center;padding:14px 0 28px}.kicker{font-size:10px;letter-spacing:.26em;color:#c9b9a3}h1{font-family:serif;font-weight:900;letter-spacing:.07em;font-size:clamp(42px,9vw,71px);margin:10px 0 4px;text-shadow:3px 5px 1px #000}h1 span{color:#ec493c}.sub{font-size:12px;letter-spacing:.09em;color:#c3beb3}.redline{height:4px;width:115px;background:#e74537;margin:20px auto 0}.top{text-align:center}.eyebrow{display:inline-block;background:#eee5d5;color:#181818;padding:7px 16px;font-size:13px;font-weight:900;letter-spacing:.14em}.top p{font-size:19px;letter-spacing:.12em}.top strong{color:#f05a4a;font-size:26px}.filters{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0 22px;color:#e6dfd2;font-size:13px}select{background:#262626;color:#fff;border:1px solid #6a635b;border-radius:4px;padding:9px;min-height:40px}.spicy{border:1px solid #80655d;padding:9px;border-radius:4px;cursor:pointer}.spicy input{accent-color:#d84c3c}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.topic-tile{position:relative;min-width:0;min-height:225px;border:2px solid #e5d5b8;border-radius:5px;padding:15px 10px 12px;color:#f8f0e1;background:linear-gradient(135deg,#5c342d,#391d1d 65%,#241919);box-shadow:0 6px 0 #070707,0 9px 20px #0007;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:transform .16s,filter .16s}
+.topic-tile:nth-child(4n+2){background:linear-gradient(135deg,#413d50,#292735 80%)}
+.topic-tile:nth-child(4n+3){background:linear-gradient(135deg,#465148,#252f2a 80%)}
+.topic-tile:nth-child(4n+4){background:linear-gradient(135deg,#534534,#30271d 80%)}
+.topic-tile:before{content:'';position:absolute;inset:5px;border:1px solid #ab9a7d80;pointer-events:none}
+.topic-tile:hover,.topic-tile:focus-visible{transform:translateY(-4px);outline-offset:3px}
+.topic-tile.used{filter:saturate(.35);opacity:.6}
+.tileNo{font-family:Georgia,serif;font-size:12px;color:#e8d2a5;letter-spacing:.08em}
+.tileCategory{display:inline-block;max-width:100%;font-size:11px;font-weight:800;line-height:1.5;color:#f4dbc2;border-bottom:1px solid #a5957c;padding-bottom:5px}
+.tileQuestion{display:block;width:100%;margin:auto 0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:clamp(14px,1.8vw,18px);font-weight:800;line-height:1.55;letter-spacing:0;overflow-wrap:break-word;word-break:normal;line-break:strict;white-space:normal;text-wrap:pretty}
+.tileFoot{font-size:10px;line-height:1.5;color:#e8c9ab;font-weight:700}
+.control{text-align:center;margin:27px 0 35px}.mainbtn{background:#d93d34;border:2px solid #f1796d;color:white;border-radius:4px;font-weight:900;padding:13px 24px;cursor:pointer;box-shadow:0 4px 0 #75231e;min-height:47px}.control span{display:block;margin-top:15px;color:#a69b8e;font-size:12px}.news{border-top:1px solid #756957;padding:23px 5px}.newsTitle{display:flex;align-items:center;gap:12px}.newsTitle span{background:#d74435;padding:5px 12px;font-weight:900}.news p,.news label{color:#d0c7b8;font-size:13px;line-height:1.8}.links{display:flex;gap:12px;margin:15px 0}.links a{color:#e8c69d;font-size:13px}.news label{display:block}.news textarea{display:block;width:100%;background:#292825;border:1px solid #746d61;border-radius:4px;color:#fff;padding:11px;resize:vertical;margin:6px 0 12px}.outline{background:transparent;border:1px solid #e6ceb1;border-radius:4px;padding:12px 15px;color:#fff;cursor:pointer;font-weight:800}footer{text-align:center;color:#a49c90;line-height:2;font-size:11px;padding-top:24px}.overlay[hidden]{display:none}.overlay{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px}.backdrop{position:absolute;inset:0;background:#050505df;backdrop-filter:blur(8px)}.reveal{position:relative;width:min(100%,560px);max-height:92dvh;overflow:auto;background:#eee6d6;color:#191817;border:8px solid #211e1b;outline:2px solid #e0c4a2;box-shadow:0 25px 90px #000;padding:17px 20px 25px;text-align:center;animation:appear .38s cubic-bezier(.18,.9,.3,1.2)}@keyframes appear{from{opacity:0;transform:scale(.75) rotate(-3deg)}to{opacity:1;transform:scale(1)}}.reveal-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px;letter-spacing:.14em;color:#a6332b}.reveal-head button{font-size:27px;border:0;background:transparent;color:#333;cursor:pointer}.flash{font-size:12px;margin:15px 0;color:#6e655a;letter-spacing:.14em}.rule{height:5px;background:#ae382e}.reveal h2{font-family:serif;font-size:clamp(26px,6.7vw,44px);line-height:1.5;letter-spacing:.045em;margin:35px 0 25px;overflow-wrap:anywhere}.reveal p{font-size:15px;line-height:1.9;border-top:1px solid #b6ab98;padding:18px 0 0;color:#5b5044}.speaker{padding:10px;background:#e0d3bd;font-size:13px;font-weight:bold}.reveal-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:24px}.reveal-actions .outline{color:#342821;border-color:#a18d76}@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic-tile{min-height:206px;padding:15px 13px 12px}.tileQuestion{font-size:clamp(15px,4vw,19px)}.top p{font-size:16px;line-height:1.65;letter-spacing:0}.top strong{font-size:19px}}
+@media(max-width:430px){.wrap{padding:19px 12px 30px}.cards{gap:10px}.topic-tile{min-height:205px;padding:13px 11px 11px}.tileQuestion{font-size:15px;line-height:1.6}.reveal{padding:14px 13px 22px;border-width:6px}.reveal h2{overflow-wrap:break-word;word-break:normal;line-break:strict}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}/* v6 RETRO GAME SELECT SCREEN */
+:root{font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#e7fff4;background:#0c1021}
+body{background:radial-gradient(circle at 50% 0%,#29345a 0%,#141b37 36%,#090d1d 100%);color:#e7fff4}
+.grain{opacity:.10}
+.wrap{max-width:840px}
+header{padding-bottom:21px}
+.kicker{color:#80e7d0;letter-spacing:.13em}
+h1{font-family:system-ui,"Yu Gothic",sans-serif;text-shadow:4px 4px 0 #070b19;font-weight:950;letter-spacing:.03em}
+h1 span{color:#9df6da}
+.sub{color:#c7d6ef}
+.redline{background:#89f1d5;box-shadow:0 0 18px #77eadc;width:180px;height:3px}
+.eyebrow{background:#78e8d2;color:#12182c;box-shadow:4px 4px 0 #080c18;font-weight:900}
+.top p{letter-spacing:0;color:#e0ebf7;font-size:16px;line-height:1.6}
+.top strong{color:#f5ca71;font-size:inherit}
+.filters{color:#e0e8fc}
+select,.spicy{background:#202b4a;border:2px solid #576a92;border-radius:5px;color:#effefa}
+.spicy input{accent-color:#70e9ce}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.topic-tile,.topic-tile:nth-child(n){background:linear-gradient(155deg,#29365b,#192441 70%,#111b34);border:3px solid #78dbc8;border-radius:7px;box-shadow:5px 6px 0 #050a18,inset 0 0 0 2px #32456a;min-height:232px;padding:12px 10px 13px;gap:9px;transition:transform .14s,box-shadow .14s,filter .14s}
+.topic-tile:nth-child(4n+2){border-color:#e0a9f3;background:linear-gradient(155deg,#3a305a,#241d41 75%)}
+.topic-tile:nth-child(4n+3){border-color:#ffd17b;background:linear-gradient(155deg,#493850,#2c2541 75%)}
+.topic-tile:nth-child(4n+4){border-color:#9bbefb;background:linear-gradient(155deg,#273e60,#1a2948 75%)}
+.topic-tile:before{inset:6px;border:1px dashed #ffffff30}
+.topic-tile:hover,.topic-tile:focus-visible{transform:translateY(-4px);box-shadow:5px 10px 0 #050a18,0 0 0 2px #fff7;outline:none}
+.topic-tile:active{transform:translateY(3px);box-shadow:2px 2px 0 #050a18}
+.topic-tile.used{opacity:.5;filter:saturate(.5)}
+.tileNo{align-self:flex-start;color:#d5f9ed;font-size:11px;font-weight:950;letter-spacing:.12em}
+.tileCategory{font-size:10px;color:#14213b;background:#90f4de;border:0;padding:4px 7px;font-weight:900;border-radius:3px;letter-spacing:0;white-space:normal}
+.topic-tile:nth-child(4n+2) .tileCategory{background:#e7b9ff}
+.topic-tile:nth-child(4n+3) .tileCategory{background:#fbd78d}
+.topic-tile:nth-child(4n+4) .tileCategory{background:#b6d2ff}
+.tileQuestion{font-size:clamp(13px,1.7vw,17px);line-height:1.58;color:#fffdf4;font-weight:900;letter-spacing:0;overflow-wrap:anywhere;word-break:normal;line-break:strict;text-wrap:pretty}
+.tileFoot{font-size:10px;color:#a9f7e7;letter-spacing:.03em}
+.mainbtn{background:#60d9c8;color:#111b34;border:2px solid #b5ffee;border-radius:5px;box-shadow:0 5px 0 #24796e;font-weight:950}
+.mainbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #24796e}
+.control span{color:#b5c5de}
+.news{border-top:2px dashed #5b7992}
+.newsTitle span{background:#f2bb6b;color:#1a1930}
+.news p,.news label,footer{color:#bfcde1}
+.links a{color:#9ff6e0}
+.news textarea{background:#18243f;border:2px solid #58708e}
+.outline{border:2px solid #81dbcc;border-radius:5px;color:#cffcf2}
+.reveal{background:#172340;color:#fff;border:5px solid #79e7cf;outline:3px solid #101a34;box-shadow:0 25px 90px #000;padding:20px;animation:appear .3s steps(8,end)}
+.reveal-head{color:#a7ffe2}
+.reveal-head button{color:#ecfff9}
+.flash{color:#ffda8f}
+.rule{background:repeating-linear-gradient(90deg,#79e7cf 0 20px,transparent 20px 27px);height:4px}
+.reveal h2{font-family:system-ui,"Yu Gothic",sans-serif;color:#fffcee;font-size:clamp(24px,6.4vw,39px);letter-spacing:0;line-height:1.55;margin:28px 0 22px;overflow-wrap:anywhere}
+.reveal p{color:#d1deee;border-top:1px solid #5a718a}
+.speaker{background:#293f60;color:#bbf7e7}
+.reveal-actions .outline{border-color:#7ce8d4;color:#d8fff7}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic-tile,.topic-tile:nth-child(n){min-height:202px;padding:12px 11px}.tileQuestion{font-size:clamp(14px,3.8vw,18px)}}
+@media(max-width:360px){.cards{gap:8px}.topic-tile,.topic-tile:nth-child(n){padding:10px 7px;min-height:213px}.tileQuestion{font-size:13px}.tileCategory{font-size:9px}}
 
-/* v11.5 topic selection + robust topic line fitting */
-.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode-option{position:relative}.mode-option input{position:absolute;opacity:0;pointer-events:none}.mode-option span{display:flex;min-height:82px;flex-direction:column;justify-content:center;gap:4px;border:1px solid #49313d;border-radius:15px;background:#160e13;padding:12px;text-align:center}.mode-option b{color:#fff;letter-spacing:.08em}.mode-option small{color:var(--muted);line-height:1.35}.mode-option input:checked+span{border-color:var(--gold);background:#2a1a21;box-shadow:inset 0 0 0 1px #d9b46d55}.topic-line{display:block;white-space:nowrap;max-width:100%;}.topic.topic-fit-md{font-size:clamp(20px,5.6vw,34px)}.topic.topic-fit-sm{font-size:clamp(18px,5vw,30px)}.topic.small.topic-fit-md,.topic.small.topic-fit-sm{font-size:clamp(15px,4.2vw,21px)}.topic-select-stage{justify-content:flex-start;padding-top:28px;min-height:78vh}.topic-select-stage h2{margin:18px 0 14px}.topic-search{width:100%;border:1px solid #5c3c4b;background:#160e13;color:#fff;border-radius:15px;padding:14px 16px;font-size:16px;outline:none}.topic-search:focus{border-color:var(--gold)}.topic-select-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;padding:9px 3px}.topic-list{display:grid;gap:9px;width:100%;max-height:62vh;overflow:auto;padding:2px 2px 22px}.topic-choice{position:relative;width:100%;border:1px solid #49313d;border-radius:15px;background:#160e13;color:#fff;padding:13px 12px;display:grid;grid-template-columns:48px 1fr;gap:8px;text-align:left;align-items:center}.topic-choice:not(:disabled):active{border-color:var(--gold);background:#2a1a21}.topic-choice.used{opacity:.45}.topic-choice em{grid-column:2;color:var(--gold);font-size:11px;font-style:normal}.topic-no{color:var(--gold);font-family:Georgia,serif;font-size:12px}.topic-choice-text{font-weight:800;line-height:1.45;min-width:0}.topic-choice-text .topic-line{white-space:normal}.result-topic .topic-line,.mini-topic .topic-line{white-space:normal}@media(max-width:380px){.mode-grid{grid-template-columns:1fr}.topic.topic-fit-sm{font-size:17px}.topic.topic-fit-md{font-size:18px}}
+/* v7: readable Japanese line-breaks, generous desktop card width */
+.wrap{max-width:1160px}
+.cards{gap:16px}
+.topic-tile,.topic-tile:nth-child(n){min-height:246px;padding:15px 16px 14px}
+.tileQuestion{font-size:clamp(15px,1.45vw,18px);line-height:1.7;overflow-wrap:normal;word-break:normal;text-wrap:wrap}
+.tileQuestion .word-unit{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}
+.tileCategory{white-space:nowrap}
+@media(max-width:800px){.wrap{max-width:740px}.cards{gap:12px}.topic-tile,.topic-tile:nth-child(n){padding:13px 12px;min-height:232px}.tileQuestion{font-size:15px}}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic-tile,.topic-tile:nth-child(n){min-height:230px;padding:12px 11px}.tileQuestion{font-size:clamp(14px,3.7vw,17px);line-height:1.65}}
+@media(max-width:360px){.cards{gap:8px}.topic-tile,.topic-tile:nth-child(n){padding:10px 7px;min-height:232px}.tileQuestion{font-size:13px}}
+
+/* v9: player sprites & 16-bit inspired UI */
+body{background: radial-gradient(ellipse at 50% -15%,#3d437d 0%,#171b3c 48%,#090c1f 100%)}
+header{padding:12px 0 8px}h1{color:#ffe38b;text-shadow:4px 4px 0 #1a1039, 7px 7px 0 #050714}h1 span{color:#86f5e2}
+.party{margin:8px auto 24px;border:3px solid #78e8d2;box-shadow:5px 5px 0 #060a1d,inset 0 0 0 3px #23325f;background:linear-gradient(180deg,#242c58,#131b38);padding:12px 14px;text-align:center}
+.party-heading{font-size:12px;letter-spacing:.17em;color:#ffe086;font-weight:900;margin:0 0 8px}.party-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.player{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#141a36;border:2px solid #425a89;padding:8px 5px 7px;box-shadow:3px 3px 0 #080c19}.player img{height:118px;width:100%;object-fit:contain;object-position:bottom;image-rendering:pixelated;filter:drop-shadow(3px 4px 0 #090b18)}.player span{margin-top:5px;min-width:70%;padding:4px 7px;background:#ffe18f;color:#18213d;font-weight:900;letter-spacing:.1em;font-size:13px;box-shadow:3px 3px 0 #090e1b}.party-note{margin:9px 0 0;font-size:10px;font-weight:800;color:#8af4db;letter-spacing:.1em}
+.selected-player{margin:12px auto;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;color:#ffdf80}.selected-player[hidden]{display:none}.selected-player img{height:95px;width:80px;object-fit:contain;image-rendering:pixelated}
+.tileQuestion{overflow-wrap:normal;word-break:normal;line-break:strict}.tileQuestion .word-unit{display:inline-block;white-space:nowrap}
+@media(max-width:650px){.party{padding:9px 6px}.party-list{gap:5px}.player{padding:6px 2px}.player img{height:76px}.player span{min-width:auto;font-size:11px;padding:3px 5px}.party-heading{font-size:10px}}
+@media(max-width:360px){.player img{height:62px}.player span{font-size:10px}}
+
+
+/* v10: faithfully match the illustrated 16-bit game selection screen */
+:root{color-scheme:dark;--mint:#76f6db;--pink:#f8a3ea;--gold:#ffdf69;--blue:#8ec8ff}
+body{background:radial-gradient(circle at 50% 0,#353d81 0,#1a2454 45%,#0b102d 100%);}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#03051a 3px 4px);z-index:1}
+.wrap{max-width:1536px;padding:0 clamp(12px,2.5vw,34px) 45px;position:relative;z-index:2}
+.game-hero{padding:0;margin:0 auto 2px;text-align:center;max-width:1536px}
+.hero-art{display:block;width:100%;height:auto;image-rendering:auto}
+.mobile-game-title{display:none}
+.top{margin:0 auto;padding:4px 0 0;max-width:1200px}
+.eyebrow{font-weight:900;background:#75eddf;color:#111a38;display:inline-block;font-size:12px;letter-spacing:.18em;border:3px solid #07143e;box-shadow:4px 4px #050a22;padding:7px 19px}
+.top p{font-size:clamp(13px,1.45vw,19px);font-weight:750;letter-spacing:0;line-height:1.7;margin:9px auto 8px}
+.top strong{font-size:inherit;color:#ffe175}
+.filters{margin:10px 0 20px;gap:12px;font-size:16px;font-weight:800}
+select{background:#121b3d;border:3px solid #a8c8ff;border-radius:3px;min-width:200px;color:#fff;padding:9px 15px;font-weight:800;box-shadow:4px 4px 0 #090c22}
+.cards{max-width:1450px;margin:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.topic-tile,.topic-tile:nth-child(n){position:relative;min-height:225px;padding:17px 15px 12px;border:5px solid var(--accent,#76f6db);border-radius:3px;background:linear-gradient(155deg,#1e3761,#141d3e 75%);box-shadow:6px 6px 0 #05081c,inset 0 0 0 3px #374e80;gap:12px;color:#fff;text-shadow:1px 2px #080c22}
+.topic-tile:nth-child(4n+2){background:linear-gradient(140deg,#39234f,#1c1838 78%)}
+.topic-tile:nth-child(4n+3){background:linear-gradient(140deg,#44304c,#221c37 78%)}
+.topic-tile:nth-child(4n+4){background:linear-gradient(140deg,#26406a,#14213b 78%)}
+.topic-tile:before{inset:5px;border:1px dashed #a2d6f266}
+.topic-tile[data-cat="麻雀"]{--accent:#83f3db;--tag:#7df4dc}
+.topic-tile[data-cat="ちょいエロ"]{--accent:#f3a1ef;--tag:#f3a1ef}
+.topic-tile[data-cat="ニュース"]{--accent:#94c8ff;--tag:#a1c7ff}
+.topic-tile[data-cat="平成・思い出"]{--accent:#facb78;--tag:#ffd88d}
+.topic-tile[data-cat="究極の選択"]{--accent:#f9dc78;--tag:#f4d772}
+.topic-tile[data-cat="恋愛・人生"]{--accent:#f4aaab;--tag:#ffcf80}
+.tileNo{align-self:flex-start;color:#f5f6ff;font-family:ui-monospace,monospace;font-weight:900;font-size:13px;letter-spacing:0}
+.tileCategory{max-width:100%;white-space:nowrap;background:var(--tag,#8de8e2);padding:3px 10px;border:0;color:#111b37;text-shadow:none;font-size:12px;font-weight:950;box-shadow:3px 3px 0 #080d22}
+.tileQuestion{font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:clamp(15px,1.5vw,21px);line-height:1.52;font-weight:900;letter-spacing:0;color:#fff;overflow-wrap:normal;word-break:normal;line-break:strict;text-wrap:wrap;}
+.tileFoot{font-family:ui-monospace,monospace;color:var(--accent,#75ebcf);font-size:12px;border:2px solid var(--accent,#75ebcf);padding:5px 10px;font-weight:900;line-height:1.2;text-shadow:none}
+.control{margin:29px auto 45px}.mainbtn{background:#6de9d7;color:#101c38;border:4px solid #b2fff1;border-radius:4px;box-shadow:6px 6px 0 #030a23;font-family:ui-monospace,monospace;font-weight:1000;font-size:16px;letter-spacing:.03em;padding:15px 25px;cursor:pointer;text-shadow:none}
+.mainbtn:hover{background:#a4fce9}.news{max-width:1050px;margin:auto;border-top:4px dashed #596da5}.newsTitle span{background:#d6478d}.news textarea{border:3px solid #7bdcd2}.reveal{background:linear-gradient(155deg,#263969,#141c3c);border:6px solid #7af3dd;outline:3px solid #0b1032;box-shadow:12px 12px #070b21,0 30px 100px #000}.reveal h2{font-weight:950}.reveal .mainbtn{font-size:13px}.reveal-actions{align-items:center}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic-tile,.topic-tile:nth-child(n){min-height:220px;padding:13px 12px 12px}.tileQuestion{font-size:clamp(14px,2.8vw,19px)}.top p{font-size:14px}}
+@media(max-width:560px){.wrap{padding:0 10px 28px}.hero-art{display:none}.game-hero{background:linear-gradient(#20285d,#36377a 70%,#181e42 70%);border-bottom:4px solid #92def4;margin:0 -10px 12px;padding:12px 6px 10px}.mobile-game-title{display:block}.minicap{display:inline-block;background:#111e48;border:2px solid #76e8e2;padding:3px 8px;font-size:9px;color:#a1ffed;letter-spacing:.13em}.mobile-game-title h1{font-size:clamp(29px,8vw,43px);color:#ffe67d;margin:6px 0 8px;letter-spacing:.04em;text-shadow:3px 3px #202064}.mobile-party{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.mobile-party>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end}.mobile-party img{height:79px;max-width:100%;width:auto;image-rendering:pixelated;object-fit:contain;object-position:bottom}.mobile-party span{min-width:70%;background:#111b3d;color:#ffe48c;border:2px solid #a4dcf7;font-size:11px;font-weight:950;padding:1px 3px}.top{padding-top:0}.eyebrow{font-size:10px;padding:5px 9px}.top p{font-size:12px;margin:8px auto}.filters{margin:8px 0 16px;font-size:13px}select{min-width:150px;font-size:13px}.cards{gap:9px}.topic-tile,.topic-tile:nth-child(n){min-height:214px;padding:11px 8px;border-width:3px;gap:8px}.tileNo{font-size:10px}.tileCategory{font-size:10px;padding:2px 5px}.tileQuestion{font-size:clamp(12px,3.45vw,16px);line-height:1.55}.tileFoot{font-size:9px;padding:4px}.control{margin:26px auto 32px}.mainbtn{font-size:13px;padding:13px 15px}.selected-player img{height:90px}}
+@media(max-width:350px){.mobile-party img{height:62px}.topic-tile,.topic-tile:nth-child(n){min-height:224px}.tileQuestion{font-size:12px}}
+
+/* v11: manually audited Japanese phrase boundaries (all 80 cards). */
+.tileQuestion .word-unit{display:contents}
+.tileQuestion{overflow-wrap:normal;word-break:normal;line-break:strict;text-wrap:balance;hyphens:none;}
+.tileQuestion .phrase-unit{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}
+/* Make enough room for long topics without clipping the bottom action. */
+.topic-tile,.topic-tile:nth-child(n){height:auto;min-height:245px}
+@media(max-width:800px){.topic-tile,.topic-tile:nth-child(n){min-height:242px}}
+@media(max-width:560px){.topic-tile,.topic-tile:nth-child(n){min-height:242px}.tileQuestion{font-size:clamp(12px,3.2vw,15px);line-height:1.65}}
+@media(max-width:350px){.tileQuestion{font-size:11.5px}}
+
+/* v14: 1枚の議題をじっくり話すための追加質問 */
+.deep-talk{text-align:left;margin:18px 0;padding:13px 16px;background:#101b3b;border:2px solid #80e3d0;border-radius:5px;color:#f4f7ff}
+.deep-talk h3{margin:0 0 12px;font-size:clamp(15px,2.3vw,19px);color:#ffe47f;letter-spacing:.03em}
+.deep-talk ol{margin:0;padding-left:1.55em;display:grid;gap:10px;line-height:1.7;font-size:clamp(14px,2vw,16px)}
+.deep-talk li{padding-left:4px;overflow-wrap:anywhere}
+.deep-talk .deep-tip{font-size:12px;margin:13px 0 0;padding-top:9px;color:#b8cfe5;border-top:1px dashed #536b85}
+.reveal{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+
+
+/* v18 overflow fix */
+.cards{
+  width:min(100%,1450px);
+  margin-inline:auto;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.topic-tile,
+.topic-tile:nth-child(n){
+  min-height:252px;
+  height:auto;
+  padding:16px 14px 12px;
+  gap:10px;
+  overflow:hidden;
+}
+.tileNo{flex:0 0 auto}
+.tileCategory{flex:0 0 auto;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tileQuestion{
+  flex:1 1 auto;
+  display:block;
+  width:100%;
+  margin:0;
+  align-self:stretch;
+  text-align:center;
+  font-size:clamp(14px,1.35vw,20px);
+  line-height:1.5;
+  overflow:hidden;
+  word-break:keep-all;
+  overflow-wrap:normal;
+  text-wrap:pretty;
+}
+.tileQuestion .phrase-unit{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline;}
+.tileFoot{flex:0 0 auto;margin-top:auto;}
+@media (max-width: 1320px){
+  .wrap{max-width:1220px;}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (max-width: 960px){
+  .wrap{max-width:820px;}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width: 560px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  .topic-tile,.topic-tile:nth-child(n){min-height:232px;padding:12px 10px 11px;}
+  .tileQuestion{font-size:clamp(12px,3.2vw,16px);line-height:1.58;}
+}
+@media (max-width: 380px){
+  .topic-tile,.topic-tile:nth-child(n){min-height:240px;padding:11px 8px 10px;}
+  .tileQuestion{font-size:12px;line-height:1.55;}
+}
+
+/* v19 BGM player */
+.music-panel{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:12px auto 18px;padding:10px 14px;max-width:550px;background:#101b3dc9;border:2px solid #6ce2cd;border-radius:6px;color:#e9fff7;box-shadow:3px 4px 0 #060b1a}
+.music-toggle{cursor:pointer;border:2px solid #83e6d6;border-radius:4px;background:#20345e;color:#fff4be;font-weight:900;padding:9px 14px;min-height:40px}
+.music-toggle[aria-pressed=true]{background:#295b4f}
+.music-panel label,.music-panel #musicState{font-weight:700;font-size:12px}
+.music-panel input{width:115px;accent-color:#82e8d3}
+@media(max-width:380px){.music-panel{gap:8px;padding:9px 6px}.music-panel input{width:90px}}
+
+/* v20 interactive additions */
+.sfx-panel{text-align:center;margin:8px auto}.sfx-panel button{background:#1c2d57;color:#e4fdf6;border:2px solid #80e7d0;padding:8px 13px;cursor:pointer;border-radius:3px}
+.talk-timer{margin:16px auto 12px;padding:12px;border:2px solid #708bd0;background:#15254a;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;color:#faf4de}
+.talk-timer label{font-size:13px;font-weight:bold}.talk-timer select{background:#101d3a;color:#fff;border:1px solid #89f1d5}.talk-timer output{font-variant-numeric:tabular-nums;font-size:23px;min-width:75px;font-weight:900;color:#9ef7da}.talk-timer button{cursor:pointer;border:2px solid #b4c7fa;background:#233969;color:#fff;padding:7px 9px;font-size:13px;font-weight:bold}
+.reaction-area{display:flex;align-items:center;justify-content:center;gap:14px;background:#d3d9e8;border:2px solid #26396b;padding:8px;margin:12px 0;color:#111d39;font-weight:900;font-size:14px;min-height:88px}
+.reaction-area img{height:76px;width:70px;object-fit:contain;image-rendering:pixelated;transform-origin:bottom center}
+.reaction-area img.reaction-bounce{animation:reaction-bounce .5s ease-out}
+@keyframes reaction-bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-13px)}70%{transform:translateY(2px)}}
+@media(max-width:560px){.talk-timer{gap:7px;padding:8px}.talk-timer output{font-size:20px}.reaction-area img{height:62px;width:55px}}
+@media(prefers-reduced-motion:reduce){.reaction-area img.reaction-bounce{animation:none}}
+
+/* New 100 topics: natural Japanese wrapping without unbreakable chunks */
+.tileQuestion.news-topic{word-break:normal;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty;}
+
+/* v22: all 500 topics use natural Japanese line breaking, no clipped text */
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:14px;min-width:0;}
+.topic-tile,.topic-tile:nth-child(n){min-width:0;width:100%;height:auto!important;min-height:255px;overflow:visible;display:flex;flex-direction:column;padding:16px 12px 14px;gap:10px;}
+.tileQuestion,.topic-tile .tileQuestion{
+ display:block;flex:1 0 auto;min-width:0;width:100%;height:auto;
+ margin:0;white-space:normal;line-height:1.6;
+ text-wrap:balance;word-break:normal;line-break:strict;
+ overflow-wrap:anywhere;overflow:visible;
+ font-size:clamp(15px,1.3vw,19px);letter-spacing:0;
+}
+.tileQuestion .phrase-unit{display:contents;white-space:normal;}
+.tileNo,.tileCategory,.tileFoot{flex-shrink:0}
+.tileCategory{white-space:normal;overflow:visible;text-overflow:clip;}
+.tileFoot{margin-top:auto;}
+@media (min-width:801px) and (max-width:1199px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));}.tileQuestion,.topic-tile .tileQuestion{font-size:clamp(14px,2vw,18px);}}
+@media (max-width:560px){.cards{gap:9px}.topic-tile,.topic-tile:nth-child(n){padding:12px 9px 11px;min-height:224px}.tileQuestion,.topic-tile .tileQuestion{font-size:clamp(13px,3.5vw,16px);line-height:1.55;}}
+@media (max-width:370px){.tileQuestion,.topic-tile .tileQuestion{font-size:13px;}}
+
+/* v23: reading-first layout; remove crowded two-column smartphone cards */
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1450px}
+.topic-tile,.topic-tile:nth-child(n){min-width:0;max-width:100%;min-height:220px;padding:17px 17px 14px;overflow:visible}
+.tileQuestion,.topic-tile .tileQuestion{font-size:clamp(17px,1.4vw,20px);line-height:1.7;text-wrap:pretty;word-break:normal;overflow-wrap:break-word;line-break:strict;white-space:normal;hyphens:none;letter-spacing:0;}
+@media(max-width:1450px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1040px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.cards{grid-template-columns:minmax(0,1fr);gap:12px}.topic-tile,.topic-tile:nth-child(n){min-height:145px;padding:13px 18px 12px;gap:7px}.tileQuestion,.topic-tile .tileQuestion{font-size:18px;line-height:1.65}.tileFoot{margin-top:5px}}
+@media(max-width:360px){.tileQuestion,.topic-tile .tileQuestion{font-size:16px}}
+
+/* v24: 読みやすさ優先。カードを十分な横幅にして無理な改行を防ぐ */
+.cards{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+  max-width:1180px!important;
+  width:100%!important;
+  margin-inline:auto!important;
+  align-items:stretch;
+}
+.topic-tile,.topic-tile:nth-child(n){
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  min-width:0!important;max-width:100%!important;
+  min-height:170px!important;height:auto!important;max-height:none!important;
+  padding:16px 22px!important;overflow:visible!important;gap:8px!important;
+}
+.tileQuestion,.topic-tile .tileQuestion{
+  flex:1 0 auto!important;width:100%!important;
+  display:block!important;margin:8px 0!important;
+  white-space:normal!important;text-wrap:pretty!important;
+  font-size:19px!important;line-height:1.65!important;
+  letter-spacing:0!important;word-break:normal!important;
+  overflow-wrap:break-word!important;line-break:strict!important;
+  hyphens:none!important;overflow:visible!important;
+}
+.tileQuestion .phrase-unit{display:contents!important}
+.tileFoot{margin-top:auto!important}
+@media(max-width:1050px){
+ .cards{grid-template-columns:minmax(0,1fr)!important;max-width:760px!important}
+ .topic-tile,.topic-tile:nth-child(n){padding:14px 20px!important;min-height:135px!important}
+}
+@media(max-width:560px){
+ .cards{gap:12px!important}
+ .topic-tile,.topic-tile:nth-child(n){padding:12px 14px!important}
+ .tileQuestion,.topic-tile .tileQuestion{font-size:17px!important;line-height:1.6!important}
+}
+
+/* v25: Four cards across and two rows on PC and landscape tablets. */
+.wrap{max-width:1440px!important; width:100%!important; margin-inline:auto!important}
+.cards{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+  max-width:1360px!important;
+  align-items:stretch!important;
+}
+.topic-tile,.topic-tile:nth-child(n){
+  min-width:0!important;width:100%!important;min-height:218px!important;
+  padding:14px 12px!important;gap:8px!important;
+  overflow:visible!important;
+}
+.tileQuestion,.topic-tile .tileQuestion{
+  width:100%!important;max-width:100%!important;
+  font-size:clamp(13px,1.25vw,18px)!important;
+  line-height:1.55!important;overflow:visible!important;
+  word-break:normal!important;overflow-wrap:break-word!important;
+  white-space:normal!important;
+}
+@media (min-width:701px) and (max-width:1100px){
+  .cards{gap:9px!important}
+  .topic-tile,.topic-tile:nth-child(n){padding:11px 7px!important;min-height:215px!important}
+  .tileQuestion,.topic-tile .tileQuestion{font-size:clamp(12px,1.5vw,15px)!important;line-height:1.55!important}
+  .tileCategory{font-size:10px!important}
+}
+@media(max-width:700px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .topic-tile,.topic-tile:nth-child(n){padding:12px 10px!important;min-height:205px!important}
+  .tileQuestion,.topic-tile .tileQuestion{font-size:clamp(13px,3.5vw,17px)!important;line-height:1.55!important}
+}
+
+/* v26: honor meaning-unit boundaries; never split Japanese compound words */
+.tileQuestion .meaning-unit{
+ display:inline-block!important;
+ white-space:nowrap!important;
+ max-width:100%!important;
+ vertical-align:baseline;
+}
+.tileQuestion,.topic-tile .tileQuestion{
+ word-break:normal!important;
+ overflow-wrap:normal!important;
+ line-break:strict!important;
+ text-wrap:wrap!important;
+}
+/* Keep four columns on wide displays and landscape tablets. */
+@media (min-width:701px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+
+/* v32 tablet landscape focus: eight cards, four columns and two rows */
+html { -webkit-text-size-adjust:100%; }
+.wrap { min-width:0; }
+.cards { grid-auto-rows:auto; align-items:stretch; }
+.topic-tile,.topic-tile:nth-child(n) { height:100%!important; min-width:0; max-width:100%; box-sizing:border-box; }
+.tileQuestion,.topic-tile .tileQuestion { min-width:0; text-align:center; white-space:normal!important; }
+.tileQuestion .meaning-unit { max-width:100%; }
+@media (min-width:701px) and (orientation:landscape) {
+ .wrap { max-width:1520px!important; padding-left:clamp(12px,2vw,32px)!important; padding-right:clamp(12px,2vw,32px)!important; }
+ .cards { grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:clamp(8px,1.2vw,16px)!important; }
+ .topic-tile,.topic-tile:nth-child(n) { min-height:220px!important; padding:clamp(9px,1.3vw,18px)!important; gap:8px!important; }
+ .tileQuestion,.topic-tile .tileQuestion { font-size:clamp(12px,1.45vw,19px)!important; line-height:1.6!important; }
+}
+@media (min-width:701px) and (max-width:1050px) and (orientation:portrait) {
+ .cards { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+ .topic-tile,.topic-tile:nth-child(n) { min-height:190px!important; }
+ .tileQuestion,.topic-tile .tileQuestion { font-size:clamp(16px,2.1vw,19px)!important; }
+}
+@media (max-width:700px) {
+ .cards { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+ .topic-tile,.topic-tile:nth-child(n) { min-height:205px!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .topic-tile,.topic-tile:nth-child(n) { animation:none!important; transition:none!important; }
+}
+
+/* v33: explicit lexical wrapping; no partial phrase clipping */
+.tileQuestion,.topic-tile .tileQuestion{word-break:normal!important;overflow-wrap:normal!important;text-wrap:wrap!important;overflow:visible!important;}
+.tileQuestion .meaning-unit{display:inline-block!important;white-space:nowrap!important;max-width:none!important;vertical-align:baseline;}
+.topic-tile,.topic-tile:nth-child(n){overflow:visible!important;height:auto!important;min-height:225px!important;}
+@media(min-width:701px) and (max-width:1050px) and (orientation:landscape){
+ .tileQuestion,.topic-tile .tileQuestion{font-size:clamp(12px,1.35vw,15px)!important;}
+}
+
+/* v34 final overrides: explicit, measured lines for all topic cards.
+   No arbitrary ten-character spans or break inside Japanese words. */
+.tileQuestion,.topic-tile .tileQuestion{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  text-align:center!important;
+  overflow:visible!important;
+  text-wrap:initial!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+}
+.tileQuestion .meaning-unit{display:contents!important;white-space:normal!important;}
+.tileQuestion .question-line{
+  display:block!important;
+  width:100%!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  text-align:center!important;
+}
+@media (min-width:701px) and (orientation:landscape){
+ .cards{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+}
+
+/* On small phones one generous column avoids unnatural breaks in narrow half-width tiles. */
+@media (max-width:600px){
+ .cards{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;}
+ .topic-tile,.topic-tile:nth-child(n){min-height:128px!important;padding:13px 18px!important;gap:7px!important;}
+ .tileQuestion,.topic-tile .tileQuestion{font-size:clamp(16px,4.2vw,19px)!important;line-height:1.58!important;}
+}
+
+
+/* v35: six-card reading-first layout. Landscape tablets and desktops use 3 x 2.
+   Portrait tablets use 2 x 3; phones use one column for natural Japanese. */
+.cards {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(10px,1.4vw,18px)!important;
+  max-width:1420px!important;
+  width:100%!important;
+  align-items:stretch!important;
+  grid-auto-flow:row!important;
+}
+.topic-tile,.topic-tile:nth-child(n) {
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:214px!important;
+  padding:clamp(14px,1.65vw,22px)!important;
+  overflow:visible!important;
+  gap:9px!important;
+}
+.tileQuestion,.topic-tile .tileQuestion {
+  font-size:clamp(16px,1.8vw,22px)!important;
+  line-height:1.65!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+@media (min-width:701px) and (orientation:landscape) {
+  .cards { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  .topic-tile,.topic-tile:nth-child(n) { padding:clamp(12px,1.6vw,21px)!important; }
+  .tileQuestion,.topic-tile .tileQuestion { font-size:clamp(16px,1.8vw,21px)!important; }
+}
+@media (min-width:601px) and (orientation:portrait) and (max-width:1100px) {
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .topic-tile,.topic-tile:nth-child(n) { min-height:200px!important; }
+  .tileQuestion,.topic-tile .tileQuestion { font-size:clamp(16px,2.5vw,20px)!important; }
+}
+@media (max-width:600px) {
+  .cards { grid-template-columns:minmax(0,1fr)!important; gap:12px!important; }
+  .topic-tile,.topic-tile:nth-child(n) { min-height:138px!important; padding:15px 19px!important; }
+  .tileQuestion,.topic-tile .tileQuestion { font-size:clamp(17px,4.5vw,20px)!important; }
+}
+
+/* v37: modal must obey the same lexical line-break rules as all 645 tiles. */
+.reveal h2#question {
+  font-size:clamp(23px,3vw,31px)!important;
+  line-height:1.62!important;
+  letter-spacing:0!important;
+  width:100%!important;
+  min-width:0!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  text-wrap:initial!important;
+}
+.reveal h2#question .question-line {
+  display:block!important;
+  white-space:nowrap!important;
+  width:100%!important;
+  overflow:visible!important;
+  text-align:center!important;
+}
+@media(max-width:600px){
+  .reveal h2#question{font-size:clamp(18px,5.1vw,25px)!important;}
+}
+
+/* v38: browser-native responsive wrapping, with soft word-group opportunities.
+   Do not force whole lines to be non-wrapping or use the v37 canvas balancer. */
+.tileQuestion,.topic-tile .tileQuestion,.reveal h2#question {
+  display:block!important;
+  white-space:normal!important;
+  word-break:keep-all!important;
+  overflow-wrap:anywhere!important;
+  line-break:strict!important;
+  text-wrap:pretty!important;
+  text-align:center!important;
+  max-width:100%!important;
+}
+.tileQuestion .question-line,.reveal h2#question .question-line{
+  display:inline!important;
+  white-space:normal!important;
+}
+/* Avoid treating every Japanese character as a fallback break: otherwise
+   a trailing question mark or particle can be stranded on its own line. */
+.tileQuestion,.topic-tile .tileQuestion,.reveal h2#question {overflow-wrap:normal!important;}
+
+
+/* v39 | bold Japanese variety-TV style typography.
+   Inspired by the look of Japanese VTR captions, NOT the commercial broadcast font.
+   No web-font downloads: system Japanese fonts preserve offline playback. */
+:root {
+  --mtq-variety-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+}
+/* Six cards: readable caption-style lettering with restrained TV-style colored shadow. */
+.topic-tile .tileQuestion {
+  font-family:var(--mtq-variety-font)!important;
+  font-weight:900!important;
+  font-synthesis:weight;
+  font-size:clamp(17px,1.9vw,23px)!important;
+  line-height:1.55!important;
+  letter-spacing:-.022em!important;
+  color:#fffef5!important;
+  -webkit-text-stroke:.55px #121524;
+  paint-order:stroke fill;
+  text-shadow:1px 1px 0 #050b19,2px 3px 0 #080e1d,3px 4px 0 #32738c!important;
+  text-rendering:optimizeLegibility;
+}
+/* Opened topic: a stronger television-caption reveal. */
+.reveal h2#question {
+  font-family:var(--mtq-variety-font)!important;
+  font-weight:900!important;
+  font-synthesis:weight;
+  font-size:clamp(23px,3.15vw,33px)!important;
+  line-height:1.53!important;
+  letter-spacing:-.025em!important;
+  color:#fffdf4!important;
+  -webkit-text-stroke:.65px #071228;
+  paint-order:stroke fill;
+  text-shadow:1px 1px 0 #071228,3px 4px 0 #13203c,4px 5px 0 #408298!important;
+  text-rendering:optimizeLegibility;
+}
+@media (min-width:601px) and (max-width:1100px) and (orientation:portrait){
+ .topic-tile .tileQuestion{font-size:clamp(17px,2.35vw,21px)!important;}
+}
+@media (max-width:600px){
+ .topic-tile .tileQuestion{font-size:clamp(18px,4.6vw,21px)!important;line-height:1.55!important;}
+ .reveal h2#question{font-size:clamp(21px,5.4vw,27px)!important;line-height:1.54!important;}
+}
+
+/* v42: iPhone four-card layout (2 columns x 2 rows).
+   iPad/tablet still displays 6 cards with the v35 3x2 / 2x3 rules. */
+@media (max-width:600px), (max-height:500px) and (pointer:coarse) {
+  .cards {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    gap:clamp(8px,2.4vw,12px)!important;
+    width:100%!important;
+  }
+  .topic-tile,.topic-tile:nth-child(n) {
+    box-sizing:border-box!important;
+    min-width:0!important;
+    width:100%!important;
+    min-height:204px!important;
+    height:auto!important;
+    padding:11px 7px 10px!important;
+    gap:7px!important;
+  }
+  .topic-tile .tileQuestion {
+    font-size:clamp(13px,3.55vw,15.5px)!important;
+    line-height:1.47!important;
+    letter-spacing:-.035em!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+    text-wrap:pretty!important;
+    -webkit-text-stroke:.35px #101527!important;
+    text-shadow:1px 1px 0 #080e1d,2px 2px 0 #32738c!important;
+  }
+  .topic-tile .tileCategory {
+    font-size:10px!important;
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
+    line-height:1.25!important;
+    padding:4px 5px!important;
+  }
+  .topic-tile .tileNo {font-size:10px!important;}
+  .topic-tile .tileFoot {font-size:9px!important;padding:4px 5px!important;}
+}
+@media (max-width:360px) {
+  .cards{gap:7px!important;}
+  .topic-tile,.topic-tile:nth-child(n){padding:10px 5px!important;}
+  .topic-tile .tileQuestion{font-size:12.5px!important;}
+}
+
+
+/* v47: PWA update notification, hidden until an update is detected. */
+.update-banner[hidden],.update-success[hidden] {display:none!important;}
+.update-banner {
+  position:fixed;z-index:50000;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;
+  max-width:530px;margin-inline:auto;padding:15px 17px;
+  border:2px solid #7ce0d1;border-radius:14px;
+  background:#112140;color:#fffdf3;
+  box-shadow:0 6px 0 #071023,0 12px 34px rgba(0,0,0,.7);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+}
+.update-banner strong {display:block;font-size:16px;line-height:1.5;margin-bottom:4px;}
+.update-banner p {margin:0 0 12px;font-size:13px;line-height:1.5;color:#deebf4;}
+.update-banner .update-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.update-banner button {appearance:none;-webkit-appearance:none;border:2px solid #061b2f;
+  background:#85efce;color:#071523;border-radius:8px;padding:10px 16px;
+  font-weight:900;cursor:pointer;font-size:15px;min-height:44px;}
+.update-banner button.secondary {background:#273759;border-color:#547294;color:white;}
+.update-banner button:focus-visible {outline:3px solid #ffdd87;outline-offset:2px;}
+.update-success {
+  position:fixed;top:calc(9px + env(safe-area-inset-top));right:10px;
+  z-index:50000;padding:10px 13px;background:#153f38;color:#fff;
+  border:1px solid #91f2b0;border-radius:10px;
+  box-shadow:0 6px 20px #0009;font-size:13px;max-width:90vw;
+}
+
+
+
+
+/* Keep exactly the v42 home screen; override cards only if iPhone Safari reports a wide viewport. */
+html.mtq-phone-layout .cards#cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;}
+
+.build-label{font-size:10px;letter-spacing:.04em;color:#a9b8d6;opacity:.75;}
+
+
+/* v49: Restore the actual original PIXEL NIGHT panorama shown in the
+   user's landscape reference.  NO replacement mobile logo or separate
+   four-avatar row.  Use the existing pixel-night-banner.png at all widths,
+   including iPhone portrait. This retains the authentic かず・たけ・たろう・つよし
+   order, cityscape and integrated MIDNIGHT TALK QUEST title. */
+@media (max-width:600px) {
+  .wrap {padding-left:9px!important;padding-right:9px!important;}
+  .game-hero {
+    display:block!important;
+    position:relative!important;
+    width:calc(100% + 18px)!important;
+    max-width:none!important;
+    margin:0 -9px 12px!important;
+    padding:0!important;
+    border:0!important;
+    border-bottom:3px solid #92def4!important;
+    background:#141b51!important;
+    overflow:hidden!important;
+    border-radius:0!important;
+  }
+  .game-hero .hero-art {
+    display:block!important;
+    visibility:visible!important;
+    position:relative!important;
+    width:100%!important;
+    height:auto!important;
+    max-width:none!important;
+    margin:0!important;
+    object-fit:contain!important;
+    image-rendering:auto!important;
+  }
+  .game-hero .mobile-game-title {display:none!important;}
+  /* keep original topic controls below the panorama, as in the reference */
+  .top {padding-top:4px!important;}
+  /* preserve iPhone portrait 2 x 2 cards from v47 */
+  .cards#cards {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    gap:9px!important;
+  }
+}
+/* iPhone with an unusual CSS viewport / in-app browser: the same artwork. */
+html.mtq-phone-layout .game-hero .hero-art {display:block!important;}
+html.mtq-phone-layout .game-hero .mobile-game-title {display:none!important;}
+
+
+/* v50 - iPhone natural Japanese caption wrapping.
+   Prevent Safari from splitting Japanese words character by character.
+   Each inline-block is a short lexical unit, not a fixed full line. */
+.topic-tile .tileQuestion,
+.reveal h2#question {
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  line-break:strict!important;
+  text-wrap:wrap!important;
+  white-space:normal!important;
+  letter-spacing:-.02em!important;
+  font-size:var(--mtq-question-font-size,clamp(17px,1.9vw,23px))!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.topic-tile .tileQuestion .mtq-word-unit,
+.reveal h2#question .mtq-word-unit {
+  display:inline-block!important;
+  white-space:nowrap!important;
+  word-break:keep-all!important;
+  overflow-wrap:normal!important;
+  vertical-align:baseline!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+@media (max-width:600px), (max-height:500px) and (pointer:coarse) {
+  .topic-tile .tileQuestion {
+    font-size:var(--mtq-question-font-size,clamp(13px,3.55vw,15.5px))!important;
+    line-height:1.52!important;
+    letter-spacing:-.02em!important;
+  }
+  .reveal h2#question {
+    font-size:var(--mtq-question-font-size,clamp(21px,5.4vw,27px))!important;
+    line-height:1.53!important;
+  }
+}
+
+#participants{border:1px solid #526888;border-radius:8px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}#participants label{white-space:nowrap;font-size:13px}#participants input{accent-color:#75e5d1}#participantStatus{color:#75e5d1}.extra-party{display:flex;justify-content:center;gap:20px}.extra-player{font-size:12px;text-align:center}.extra-player img{width:40px;height:50px;object-fit:contain;display:block;image-rendering:pixelated}.extra-player[hidden]{display:none}
+
+/* v53: Compact mode / category selector; keep the original banner and card layout. */
+.filters{column-gap:8px;row-gap:8px}
+#topicMode,#category{min-width:0;max-width:100%;font-size:13px}
+@media(max-width:600px){
+ .filters{display:grid;grid-template-columns:3.7em minmax(0,1fr);width:min(100%,340px);margin-inline:auto;text-align:left;align-items:center}
+ .filters label{white-space:nowrap}
+ .filters select{width:100%;min-width:0;min-height:36px;padding:6px 8px}
+}
+
+/* v54: Use the supplied transparent character art at a legible size. */
+.extra-player img{width:46px;height:64px;image-rendering:auto;margin:0 auto 3px}
+.extra-player{font-weight:800}
+.selected-player img[alt="ゆか"],.selected-player img[alt="りさ"],.reaction-area img[alt="ゆか"],.reaction-area img[alt="りさ"]{image-rendering:auto}
+@media(max-width:600px){.extra-player img{width:40px;height:56px}}
+
+/* v55: The main banner is the complete six-character pixel-art party.
+   Do not put small character thumbnails below the artwork. */
+.game-hero .hero-art{width:100%;height:auto;display:block;object-fit:contain}
+.game-hero .mobile-game-title{display:none!important}
+.mobile-party{grid-template-columns:repeat(6,minmax(0,1fr))}
